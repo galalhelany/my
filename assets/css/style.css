@@ -2567,11 +2567,14 @@ body.theme--00 .client-logo-marquee__item img {
 }
 
 /* Before We Work Together: accessible editorial accordion. */
-.section.faq > .content {
+:is(.section.faq, .section.about) > .content {
   padding: 220px 0 40px;
 }
 .faq__header {
   padding-bottom: clamp(52px, 7vw, 96px);
+}
+.about-heading {
+  padding-bottom: clamp(52px, 7vw, var(--section-heading-gap));
 }
 .faq__header h2 {
   max-width: 13ch;
@@ -2685,10 +2688,11 @@ body.theme--00 .client-logo-marquee__item img {
   }
 }
 @media (max-width: 760px) {
-  .section.faq > .content {
+  :is(.section.faq, .section.about) > .content {
     padding: 140px 0 32px;
   }
-  .faq__header {
+  .faq__header,
+  .about-heading {
     padding-bottom: 48px;
   }
   .faq__item summary {
@@ -2813,24 +2817,48 @@ body.theme--00 .client-logo-marquee__item img {
 ----------------------------------------------------------------------------- */
 
 .section.about > .content {
-  padding: 220px 0 20px 0;
+  padding-block-end: 20px;
   display: grid;
   grid-template-columns: var(--grid--app-columns-2);
-  gap: var(--grid--app-gutter);
+  column-gap: var(--grid--app-gutter);
+}
+.section.about .about-heading {
+  grid-column: 1 / -1;
 }
 .section.about .biography,
 .section.about .colophon {
   grid-column: 2 /1;
 }
-.section.about h2 {
-  padding-top: 40px;
-  padding-bottom: 0.14em;
+.about-identity {
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  letter-spacing: var(--tracking-h3);
+}
+.about-identity > span {
+  display: block;
+}
+.about-identity__name {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-heading);
+}
+.about-identity__role {
+  margin-block-start: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: calc(var(--text-h2) * 0.625);
+}
+@media (width > 1020px) {
+  .about-identity__name { font-size: 4rem; }
+  .about-identity__role { font-size: 2.5rem; }
 }
 .section.about p {
   padding-top: 20px;
 }
 .section.about .biography p {
   padding-top: 0;
+}
+.section.about .biography > p + p {
+  margin-block-start: var(--paragraph-gap);
 }
 .section.about p span.description,
 .section.about p span.copyright {

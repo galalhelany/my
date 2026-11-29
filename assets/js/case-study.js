@@ -413,14 +413,31 @@
   var body = document.body;
   var article = document.querySelector('.case-study-article');
   var navigationButton = document.querySelector('[data-portfolio-menu]');
-  var navigationLinks = document.querySelectorAll('.case-study-nav .item');
+  var navigationLinks = Array.from(document.querySelectorAll('.case-study-nav .item'));
   var mobileToc = document.querySelector('.mp-case-toc');
+  var scrollingSection;
+  var initialSectionHash = window.location.hash;
+
+  function sectionLinkForHash(hash) {
+    return navigationLinks.find(function (link) { return link.hash === hash; });
+  }
+
+  function sectionForLink(link) {
+    var section = document.getElementById(link.hash.slice(1));
+    return article && article.contains(section) ? section : null;
+  }
+
+  function readingViewForLocation() {
+    var link = sectionLinkForHash(window.location.hash);
+    var sectionView = link && link.getAttribute('data-reading-nav');
+    return sectionView || (new URLSearchParams(window.location.search).get('view') === 'tldr' ? 'tldr' : 'details');
+  }
+
   if (mobileToc && article) {
     // Keep the compact table of contents in sync with the article navigation.
     var chevron = mobileToc.querySelector('svg');
-    var rows = Array.from(navigationLinks).flatMap(function (link) {
-      var target = document.getElementById(link.hash.slice(1));
-      if (!target || !article.contains(target)) return [];
+    var rows = navigationLinks.flatMap(function (link) {
+      if (!sectionForLink(link)) return [];
       var row = document.createElement('li');
       var mode = link.getAttribute('data-reading-nav');
       if (mode) row.setAttribute('data-mobile-reading', mode);
@@ -435,7 +452,7 @@
   }
   var themeControl = document.querySelector('.app-aside .option.theme');
   var themeSlider = document.querySelector('.app-aside .option.theme .slider');
-  var readingButtons = document.querySelectorAll('[data-reading-view]');
+  var readingButtons = document.querySelectorAll('button[data-reading-view]');
   var conditionalNavigationLinks = document.querySelectorAll('[data-reading-nav]');
   var textSizeControl = document.querySelector('.app-aside .option.text-size');
   var textSizeSlider = textSizeControl ? textSizeControl.querySelector('.slider') : null;
@@ -681,112 +698,132 @@
   function buildAwardsManagementSlides(galleryLanguage) {
     var assetRoot = 'assets/img/case-studies/hamdan/awards-management/';
     var slides = [
-      {
-        file: '00-mobile-awards-management.png',
-        en: 'Awards Management mobile application screens',
-        ar: 'شاشات تطبيق إدارة الجوائز على الجوال',
-        width: 1920,
-        height: 1080
-      },
-      { file: '01-admin.webp', en: 'Administrator dashboard', ar: 'لوحة الإدارة' },
-      { file: '02-admin-detail.webp', en: 'Administrator detail view', ar: 'تفاصيل لوحة الإدارة' },
-      { file: '03-judge.webp', en: 'Judge workflow', ar: 'مسار عمل المحكّم' },
-      { file: '04-team-lead.webp', en: 'Team lead workflow — screen 1', ar: 'مسار عمل رئيس الفريق — الشاشة ١' }
+      ['00-mobile-awards-management.png', 'Three mobile screens for reviewing and filtering award applications', 'ثلاث شاشات جوال لمراجعة طلبات الجوائز وتصفيتها'],
+      ['01-admin.webp', 'Administrator dashboard with a table of submissions and row actions', 'لوحة الإدارة تعرض جدول الطلبات وإجراءات كل طلب'],
+      ['02-admin-detail.webp', 'Submission table with a tooltip for a row action', 'جدول الطلبات مع تلميح يوضح وظيفة أحد الأزرار'],
+      ['03-judge.webp', 'Awards review table with color-coded statuses', 'جدول مراجعة الجوائز مع حالات مميّزة بالألوان'],
+      ['04-team-lead.webp', 'Team lead dashboard with application filters and status badges', 'لوحة رئيس الفريق تعرض فلاتر الطلبات وشارات حالاتها'],
+      ['05-team-lead-01.webp', 'Team lead dashboard with several filter menus open', 'لوحة رئيس الفريق مع عدة قوائم تصفية مفتوحة'],
+      ['06-team-lead-02.webp', 'Application filters with options open above the results table', 'خيارات تصفية الطلبات مفتوحة فوق جدول النتائج'],
+      ['07-team-lead-03.webp', 'Filtered applications with tan-highlighted rows', 'نتائج تصفية الطلبات مع صفوف مظلّلة باللون البيج'],
+      ['08-team-lead-04.webp', 'Filtered applications with green-highlighted rows', 'نتائج تصفية الطلبات مع صفوف مظلّلة بالأخضر'],
+      ['09-team-lead-05.webp', 'Filtered application records with status badges', 'سجلات الطلبات المصفّاة مع شارات توضح حالاتها'],
+      ['10-team-lead-06.webp', 'Filtered applications with orange-highlighted rows', 'نتائج تصفية الطلبات مع صفوف مظلّلة بالبرتقالي'],
+      ['11-team-lead-07.webp', 'Application results with several color-coded review statuses', 'نتائج الطلبات مع حالات مراجعة مميّزة بألوان مختلفة'],
+      ['12-team-lead-08.webp', 'Application table with a tooltip over a row action', 'جدول الطلبات مع تلميح لإجراء خاص بأحد الطلبات'],
+      ['13-team-lead-09.webp', 'Side panel listing field-judging requirements', 'لوحة جانبية تعرض متطلبات التحكيم الميداني'],
+      ['14-team-lead-10.webp', 'Expanded application rows with evaluation and assignment details', 'صفوف موسّعة تعرض تفاصيل التقييم والإسناد'],
+      ['15-team-lead-11.webp', 'Completed applications in the educational foundations awards', 'الطلبات المكتملة ضمن جوائز المؤسسات التعليمية'],
+      ['16-team-lead-12.webp', 'Export menu for completed award applications', 'قائمة تصدير طلبات الجوائز المكتملة'],
+      ['17-team-lead-13.webp', 'More actions menu in the completed applications table', 'قائمة الإجراءات الإضافية في جدول الطلبات المكتملة'],
+      ['18-team-lead-14.webp', 'Awards dashboard with the category navigation expanded', 'لوحة الجوائز مع قائمة التنقّل بين الفئات موسّعة'],
+      ['19-committee.webp', 'Dual committee dashboard with no records to display', 'لوحة اللجان الثنائية دون سجلات لعرضها'],
+      ['20-committee-01.webp', 'Year selector open on the dual committee dashboard', 'قائمة اختيار السنة مفتوحة في لوحة اللجان الثنائية'],
+      ['21-committee-02.webp', 'Applications review table showing results from multiple judges', 'جدول مراجعة الطلبات يعرض نتائج عدة محكّمين'],
+      ['22-committee-03.webp', 'Applications review table with additional scoring columns', 'جدول مراجعة الطلبات مع أعمدة إضافية للدرجات'],
+      ['23-committee-04.webp', 'Award applications table showing results across judging stages', 'جدول طلبات الجوائز يعرض نتائج مراحل التحكيم'],
+      ['24-committee-05.webp', 'Judging results table with color-coded application statuses', 'جدول نتائج التحكيم مع حالات الطلبات مميّزة بالألوان'],
+      ['25-committee-06.webp', 'Application results table with scores and judging status badges', 'جدول نتائج الطلبات يعرض الدرجات وشارات حالة التحكيم'],
+      ['26-committee-07.webp', 'Judging results table with a row action tooltip', 'جدول نتائج التحكيم مع تلميح لإجراء خاص بأحد الصفوف'],
+      ['27-committee-08.webp', 'Dialog for assigning a judge to the fourth stage', 'نافذة إسناد المرحلة الرابعة إلى محكّم'],
+      ['28-committee-09.webp', 'Open judge selection menu for the fourth stage', 'قائمة اختيار المحكّم للمرحلة الرابعة'],
+      ['29-committee-10.webp', 'Details panel with a breakdown of scores by criterion', 'لوحة التفاصيل تعرض الدرجات حسب معيار التقييم'],
+      ['30-committee-11.webp', 'Committee edit panel with judging criteria fields', 'لوحة تعديل اللجنة مع حقول معايير التحكيم'],
+      ['31-committee-12.webp', 'Add Application panel with a list of eligible entries to select', 'لوحة إضافة طلب مع قائمة بالطلبات المتاحة للاختيار'],
+      ['32-committee-13.webp', 'Date range picker for the judging schedule', 'أداة اختيار نطاق التواريخ لجدول التحكيم'],
+      ['33-committee-14.webp', 'Edit Dual Committee dialog', 'نافذة تعديل بيانات اللجنة الثنائية'],
+      ['34-committee-15.webp', 'Dual committee management table with populated records', 'جدول إدارة اللجان الثنائية يعرض سجلات اللجان'],
+      ['35-committee-16.webp', 'Dual committee records with a tooltip over a row action', 'سجلات اللجان الثنائية مع تلميح لإجراء خاص بأحد الصفوف'],
+      ['36-committee-17.webp', 'Dual committee table showing additional columns and row controls', 'جدول اللجان الثنائية يعرض أعمدة إضافية وأزرار الإجراءات'],
+      ['37-committee-18.webp', 'Dual committee table with a tooltip beside the row controls', 'جدول اللجان الثنائية مع تلميح بجوار أزرار الإجراءات']
     ];
 
-    for (var teamIndex = 1; teamIndex <= 14; teamIndex += 1) {
-      slides.push({
-        file: padGalleryNumber(teamIndex + 4) + '-team-lead-' + padGalleryNumber(teamIndex) + '.webp',
-        en: 'Team lead workflow — screen ' + (teamIndex + 1),
-        ar: 'مسار عمل رئيس الفريق — الشاشة ' + localizeGalleryNumber(teamIndex + 1, 'ar')
-      });
-    }
-
-    slides.push({
-      file: '19-committee.webp',
-      en: 'Committee management — screen 1',
-      ar: 'إدارة اللجان الثنائية — الشاشة ١'
-    });
-
-    for (var committeeIndex = 1; committeeIndex <= 18; committeeIndex += 1) {
-      slides.push({
-        file: padGalleryNumber(committeeIndex + 19) + '-committee-' + padGalleryNumber(committeeIndex) + '.webp',
-        en: 'Committee management — screen ' + (committeeIndex + 1),
-        ar: 'إدارة اللجان الثنائية — الشاشة ' + localizeGalleryNumber(committeeIndex + 1, 'ar')
-      });
-    }
-
-    return slides.map(function (slide) {
+    return slides.map(function (slide, index) {
       return {
-        src: assetRoot + slide.file,
-        alt: galleryLanguage === 'ar' ? slide.ar : slide.en,
-        width: slide.width || 1920,
-        height: slide.height || 1250
+        src: assetRoot + slide[0],
+        alt: galleryLanguage === 'ar' ? slide[2] : slide[1],
+        width: 1920,
+        height: index === 0 ? 1080 : 1250
       };
     });
   }
 
   function buildApplicantPortalSlides(galleryLanguage) {
     var assetRoot = 'assets/img/case-studies/hamdan/applicant-portal/';
-    var slides = [];
+    var descriptions = [
+      ['Applicant portal with cards for local, Gulf, and international competitions', 'منصة التقديم تعرض بطاقات المنافسات المحلية والخليجية والدولية'],
+      ['Grid of video guides organized by award category', 'شبكة أدلة مرئية مرتبة حسب فئات الجوائز'],
+      ['Participation guide displayed in a PDF viewer', 'دليل المشاركة معروض في عارض ملفات PDF'],
+      ['Applicant profile with personal and contact information fields', 'ملف المتقدّم مع حقول البيانات الشخصية ومعلومات التواصل'],
+      ['Local and Gulf competition cards with registration countdowns', 'بطاقات المنافسات المحلية والخليجية مع عدّ تنازلي للتسجيل'],
+      ['Competitions page selected in the sidebar, with countdowns and Read More buttons', 'صفحة المنافسات محدّدة في القائمة الجانبية وتعرض العدّ التنازلي وأزرار اقرأ المزيد'],
+      ['Competition calendar and award category cards', 'تقويم المنافسة وبطاقات فئات الجوائز'],
+      ['Applicant dashboard with expanded navigation beside the welcome card', 'لوحة المتقدّم مع قائمة التنقّل الموسّعة بجوار بطاقة الترحيب'],
+      ['Education award guidelines with expandable sections and application steps', 'إرشادات الجائزة التعليمية في أقسام قابلة للتوسيع مع خطوات التقديم'],
+      ['Eligibility declarations with yes-or-no questions about training and prior participation', 'إقرارات الأهلية بأسئلة نعم أو لا عن التدريب والمشاركة السابقة'],
+      ['Application form for applicant and school details with a progress indicator', 'نموذج بيانات المتقدّم والمدرسة مع مؤشر تقدّم الطلب'],
+      ['Application form for the school address and contact details', 'نموذج عنوان المدرسة ومعلومات التواصل معها'],
+      ['Attachments step with an upload area and two evidence files', 'خطوة المرفقات مع منطقة رفع الملفات وملفَّين من الأدلة'],
+      ['Evidence attachments list with PDF icons and upload progress', 'قائمة مرفقات الأدلة مع رموز PDF ومؤشر تقدّم الرفع'],
+      ['Confirmation that the award application was submitted', 'رسالة تؤكد إرسال طلب الجائزة'],
+      ['Dialog showing judging criteria and a scoring matrix', 'نافذة تعرض معايير التحكيم وجدول توزيع الدرجات'],
+      ['Terms and conditions with an option to accept them', 'الشروط والأحكام مع خيار الموافقة عليها']
+    ];
 
-    for (var applicantIndex = 1; applicantIndex <= 17; applicantIndex += 1) {
-      slides.push({
-        src: assetRoot + 'applicant-' + padGalleryNumber(applicantIndex) + '.png',
-        alt: galleryLanguage === 'ar'
-          ? 'مسار منصة التقديم — الشاشة ' + localizeGalleryNumber(applicantIndex, 'ar')
-          : 'Applicant Portal workflow — screen ' + applicantIndex,
+    return descriptions.map(function (description, index) {
+      return {
+        src: assetRoot + 'applicant-' + padGalleryNumber(index + 1) + '.png',
+        alt: galleryLanguage === 'ar' ? description[1] : description[0],
         width: 1920,
         height: 1229
-      });
-    }
-
-    return slides;
+      };
+    });
   }
 
   function buildWebsiteSlides(galleryLanguage) {
     var assetRoot = 'assets/img/case-studies/hamdan/website/';
-    var slides = [];
+    var descriptions = [
+      ['Education Awards page with an award ceremony banner and the site footer', 'صفحة الجوائز التعليمية مع صورة لحفل تكريم وتذييل الموقع'],
+      ['Education Awards page listing award categories and their descriptions', 'صفحة الجوائز التعليمية تعرض الفئات ووصف كل جائزة'],
+      ['Hamdan Foundation homepage with a portrait, action links, and summary statistics', 'الصفحة الرئيسية لمؤسسة حمدان مع صورة شخصية وروابط وأرقام موجزة'],
+      ['Diagram of the foundation’s initiatives and related websites', 'مخطط يربط مبادرات المؤسسة بالمواقع ذات الصلة'],
+      ['Homepage awards overview with an award ceremony photograph and a link', 'نبذة عن الجوائز في الصفحة الرئيسية مع صورة لحفل التكريم ورابط'],
+      ['News section of the Hamdan Foundation homepage with article cards', 'قسم الأخبار في الصفحة الرئيسية لمؤسسة حمدان مع بطاقات المقالات']
+    ];
 
-    for (var websiteIndex = 1; websiteIndex <= 6; websiteIndex += 1) {
-      slides.push({
-        src: assetRoot + 'website-' + padGalleryNumber(websiteIndex) + '.png',
-        alt: galleryLanguage === 'ar'
-          ? 'واجهة موقع مؤسسة حمدان — الشاشة ' + localizeGalleryNumber(websiteIndex, 'ar')
-          : 'Hamdan Foundation website — screen ' + websiteIndex,
+    return descriptions.map(function (description, index) {
+      return {
+        src: assetRoot + 'website-' + padGalleryNumber(index + 1) + '.png',
+        alt: galleryLanguage === 'ar' ? description[1] : description[0],
         width: 1920,
         height: 1255
-      });
-    }
-
-    return slides;
+      };
+    });
   }
 
-  function buildMosaicCreateRoleSlides(galleryLanguage, arabicLabel) {
+  function buildMosaicCreateRoleSlides(galleryLanguage) {
     var assetRoot = 'assets/img/projects/';
     var descriptions = [
-      'Create New Role screen with an assigned-user search for Vivian',
-      'Create New Role screen with the assigned-user list open',
-      'Create New Role screen with the assigned-user search field active',
-      'Create New Role screen before users are assigned',
-      'Configured System Admin role with assigned users and permission switches',
-      'Create New Role screen showing a duplicate-role error notification',
-      'Configured System Admin role with assigned users',
-      'Create New Role form with role details and assigned users',
-      'Create New Role screen with expanded permission groups and checkboxes',
-      'Create New Role screen with assigned users and collapsed permissions',
-      'Create New Role screen while editing the role description',
-      'Create New Role screen while entering a role name',
-      'Roles list with the Create New Role action',
-      'Roles list showing a successful role-creation notification'
+      ['Create New Role screen with a filtered user search result', 'نموذج إنشاء دور مع نتيجة البحث عن مستخدم لإسناد الدور إليه'],
+      ['Create New Role screen with the assigned-user list open', 'نموذج إنشاء دور مع قائمة المستخدمين مفتوحة'],
+      ['Create New Role screen with the assigned-user search field active', 'حقل البحث نشط ضمن قائمة المستخدمين في نموذج إنشاء دور'],
+      ['Create New Role screen before users are assigned', 'نموذج إنشاء دور قبل إسناده إلى أي مستخدم'],
+      ['Configured System Admin role with assigned users and permission switches', 'دور مسؤول النظام مع المستخدمين المسند إليهم ومفاتيح تفعيل الصلاحيات'],
+      ['Create New Role screen showing a duplicate-role error notification', 'نموذج إنشاء دور مع إشعار بأن اسم الدور مستخدم بالفعل'],
+      ['Configured System Admin role with assigned users', 'دور مسؤول النظام مع قائمة المستخدمين المسند إليهم'],
+      ['Create New Role form with role details and assigned users', 'نموذج إنشاء دور يعرض تفاصيل الدور والمستخدمين المسند إليهم'],
+      ['Create New Role screen with expanded permission groups and checkboxes', 'نموذج إنشاء دور مع مجموعات صلاحيات موسّعة وخانات اختيار'],
+      ['Create New Role screen with assigned users and collapsed permissions', 'نموذج إنشاء دور مع المستخدمين المسند إليهم والصلاحيات مطوية'],
+      ['Create New Role screen while editing the role description', 'نموذج إنشاء دور أثناء تحرير وصف الدور'],
+      ['Create New Role screen while entering a role name', 'نموذج إنشاء دور أثناء إدخال اسم الدور'],
+      ['Roles list with the Create New Role action', 'قائمة الأدوار مع زر إنشاء دور جديد'],
+      ['Roles list showing a successful role-creation notification', 'قائمة الأدوار مع إشعار بنجاح إنشاء الدور']
     ];
 
     return descriptions.map(function (description, index) {
       return {
         src: assetRoot + 'mosaic-create-role-' + padGalleryNumber(index + 1) + '.png',
-        alt: galleryLanguage === 'ar'
-          ? (arabicLabel || 'مسار إنشاء دور جديد') + ' — الشاشة ' + localizeGalleryNumber(index + 1, 'ar')
-          : description,
+        alt: galleryLanguage === 'ar' ? description[1] : description[0],
         width: 1440,
         height: 1024
       };
@@ -796,20 +833,18 @@
   function buildMosaicModifyRolesSlides(galleryLanguage) {
     var assetRoot = 'assets/img/projects/';
     var descriptions = [
-      'Roles list with the Edit Role action open',
-      'Edit Role screen showing the unsaved changes confirmation dialog',
-      'Edit Role screen with expanded permissions and selected access rules',
-      'Edit Role screen with mixed permission selections',
-      'Roles list showing an error notification after an update attempt',
-      'Roles list showing the successful role update notification'
+      ['Roles list with the Edit Role action open', 'قائمة الأدوار مع خيار تعديل الدور في قائمة الإجراءات'],
+      ['Edit Role screen showing the unsaved changes confirmation dialog', 'نافذة للتأكيد بشأن التغييرات غير المحفوظة أثناء تعديل الدور'],
+      ['Edit Role screen with expanded permissions and selected access rules', 'نموذج تعديل دور مع صلاحيات موسّعة وقواعد وصول محدّدة'],
+      ['Edit Role screen with mixed permission selections', 'نموذج تعديل دور مع مجموعات صلاحيات تتضمن خيارات محدّدة وأخرى غير محدّدة'],
+      ['Roles list showing an error notification after an update attempt', 'قائمة الأدوار مع إشعار بتعذّر التحديث'],
+      ['Roles list showing the successful role update notification', 'قائمة الأدوار مع إشعار بنجاح تحديث الدور']
     ];
 
     return descriptions.map(function (description, index) {
       return {
         src: assetRoot + 'mosaic-modify-roles-' + padGalleryNumber(index + 1) + '.png',
-        alt: galleryLanguage === 'ar'
-          ? 'مسار تعديل الأدوار — الشاشة ' + localizeGalleryNumber(index + 1, 'ar')
-          : description,
+        alt: galleryLanguage === 'ar' ? description[1] : description[0],
         width: 1440,
         height: 1024
       };
@@ -819,26 +854,24 @@
   function buildMosaicCreateHardwareSetSlides(galleryLanguage) {
     var assetRoot = 'assets/img/projects/';
     var descriptions = [
-      'Hardware Sets empty state with Create Hardware Set action',
-      'Hardware list showing the Delete Hardware confirmation dialog',
-      'Hardware list with a selected hardware record',
-      'Hardware list showing a successful export notification',
-      'Hardware list showing an export-in-progress notification',
-      'Hardware Sets list with filters and records',
-      'Hardware Sets list with records',
-      'Hardware Sets list before creating a new hardware set',
-      'Create New Hardware Set form with completed fields',
-      'Create New Hardware Set form before data entry',
-      'Hardware Sets list showing an error notification',
-      'Hardware Sets list showing a successful creation notification'
+      ['Hardware Sets empty state with Create Hardware Set action', 'قائمة مجموعات التجهيزات فارغة مع زر إنشاء مجموعة'],
+      ['Hardware list showing the Delete Hardware confirmation dialog', 'قائمة التجهيزات مع نافذة تأكيد حذف أحد العناصر'],
+      ['Hardware list with a selected hardware record', 'قائمة التجهيزات مع تحديد أحد السجلات'],
+      ['Hardware list showing a successful export notification', 'قائمة التجهيزات مع إشعار بنجاح التصدير'],
+      ['Hardware list showing an export-in-progress notification', 'قائمة التجهيزات مع إشعار بأن التصدير جارٍ'],
+      ['Hardware Sets table with the name filter active', 'جدول مجموعات التجهيزات مع تفعيل حقل تصفية الاسم'],
+      ['Hardware Sets list with records', 'جدول سجلات مجموعات التجهيزات'],
+      ['Hardware Sets list before creating a new hardware set', 'قائمة مجموعات التجهيزات قبل إنشاء مجموعة جديدة'],
+      ['Create New Hardware Set form with completed fields', 'نموذج إنشاء مجموعة تجهيزات بعد تعبئة الحقول'],
+      ['Create New Hardware Set form before data entry', 'نموذج إنشاء مجموعة تجهيزات قبل تعبئة الحقول'],
+      ['Hardware Sets list showing an error notification', 'قائمة مجموعات التجهيزات مع إشعار خطأ'],
+      ['Hardware Sets list showing a successful creation notification', 'قائمة مجموعات التجهيزات مع إشعار بنجاح إنشاء المجموعة']
     ];
 
     return descriptions.map(function (description, index) {
       return {
         src: assetRoot + 'mosaic-create-hardware-set-' + padGalleryNumber(index + 1) + '.png',
-        alt: galleryLanguage === 'ar'
-          ? 'مسار إنشاء مجموعة تجهيزات — الشاشة ' + localizeGalleryNumber(index + 1, 'ar')
-          : description,
+        alt: galleryLanguage === 'ar' ? description[1] : description[0],
         width: 1440,
         height: 1024
       };
@@ -848,22 +881,20 @@
   function buildMosaicSetsManagementSlides(galleryLanguage) {
     var assetRoot = 'assets/img/projects/';
     var descriptions = [
-      'Sets Management screen with three hardware records selected',
-      'Sets Management screen with two hardware records selected',
-      'Sets Management screen with two selected hardware records and an empty products list',
-      'Sets Management screen with one hardware record selected',
-      'Sets Management screen with no hardware records selected',
-      'Sets Management screen with an empty products list',
-      'Sets Management screen with a selected hardware set in inline edit mode',
-      'Sets Management screen before selecting a hardware set'
+      ['Sets Management screen with hardware selected and products listed', 'إدارة مجموعات التجهيزات مع سجلّات تجهيزات محدّدة ومنتجات مدرجة'],
+      ['Sets Management screen with two hardware records selected and products listed', 'إدارة مجموعات التجهيزات مع سجلَّي تجهيزات محدّدين ومنتجات مدرجة'],
+      ['Sets Management screen with hardware selected and an empty products list', 'إدارة مجموعات التجهيزات مع تجهيزات محدّدة وقائمة منتجات فارغة'],
+      ['Sets Management screen with one hardware record selected', 'إدارة مجموعات التجهيزات مع سجل تجهيزات واحد محدّد'],
+      ['Sets Management screen with no hardware records selected', 'إدارة مجموعات التجهيزات دون تحديد أي سجل تجهيزات'],
+      ['Sets Management screen with an empty products list', 'إدارة مجموعات التجهيزات مع قائمة منتجات فارغة'],
+      ['Sets Management screen with a selected hardware set in inline edit mode', 'تعديل مجموعة تجهيزات محدّدة مباشرةً داخل الجدول'],
+      ['Sets Management screen before selecting a hardware set', 'إدارة مجموعات التجهيزات قبل اختيار مجموعة']
     ];
 
     return descriptions.map(function (description, index) {
       return {
         src: assetRoot + 'mosaic-sets-management-' + padGalleryNumber(index + 1) + '.png',
-        alt: galleryLanguage === 'ar'
-          ? 'إدارة مجموعات التجهيزات — الشاشة ' + localizeGalleryNumber(index + 1, 'ar')
-          : description,
+        alt: galleryLanguage === 'ar' ? description[1] : description[0],
         width: 1920,
         height: 1024
       };
@@ -873,19 +904,17 @@
   function buildMosaicModifyUsersSuperAdminSlides(galleryLanguage) {
     var assetRoot = 'assets/img/projects/';
     var descriptions = [
-      'Edit user screen showing the unsaved changes confirmation dialog',
-      'Edit user screen with profile, organization, and assigned roles',
-      'User Management list showing an error notification',
-      'User Management list showing a successful update notification',
-      'User Management list with the Edit action open'
+      ['Edit user screen showing the unsaved changes confirmation dialog', 'نافذة للتأكيد بشأن التغييرات غير المحفوظة أثناء تعديل مستخدم'],
+      ['Edit user screen with profile, organization, and assigned roles', 'نموذج تعديل مستخدم يعرض الملف الشخصي والمؤسسة والأدوار المسندة'],
+      ['User Management list showing an error notification', 'قائمة المستخدمين مع إشعار بتعذّر التحديث'],
+      ['User Management list showing a successful update notification', 'قائمة المستخدمين مع إشعار بنجاح التحديث'],
+      ['User Management list with the Edit action open', 'قائمة المستخدمين مع خيار التعديل في قائمة الإجراءات']
     ];
 
     return descriptions.map(function (description, index) {
       return {
         src: assetRoot + 'mosaic-modify-users-super-admin-' + padGalleryNumber(index + 1) + '.png',
-        alt: galleryLanguage === 'ar'
-          ? 'تعديل المستخدمين بصلاحية المسؤول الأعلى — الشاشة ' + localizeGalleryNumber(index + 1, 'ar')
-          : description,
+        alt: galleryLanguage === 'ar' ? description[1] : description[0],
         width: 1440,
         height: 1024
       };
@@ -928,6 +957,7 @@
     mediaButton.type = 'button';
     mediaButton.setAttribute('data-case-lightbox-media', '');
     image.className = 'case-study-lightbox__image';
+    image.setAttribute('aria-hidden', 'true');
     image.decoding = 'async';
     image.draggable = false;
     caption.className = 'case-study-lightbox__caption';
@@ -1077,7 +1107,7 @@
         galleryItems = buildApplicantPortalSlides(galleryLanguage);
       } else if (galleryType === 'website') {
         galleryItems = buildWebsiteSlides(galleryLanguage);
-      } else if (galleryType === 'mosaic-create-role') {
+      } else if (galleryType === 'mosaic-create-role' || galleryType === 'mosaic-role-management') {
         galleryItems = buildMosaicCreateRoleSlides(galleryLanguage);
       } else if (galleryType === 'mosaic-modify-roles') {
         galleryItems = buildMosaicModifyRolesSlides(galleryLanguage);
@@ -1085,8 +1115,6 @@
         galleryItems = buildMosaicCreateHardwareSetSlides(galleryLanguage);
       } else if (galleryType === 'mosaic-sets-management') {
         galleryItems = buildMosaicSetsManagementSlides(galleryLanguage);
-      } else if (galleryType === 'mosaic-role-management') {
-        galleryItems = buildMosaicCreateRoleSlides(galleryLanguage, 'مسار إدارة الأدوار');
       } else if (galleryType === 'mosaic-modify-users-super-admin') {
         galleryItems = buildMosaicModifyUsersSuperAdminSlides(galleryLanguage);
       } else {
@@ -1099,31 +1127,44 @@
         return;
       }
 
+      var existingSlides = stage.querySelectorAll('[data-case-carousel-slide]');
       var fragment = document.createDocumentFragment();
-      galleryItems.forEach(function (item, index) {
-        var slide = document.createElement('figure');
-        var zoomButton = document.createElement('button');
-        var image = document.createElement('img');
+      var renderedSlides = galleryItems.map(function (item, index) {
+        var slide = existingSlides[index];
+        var zoomButton;
 
-        slide.className = 'case-study-carousel__slide';
-        slide.setAttribute('data-case-carousel-slide', '');
-        slide.setAttribute('role', 'group');
-        slide.setAttribute('aria-roledescription', galleryLanguage === 'ar' ? 'شريحة' : 'slide');
-        slide.setAttribute('aria-label', localizeGalleryNumber(index + 1, galleryLanguage) +
-          (galleryLanguage === 'ar' ? ' من ' : ' of ') +
-          localizeGalleryNumber(galleryItems.length, galleryLanguage));
+        if (slide) {
+          zoomButton = slide.querySelector('[data-case-carousel-zoom]');
+        } else {
+          slide = document.createElement('figure');
+          zoomButton = document.createElement('button');
+          var image = document.createElement('img');
 
-        image.setAttribute('data-case-carousel-src', item.src);
-        image.alt = item.alt;
-        image.width = item.width;
-        image.height = item.height;
-        image.decoding = 'async';
-        image.loading = 'lazy';
-        image.draggable = false;
+          slide.className = 'case-study-carousel__slide';
+          slide.setAttribute('data-case-carousel-slide', '');
+          slide.setAttribute('role', 'group');
+          slide.setAttribute('aria-roledescription', galleryLanguage === 'ar' ? 'شريحة' : 'slide');
+          slide.setAttribute('aria-label', localizeGalleryNumber(index + 1, galleryLanguage) +
+            (galleryLanguage === 'ar' ? ' من ' : ' of ') +
+            localizeGalleryNumber(galleryItems.length, galleryLanguage));
 
-        zoomButton.className = 'case-study-carousel__zoom';
-        zoomButton.type = 'button';
-        zoomButton.setAttribute('data-case-carousel-zoom', '');
+          image.setAttribute('data-case-carousel-src', item.src);
+          image.alt = item.alt;
+          image.setAttribute('aria-hidden', 'true');
+          image.width = item.width;
+          image.height = item.height;
+          image.decoding = 'async';
+          image.loading = 'lazy';
+          image.draggable = false;
+
+          zoomButton.className = 'case-study-carousel__zoom';
+          zoomButton.type = 'button';
+          zoomButton.setAttribute('data-case-carousel-zoom', '');
+          zoomButton.appendChild(image);
+          slide.appendChild(zoomButton);
+          fragment.appendChild(slide);
+        }
+
         zoomButton.setAttribute('aria-label', (galleryLanguage === 'ar' ? 'فتح الصورة بالحجم الكامل: ' :
           'Open full-size image: ') + item.alt);
         zoomButton.addEventListener('click', function () {
@@ -1137,14 +1178,10 @@
             }
           );
         });
-
-        zoomButton.appendChild(image);
-        slide.appendChild(zoomButton);
-        fragment.appendChild(slide);
+        return slide;
       });
       stage.appendChild(fragment);
 
-      var renderedSlides = Array.prototype.slice.call(stage.querySelectorAll('[data-case-carousel-slide]'));
       var pairCount = Math.max(1, renderedSlides.length - 1);
 
       function showSlide(nextIndex) {
@@ -1491,6 +1528,13 @@
   }
 
   function scrollToCaseStudyTop() {
+    scrollingSection = null;
+    initialSectionHash = null;
+    if (window.location.hash) {
+      var url = new URL(window.location.href);
+      url.hash = '';
+      window.history.replaceState(window.history.state, '', url);
+    }
     window.scrollTo({
       top: 0,
       left: 0,
@@ -1511,11 +1555,6 @@
       scrollToCaseStudyTop();
       setReadingView(button.getAttribute('data-reading-switch'), { updateUrl: true, animate: true });
     });
-  });
-
-  window.addEventListener('popstate', function () {
-    var viewFromUrl = new URLSearchParams(window.location.search).get('view');
-    setReadingView(viewFromUrl === 'tldr' ? 'tldr' : 'details', { updateUrl: false, animate: false });
   });
 
   // Five persistent text sizes reuse the theme selector's vertical slider.
@@ -1605,7 +1644,7 @@
 
   applyTextSize(readSavedTextSize(), false);
   setupReadingLineHeight();
-  commitReadingView(readingView, true);
+  commitReadingView(readingViewForLocation(), true);
 
   function setupReadingLineHeight() {
     const key = 'caseStudyLineHeight';
@@ -1729,13 +1768,38 @@
     });
   }
 
+  function visitCaseSection(link, target) {
+    initialSectionHash = null;
+    if (window.location.hash !== link.hash) {
+      window.history.pushState(window.history.state, '', link.hash);
+    }
+    sidebarTracking.activate(link);
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollingSection = reduceMotion ? null : {
+      target: target,
+      hash: link.hash,
+      top: window.scrollY + target.getBoundingClientRect().top
+    };
+    target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+  }
+
+  document.addEventListener('scrollend', function () {
+    var destination = scrollingSection;
+    scrollingSection = null;
+    if (!destination || window.location.hash !== destination.hash) return;
+    // Lazy media can move a distant section while the browser is scrolling.
+    var position = window.scrollY + destination.target.getBoundingClientRect().top;
+    if (Math.abs(position - destination.top) > 1) {
+      destination.target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  });
+
   // Section links use the case-study content itself for quick in-page travel.
   navigationLinks.forEach(function (link) {
     link.addEventListener('click', function (event) {
-      var target = document.querySelector(link.getAttribute('href'));
-      if (!target) {
-        return;
-      }
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var target = sectionForLink(link);
+      if (!target) return;
 
       event.preventDefault();
       if (body.classList.contains('mobile-nav--is--visible')) {
@@ -1743,11 +1807,7 @@
         target.focus({ preventScroll: true });
       }
       setMobileNavigation(false);
-      sidebarTracking.activate(link);
-      target.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start'
-      });
+      visitCaseSection(link, target);
     });
   });
 
@@ -1951,6 +2011,8 @@
     }
 
     function cancelPending() {
+      initialSectionHash = null;
+      scrollingSection = null;
       if (pendingLink) { clearPending(); schedule(); }
     }
     window.addEventListener('wheel', cancelPending, { passive: true });
@@ -1978,8 +2040,8 @@
   var caseStudyFooter = document.querySelector('.case-study-footer');
   var desktopCaseNavigation = createDesktopCaseNavigation();
   var compactCaseNavigation = createCompactCaseNavigation();
-  var sidebarTracking = trackSidebarNavigation(Array.from(navigationLinks).map(function (link) {
-    return { link: link, section: document.getElementById(link.getAttribute('href').slice(1)) };
+  var sidebarTracking = trackSidebarNavigation(navigationLinks.map(function (link) {
+    return { link: link, section: sectionForLink(link) };
   }), {
     anchorClearance: true,
     footer: caseStudyFooter,
@@ -1996,9 +2058,48 @@
   mobileToc?.addEventListener('click', function (event) {
     var link = event.target.closest('a');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    var sidebarLink = Array.from(navigationLinks).find(function (item) { return item.hash === link.hash && !item.hidden; });
-    if (sidebarLink) sidebarTracking.activate(sidebarLink);
+    var sidebarLink = sectionLinkForHash(link.hash);
+    var target = sidebarLink && !sidebarLink.hidden && sectionForLink(sidebarLink);
+    if (!target) return;
+    event.preventDefault();
+    link.closest('details').open = false;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    visitCaseSection(sidebarLink, target);
   });
+
+  var sectionNavigationFrame;
+  function syncSectionFromLocation() {
+    initialSectionHash = null;
+    scrollingSection = null;
+    setReadingView(readingViewForLocation(), { updateUrl: false, animate: false });
+    window.cancelAnimationFrame(sectionNavigationFrame);
+    var hash = window.location.hash;
+    var link = sectionLinkForHash(hash);
+    var target = link && sectionForLink(link);
+    if (!target) {
+      sidebarTracking.refresh();
+      return;
+    }
+    // Let the browser restore history and the compact header set its offset first.
+    sectionNavigationFrame = window.requestAnimationFrame(function () {
+      if (window.location.hash !== hash) return;
+      sidebarTracking.activate(link);
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    if (!sectionLinkForHash(initialSectionHash)) return;
+    // The localized fonts can change the height of content above the target.
+    function alignInitialSection() {
+      if (window.location.hash === initialSectionHash) syncSectionFromLocation();
+    }
+    if (document.fonts) document.fonts.ready.then(alignInitialSection);
+    else alignInitialSection();
+  }, { once: true });
+  window.addEventListener('popstate', syncSectionFromLocation);
+  window.addEventListener('hashchange', syncSectionFromLocation);
 
   if ('IntersectionObserver' in window) {
     if (closingSection) {

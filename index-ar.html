@@ -93,31 +93,41 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@graph": [{
+      "@graph": [
+        {
           "@type": "Person",
           "@id": "https://galalhelany.com/#person",
-          "name": "جلال حيلاني",
-          "alternateName": "Galal Helany",
+          "name": "Galal Helany",
+          "alternateName": "جلال حيلاني",
           "url": "https://galalhelany.com/",
           "image": "https://galalhelany.com/assets/img/Galal%20Helany.png",
-          "jobTitle": "مصمم منتجات رقمية أول",
-          "description": "جلال حيلاني، مصمم منتجات رقمية أول متخصص في تصميم المنتجات الرقمية وتجربة المستخدم، مع خبرة في الأنظمة المؤسسية المعقدة ومنتجات SaaS وERP وتصميم أنظمة الواجهات.",
+          "jobTitle": "Senior Product Designer",
+          "description": "Senior Product Designer based in Syria, specializing in SaaS, enterprise products, ERP systems, UX/UI design, design systems, and frontend development.",
           "address": {
             "@type": "PostalAddress",
             "addressCountry": "SY"
           },
           "knowsAbout": [
-            "تصميم المنتجات الرقمية",
-            "تصميم تجربة المستخدم",
-            "تصميم واجهات المستخدم",
-            "تصميم أنظمة SaaS",
-            "تصميم أنظمة ERP",
-            "تصميم لوحات التحكم",
-            "تصميم تطبيقات الجوال",
-            "أنظمة التصميم",
-            "التعاون مع مطوري الواجهة الأمامية"
+            "Product Design",
+            "User Experience Design",
+            "User Interface Design",
+            "User Research",
+            "Information Architecture",
+            "SaaS Product Design",
+            "Enterprise Software Design",
+            "ERP Product Design",
+            "Design Systems",
+            "Design Engineering",
+            "UX Engineering",
+            "Frontend Development",
+            "Digital Product Development",
+            "Web Accessibility",
+            "Interactive Prototyping"
           ],
-          "knowsLanguage": ["العربية", "الإنجليزية"],
+          "knowsLanguage": [
+            "en",
+            "ar"
+          ],
           "sameAs": [
             "https://www.linkedin.com/in/galalhelany",
             "https://www.behance.net/galalhelany",
@@ -128,25 +138,65 @@
           "@type": "WebSite",
           "@id": "https://galalhelany.com/#website",
           "url": "https://galalhelany.com/",
-          "name": "محفظة جلال حيلاني",
-          "inLanguage": "ar",
+          "name": "Galal Helany",
+          "inLanguage": [
+            "en",
+            "ar"
+          ],
           "publisher": {
             "@id": "https://galalhelany.com/#person"
-          }
+          },
+          "alternateName": "جلال حيلاني"
         },
         {
           "@type": "ProfilePage",
           "@id": "https://galalhelany.com/index-ar.html#profile",
           "url": "https://galalhelany.com/index-ar.html",
-          "name": "جلال حيلاني | مصمم منتجات رقمية أول — UX/UI & Product Design",
-          "headline": "جلال حيلاني | مصمم منتجات رقمية أول — UX/UI & Product Design",
-          "description": "جلال حيلاني، مصمم منتجات رقمية أول متخصص في تصميم المنتجات الرقمية وتجربة المستخدم، مع خبرة في الأنظمة المؤسسية المعقدة ومنتجات SaaS وERP وتصميم أنظمة الواجهات.",
+          "name": "جلال حيلاني — مصمم منتجات رقمية أول",
+          "headline": "جلال حيلاني — مصمم منتجات رقمية أول",
+          "description": "مصمم منتجات رقمية أول مقيم في سوريا، متخصص في منتجات البرمجيات كخدمة (SaaS)، والمنتجات المؤسسية، وأنظمة تخطيط موارد المؤسسات (ERP)، وتصميم تجربة المستخدم وواجهاته، وأنظمة التصميم، وتطوير الواجهات الأمامية.",
           "inLanguage": "ar",
           "mainEntity": {
             "@id": "https://galalhelany.com/#person"
           },
           "isPartOf": {
             "@id": "https://galalhelany.com/#website"
+          },
+          "relatedLink": "https://galalhelany.com/",
+          "hasPart": [
+            {
+              "@type": "Article",
+              "@id": "https://galalhelany.com/hamdan-awards-case-study-ar.html#article",
+              "url": "https://galalhelany.com/hamdan-awards-case-study-ar.html",
+              "headline": "دراسة حالة تصميم منصة جوائز حمدان",
+              "author": {
+                "@id": "https://galalhelany.com/#person"
+              }
+            },
+            {
+              "@type": "Article",
+              "@id": "https://galalhelany.com/mosaic-arc-erp-case-study-ar.html#article",
+              "url": "https://galalhelany.com/mosaic-arc-erp-case-study-ar.html",
+              "headline": "دراسة حالة تصميم Mosaic ERP",
+              "author": {
+                "@id": "https://galalhelany.com/#person"
+              }
+            }
+          ],
+          "mentions": {
+            "@id": "https://masaa.app/#app"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://masaa.app/#app",
+          "url": "https://masaa.app/",
+          "name": "Masaa",
+          "alternateName": "مسعى",
+          "image": "https://galalhelany.com/assets/img/projects/masaa-desktop-mobile.webp?v=d85fcedd42cf",
+          "isAccessibleForFree": true,
+          "creator": {
+            "@id": "https://galalhelany.com/#person"
           }
         }
       ]
@@ -163,7 +213,7 @@
   <link href="assets/css/font.css?v=20261029-products-2" rel="stylesheet">
   <link href="assets/css/variables.css?v=20261029-products-2" rel="stylesheet">
   <link href="assets/css/color.css?v=20261120-mobile-theme-motion" rel="stylesheet">
-  <link href="assets/css/style.css?v=20261129-hero" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261129-about-spacing" rel="stylesheet">
   <link href="assets/css/grid.css" rel="stylesheet">
   <link href="assets/css/media-queries.css?v=20261129-headings" rel="stylesheet">
 
@@ -178,7 +228,7 @@
 
 
 <style>#mobile-portfolio { display: none; }</style>
-<link rel="stylesheet" href="assets/css/mobile.css?v=20261129-hero" media="(max-width: 1020px)">
+<link rel="stylesheet" href="assets/css/mobile.css?v=20261129-about-spacing" media="(max-width: 1020px)">
   <link rel="stylesheet" href="assets/css/portfolio-header.css?v=20261129-hero">
   <script src="assets/js/mobile-boot.js?v=20261129-hero" data-kind="home"></script>
   <script src="assets/js/portfolio-header.js?v=20261125-slider-haptics" defer></script>
@@ -254,8 +304,8 @@
                 </div>
                 <div class="mp-work-artwork">
                   <a class="mp-project-image mp-work-image-pair" href="hamdan-awards-case-study-ar.html" aria-label="عرض دراسة حالة جوائز حمدان">
-                    <img data-work-image="light" src="assets/img/mobile-work/hamdan-awards-light.webp" alt="شعار مؤسسة حمدان بن راشد آل مكتوم للعلوم الطبية والتربوية" width="427" height="400" loading="lazy">
-                    <img data-work-image="dark" src="assets/img/mobile-work/hamdan-awards.webp" alt="شعار مؤسسة حمدان بن راشد آل مكتوم للعلوم الطبية والتربوية" width="427" height="400" loading="lazy">
+                    <img data-work-image="light" src="assets/img/mobile-work/hamdan-awards-light.webp" alt="" width="427" height="400" loading="lazy">
+                    <img data-work-image="dark" src="assets/img/mobile-work/hamdan-awards.webp" alt="" width="427" height="400" loading="lazy">
                   </a>
                 </div>
                 <div class="mp-card-copy">
@@ -275,8 +325,8 @@
                 </div>
                 <div class="mp-work-artwork">
                   <a class="mp-project-image mp-work-image-pair" href="mosaic-arc-erp-case-study-ar.html" aria-label="عرض دراسة حالة Mosaic ARC ERP">
-                    <img data-work-image="light" src="assets/img/mobile-work/mosaic-arc-erp-light.webp" alt="شعار Mosaic ARC ERP مع أشكال هندسية" width="427" height="400" loading="lazy">
-                    <img data-work-image="dark" src="assets/img/mobile-work/mosaic-arc-erp.webp" alt="شعار Mosaic ARC ERP مع أشكال هندسية" width="427" height="400" loading="lazy">
+                    <img data-work-image="light" src="assets/img/mobile-work/mosaic-arc-erp-light.webp" alt="" width="427" height="400" loading="lazy">
+                    <img data-work-image="dark" src="assets/img/mobile-work/mosaic-arc-erp.webp" alt="" width="427" height="400" loading="lazy">
                   </a>
                 </div>
                 <div class="mp-card-copy">
@@ -296,8 +346,8 @@
                 </div>
                 <div class="mp-work-artwork">
                   <div class="mp-project-image mp-work-image-pair">
-                    <img data-work-image="light" src="assets/img/mobile-work/laffah-light.webp" alt="شعار مطاعم لفاح فوق صورة لأحد الأطباق" width="427" height="400" loading="lazy">
-                    <img data-work-image="dark" src="assets/img/mobile-work/laffah.webp" alt="شعار مطاعم لفاح فوق صورة لأحد الأطباق" width="427" height="400" loading="lazy">
+                    <img data-work-image="light" src="assets/img/mobile-work/laffah-light.webp" alt="" width="427" height="400" loading="lazy">
+                    <img data-work-image="dark" src="assets/img/mobile-work/laffah.webp" alt="" width="427" height="400" loading="lazy">
                   </div>
                 </div>
                 <div class="mp-card-copy">
@@ -313,8 +363,8 @@
                 </div>
                 <div class="mp-work-artwork">
                   <div class="mp-project-image mp-work-image-pair">
-                    <img data-work-image="light" src="assets/img/mobile-work/abh-manufacturing-light.webp" alt="شعار ABH Architectural Builders Hardware" width="427" height="400" loading="lazy">
-                    <img data-work-image="dark" src="assets/img/mobile-work/abh-manufacturing.webp" alt="شعار ABH Architectural Builders Hardware" width="427" height="400" loading="lazy">
+                    <img data-work-image="light" src="assets/img/mobile-work/abh-manufacturing-light.webp" alt="" width="427" height="400" loading="lazy">
+                    <img data-work-image="dark" src="assets/img/mobile-work/abh-manufacturing.webp" alt="" width="427" height="400" loading="lazy">
                   </div>
                 </div>
                 <div class="mp-card-copy">
@@ -330,8 +380,8 @@
                 </div>
                 <div class="mp-work-artwork">
                   <div class="mp-project-image mp-work-image-pair">
-                    <img data-work-image="light" src="assets/img/mobile-work/arab-tourism-organization-light.webp" alt="شعار المنظمة العربية للسياحة" width="427" height="400" loading="lazy">
-                    <img data-work-image="dark" src="assets/img/mobile-work/arab-tourism-organization.webp" alt="شعار المنظمة العربية للسياحة" width="427" height="400" loading="lazy">
+                    <img data-work-image="light" src="assets/img/mobile-work/arab-tourism-organization-light.webp" alt="" width="427" height="400" loading="lazy">
+                    <img data-work-image="dark" src="assets/img/mobile-work/arab-tourism-organization.webp" alt="" width="427" height="400" loading="lazy">
                   </div>
                 </div>
                 <div class="mp-card-copy">
@@ -366,14 +416,10 @@
         <div class="mp-section mp-content-slot" data-mobile-content="markets"></div>
       </div>
       <div class="mp-panel" data-mobile-panel="about">
-        <div class="mp-page-heading mp-wrap"><h2 class="mp-title" tabindex="-1">نبذة عني</h2></div>
+        <div class="mp-page-heading mp-wrap" data-mobile-content="about-heading"></div>
         <div class="mp-about">
           <img class="mp-portrait" src="assets/img/optimized/galal-helany-640.webp" srcset="assets/img/optimized/galal-helany-640.webp 640w, assets/img/optimized/galal-helany-1200.webp 1200w" sizes="100vw" alt="صورة شخصية لجلال حيلاني" width="1200" height="1200" loading="lazy" decoding="async">
-          <div class="mp-prose mp-wrap">
-            <p class="mp-profile-name">جلال حيلاني</p>
-            <p class="mp-role">مصمم منتجات رقمية أول</p>
-            <p>بدأ اهتمامي بالحواسيب في سن التاسعة، حين دفعني الفضول إلى اكتشاف كيفية تصميم الواجهات وبناء التجارب الرقمية. ومع مرور السنوات، تطور هذا الاهتمام إلى مسار مهني يجمع بين التصميم البصري وتجربة المستخدم وتصميم المنتجات الرقمية.</p><p>اليوم، أعمل بصفتي مصمم منتجات رقمية أول، بخبرة تتجاوز 6 سنوات في UX/UI وأكثر من 10 سنوات في التصميم البصري. أركز على تصميم منتجات رقمية واضحة وسهلة الاستخدام، مع خبرة متخصصة في منتجات SaaS والأنظمة المؤسسية المعقدة، حيث يتطلب التصميم فهمًا عميقًا للعمليات واحتياجات المستخدمين والمتطلبات التقنية.</p><p>تساعدني خلفيتي في تطوير الواجهات الأمامية على الربط بين التصميم والتنفيذ، واتخاذ قرارات تراعي قابلية الاستخدام والجدوى التقنية وقابلية التوسع. كما تمنحني خبرتي في الهوية البصرية والعلامات التجارية والتسويق الرقمي منظورًا أشمل عند تصميم تجارب متكاملة تجمع بين الوظيفة والاتساق البصري.</p><p>مقيم في سوريا · متاح للعمل عن بُعد</p>
-          </div>
+          <div class="mp-prose mp-wrap" data-mobile-content="portfolio-biography"></div>
         </div>
         <div class="mp-section mp-content-slot mp-wrap" data-mobile-content="principles"></div>
       </div>
@@ -481,61 +527,61 @@
         </div>
 
         <!-- شريط شعارات العملاء: تنسخ JavaScript المجموعة مرة واحدة لإنشاء حركة متصلة. -->
-        <div class="client-logo-marquee" id="clients" aria-label="مجموعة مختارة من العملاء والمؤسسات">
+        <div class="client-logo-marquee" id="clients" role="group" aria-label="مجموعة مختارة من العملاء والمؤسسات">
           <div class="client-logo-marquee__track">
-            <div class="client-logo-marquee__group" role="list">
-              <a class="client-logo-marquee__item" role="listitem" href="https://www.welthungerhilfe.org/"
+            <div class="client-logo-marquee__group">
+              <a class="client-logo-marquee__item" href="https://www.welthungerhilfe.org/"
                 target="_blank" rel="noopener noreferrer"><img
-                  src="assets/img/client-logos/welthungerhilfe.png" alt="Welthungerhilfe" width="1808" height="858"
+                  src="assets/img/client-logos/welthungerhilfe.png" alt="فيلت هونغر هيلفه" width="1808" height="858"
                   loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://rakawards.ae/" target="_blank"
+              <a class="client-logo-marquee__item" href="https://rakawards.ae/" target="_blank"
                 rel="noopener noreferrer"><img
                   src="assets/img/client-logos/rak-education-awards.png" alt="جائزة رأس الخيمة للتميز التعليمي"
                   width="853" height="543" loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="http://www.silverstoneholding.com/"
+              <a class="client-logo-marquee__item" href="http://www.silverstoneholding.com/"
                 target="_blank" rel="noopener noreferrer"><img
-                  src="assets/img/client-logos/silver-stone.png" alt="Silver Stone" width="975" height="350"
+                  src="assets/img/client-logos/silver-stone.png" alt="سيلفر ستون" width="975" height="350"
                   loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://www.laffahrestaurants.com/"
+              <a class="client-logo-marquee__item" href="https://www.laffahrestaurants.com/"
                 target="_blank" rel="noopener noreferrer"><img
                   src="assets/img/client-logos/laffah-restaurants.png" alt="مطاعم لفاح" width="447" height="451"
                   loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://rakawards.ae/" target="_blank"
+              <a class="client-logo-marquee__item" aria-hidden="true" tabindex="-1" href="https://rakawards.ae/" target="_blank"
                 rel="noopener noreferrer"><img
                   src="assets/img/client-logos/rak-education-awards-secondary.png"
-                  alt="جائزة رأس الخيمة للتميز التعليمي" width="853" height="543" loading="lazy"
+                  alt="" width="853" height="543" loading="lazy"
                   decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://www.ha.ae/ar" target="_blank"
+              <a class="client-logo-marquee__item" href="https://www.ha.ae/ar" target="_blank"
                 rel="noopener noreferrer"><img
                   src="assets/img/client-logos/hamdan-foundation.png"
                   alt="مؤسسة حمدان بن راشد آل مكتوم للعلوم الطبية والتربوية" width="1072" height="330" loading="lazy"
                   decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://www.atoorg.org/ar"
+              <a class="client-logo-marquee__item" href="https://www.atoorg.org/ar"
                 target="_blank" rel="noopener noreferrer"><img
-                  src="assets/img/client-logos/arab-organization.png" alt="منظمة عربية إقليمية" width="493" height="520"
+                  src="assets/img/client-logos/arab-organization.png" alt="المنظمة العربية للسياحة" width="493" height="520"
                   loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://abhmfg.com/" target="_blank"
+              <a class="client-logo-marquee__item" href="https://abhmfg.com/" target="_blank"
                 rel="noopener noreferrer"><img
-                  src="assets/img/client-logos/abh.png" alt="ABH لمواد البناء المعمارية" width="1051" height="236"
+                  src="assets/img/client-logos/abh.png" alt="ABH لتجهيزات البناء المعمارية" width="1051" height="236"
                   loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://www.se.com.sa/" target="_blank"
+              <a class="client-logo-marquee__item" href="https://www.se.com.sa/" target="_blank"
                 rel="noopener noreferrer"><img
                   src="assets/img/client-logos/se.png" alt="السعودية للطاقة" width="428" height="353" loading="lazy"
                   decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://melkhatib.com/" target="_blank"
+              <a class="client-logo-marquee__item" href="https://melkhatib.com/" target="_blank"
                 rel="noopener noreferrer"><img
-                  src="assets/img/client-logos/marwan-elkhatib.png" alt="Marwan Elkhatib Consultancy" width="980"
+                  src="assets/img/client-logos/marwan-elkhatib.png" alt="مروان الخطيب للاستشارات" width="980"
                   height="428" loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://boldholding.ae/" target="_blank"
+              <a class="client-logo-marquee__item" href="https://boldholding.ae/" target="_blank"
                 rel="noopener noreferrer"><img
-                  src="assets/img/client-logos/bold-invest.png" alt="Bold Invest" width="254" height="78"
+                  src="assets/img/client-logos/bold-invest.png" alt="بولد للاستثمار" width="254" height="78"
                   loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://www.six-group.com/en/home.html"
+              <a class="client-logo-marquee__item" href="https://www.six-group.com/en/home.html"
                 target="_blank" rel="noopener noreferrer"><img
-                  src="assets/img/client-logos/six-group.svg" alt="SIX Group" width="82" height="30"
+                  src="assets/img/client-logos/six-group.svg" alt="مجموعة SIX" width="82" height="30"
                   loading="lazy" decoding="async" fetchpriority="low"></a>
-              <a class="client-logo-marquee__item" role="listitem" href="https://www.getinge.com/" target="_blank"
-                rel="noopener noreferrer"><img src="assets/img/client-logos/getinge.svg" alt="Getinge"
+              <a class="client-logo-marquee__item" href="https://www.getinge.com/" target="_blank"
+                rel="noopener noreferrer"><img src="assets/img/client-logos/getinge.svg" alt="غيتينغه"
                   width="1024" height="159" loading="lazy" decoding="async" fetchpriority="low"></a>
             </div>
           </div>
@@ -557,7 +603,7 @@
                 <a class="project-card__media-link" href="https://www.ha.ae/ar" target="_blank"
                   rel="noopener noreferrer" data-project-cursor-zone="live"
                   aria-label="عرض منصة جوائز حمدان المباشرة">
-                  <img src="assets/img/projects/hamdan-awards-mockup.png" alt="نموذج واجهات منصة جوائز حمدان"
+                  <img src="assets/img/projects/hamdan-awards-mockup.png" alt="الصفحة الرئيسية لمؤسسة حمدان ومنصة التقديم وجدول مراجعة الطلبات للمحكّمين"
                     srcset="assets/img/optimized/hamdan-awards-mockup-768.webp 768w, assets/img/optimized/hamdan-awards-mockup-1536.webp 1536w"
                     sizes="(max-width: 760px) 100vw, (max-width: 1200px) 90vw, 1200px"
                     width="3057" height="1634" loading="lazy" decoding="async">
@@ -616,7 +662,7 @@
                 <a class="project-card__media-link" href="https://mosaic.arcerpsolutions.com/" target="_blank"
                   rel="noopener noreferrer" data-project-cursor-zone="live"
                   aria-label="عرض منصة Mosaic ARC ERP المباشرة">
-                  <img src="assets/img/projects/mosaic-arc-erp-mockup.png" alt="نموذج واجهات نظام Mosaic ARC ERP"
+                  <img src="assets/img/projects/mosaic-arc-erp-mockup.png" alt="مشغّل وحدات Mosaic ARC ERP ولوحة التحليلات ونموذج تعديل المؤسسة وجدول المستخدمين"
                     srcset="assets/img/optimized/mosaic-arc-erp-mockup-768.webp 768w, assets/img/optimized/mosaic-arc-erp-mockup-1536.webp 1536w"
                     sizes="(max-width: 760px) 100vw, (max-width: 1200px) 90vw, 1200px"
                     width="2796" height="2260" loading="lazy" decoding="async">
@@ -674,7 +720,7 @@
           <li class="project-card-item">
             <article class="project-card">
               <figure>
-                <img src="assets/img/projects/laffah-mockup.png" alt="نموذج واجهات لفاح للويب والجوال"
+                <img src="assets/img/projects/laffah-mockup.png" alt="موقع الطلب من لفاح على الحاسوب والهاتف، مع قائمة الطعام وخيارَي التوصيل والاستلام"
                   srcset="assets/img/optimized/laffah-mockup-768.webp 768w, assets/img/optimized/laffah-mockup-1536.webp 1536w"
                   sizes="(max-width: 760px) 100vw, (max-width: 1200px) 90vw, 1200px"
                   width="3003" height="2042" loading="lazy" decoding="async">
@@ -699,7 +745,7 @@
           <li class="project-card-item">
             <article class="project-card">
               <figure>
-                <img src="assets/img/projects/abh-manufacturing-mockup.png" alt="نموذج منصة منتجات ABH Manufacturing للويب والجوال"
+                <img src="assets/img/projects/abh-manufacturing-mockup.png" alt="موقع ABH لتجهيزات البناء مع عرض للمنتجات وقائمة التنقّل على الهاتف"
                   srcset="assets/img/optimized/abh-manufacturing-mockup-768.webp 768w, assets/img/optimized/abh-manufacturing-mockup-1536.webp 1536w"
                   sizes="(max-width: 760px) 100vw, (max-width: 1200px) 90vw, 1200px"
                   width="2824" height="1176" loading="lazy" decoding="async">
@@ -724,7 +770,7 @@
           <li class="project-card-item">
             <article class="project-card">
               <figure>
-                <img src="assets/img/projects/arab-tourism-organization-mockup.png" alt="نموذج واجهات موقع المنظمة العربية للسياحة"
+                <img src="assets/img/projects/arab-tourism-organization-mockup.png" alt="موقع المنظمة العربية للسياحة مع خريطة وبطاقات للوجهات وصفحات الأخبار"
                   srcset="assets/img/optimized/arab-tourism-organization-mockup-768.webp 768w, assets/img/optimized/arab-tourism-organization-mockup-1536.webp 1536w"
                   sizes="(max-width: 760px) 100vw, (max-width: 1200px) 90vw, 1200px"
                   width="3057" height="2018" loading="lazy" decoding="async">
@@ -766,7 +812,7 @@
                   <a class="project-card__case-content" href="https://masaa.app/" target="_blank" rel="noopener noreferrer" data-project-cursor-zone="live"
                     aria-label="زيارة مسعى (يفتح في علامة تبويب جديدة)">
                     <span class="project-card__date"><span aria-hidden="true"></span>منتج متاح</span>
-                    <img class="project-card__logo" src="assets/img/projects/masaa-logo.svg?v=574da225d067" alt="الشعار الرسمي لمسعى"
+                    <img class="project-card__logo" src="assets/img/projects/masaa-logo.svg?v=574da225d067" alt=""
                       width="292" height="138" loading="lazy" decoding="async">
                     <h3 class="project-card__name"><bdi>مسعى — Masaa</bdi></h3>
                     <p class="project-card__description">مؤقت تركيز مجاني يساعدك على مواصلة العمل دون مقاطعة تركيزك، يعتمد على أسلوب مرن مستوحى من تقنية <bdi dir="ltr">Flow&nbsp;Pomodoro.</bdi></p>
@@ -1252,12 +1298,18 @@
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="content">
 
-        <div class="biography">
-          <h2 class="homepage-section-label" id="about-title">من أنا</h2>
+        <header class="about-heading" id="about-heading">
+          <h2 class="about-identity mp-title" id="about-title" tabindex="-1">
+            <span class="about-identity__name">جلال حيلاني</span>
+            <span class="about-identity__role">مصمم منتجات رقمية أول</span>
+          </h2>
+        </header>
+        <div class="biography" id="portfolio-biography">
+          <p>أنا من سوريا وأتخصص في تصميم منتجات <bdi lang="en">SaaS</bdi> والمنتجات المؤسسية.</p>
           <p>بدأ اهتمامي بالحواسيب في سن التاسعة، حين دفعني الفضول إلى اكتشاف كيفية تصميم الواجهات وبناء التجارب الرقمية. ومع مرور السنوات، تطور هذا الاهتمام إلى مسار مهني يجمع بين التصميم البصري وتجربة المستخدم وتصميم المنتجات الرقمية.</p>
-          <p>اليوم، أعمل بصفتي مصمم منتجات رقمية أول، بخبرة تتجاوز 6 سنوات في UX/UI وأكثر من 10 سنوات في التصميم البصري. أركز على تصميم منتجات رقمية واضحة وسهلة الاستخدام، مع خبرة متخصصة في منتجات SaaS والأنظمة المؤسسية المعقدة، حيث يتطلب التصميم فهمًا عميقًا للعمليات واحتياجات المستخدمين والمتطلبات التقنية.</p>
+          <p>لدي أكثر من 6 سنوات من الخبرة في تصميم تجربة المستخدم والواجهات، وأكثر من 10 سنوات في التصميم البصري. أركز على تصميم منتجات رقمية واضحة وسهلة الاستخدام، انطلاقًا من فهم العمليات واحتياجات المستخدمين والمتطلبات التقنية.</p>
           <p>تساعدني خلفيتي في تطوير الواجهات الأمامية على الربط بين التصميم والتنفيذ، واتخاذ قرارات تراعي قابلية الاستخدام والجدوى التقنية وقابلية التوسع. كما تمنحني خبرتي في الهوية البصرية والعلامات التجارية والتسويق الرقمي منظورًا أشمل عند تصميم تجارب متكاملة تجمع بين الوظيفة والاتساق البصري.</p>
-          <p class="professional-information">مقيم في سوريا · متاح للعمل عن بُعد</p>
+          <p class="professional-information">متاح للعمل عن بُعد</p>
         </div>
       </div>
     </section>

@@ -13,7 +13,7 @@
       if (new URLSearchParams(window.location.search).get('view') === 'tldr') {
         target += '?view=tldr';
       }
-      window.location.replace(target);
+      window.location.replace(target + window.location.hash);
     }());
   </script>
 </head>

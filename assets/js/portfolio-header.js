@@ -294,19 +294,7 @@
 
   region.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (!link) return;
     if (link === locale) syncLocale();
-    if (link.closest('.mp-case-toc')) {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const section = document.getElementById(link.hash.slice(1));
-      if (!section) return;
-      event.preventDefault();
-      link.closest('details').open = false;
-      if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
-      section.tabIndex = -1;
-      section.focus({ preventScroll: true });
-      section.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-    }
   });
   locale.addEventListener('focus', syncLocale);
   locale.addEventListener('pointerdown', syncLocale);

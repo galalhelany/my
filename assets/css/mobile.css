@@ -113,13 +113,6 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .mp-role {
-    color: var(--mp-secondary);
-    font-size: 0.83rem;
-    line-height: 1.45;
-    font-weight: 700;
-  }
-
   .mp-title {
     max-inline-size: 16ch;
     font-size: clamp(2.1rem, 5.8vw + 0.85rem, 4.5rem);
@@ -157,8 +150,7 @@
 
   .mp-section { margin-block-start: clamp(32px, 6vw, 52px); }
 
-  .mp-main h2:where(:not(.mp-title)),
-  .mp-main .mp-profile-name {
+  .mp-main h2:where(:not(.mp-title)) {
     font-size: clamp(1.22rem, 2.8vw + 0.55rem, 1.8rem);
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -167,6 +159,15 @@
 
   .mp-page-heading { padding-block: clamp(28px, 6vw, 51px) 22px; }
   .mp-page-heading .mp-title { font-size: clamp(2.05rem, 5vw + 0.8rem, 3.9rem); }
+
+  .mp-page-heading[data-mobile-content='about-heading'] { padding-block-end: 0; }
+
+  .mp-page-heading .about-identity {
+    max-inline-size: none;
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+    letter-spacing: var(--tracking-h3);
+  }
 
   .mp-cards {
     display: grid;
@@ -264,7 +265,7 @@
   }
 
   .mp-card-copy p,
-  .mp-prose p:not(.mp-role, .mp-profile-name) {
+  .mp-prose p {
     color: var(--mp-secondary);
     font-size: var(--mp-body-size);
     line-height: var(--mp-body-leading);
@@ -553,12 +554,10 @@
     background: var(--mp-soft);
   }
 
-  .mp-prose > p:not(.mp-profile-name) {
+  .mp-prose .biography > p {
     max-inline-size: 60ch;
     margin-block-start: 13px;
   }
-  .mp-prose > .mp-role { margin-block-start: 4px; }
-
   .mp-content-slot, #mp-selected-title { scroll-margin-block-start: 8px; }
 
   /* These sections keep their original markup and desktop presentation. */
@@ -1041,9 +1040,9 @@
   }
 
   :dir(rtl) .mp-directional { transform: scaleX(-1); }
-  [lang='ar'] #mobile-portfolio :is(.mp-title, .mp-profile-name, h2, h3) { letter-spacing: normal; }
+  [lang='ar'] #mobile-portfolio :is(.mp-title, h2, h3) { letter-spacing: normal; }
   [lang='ar'] #mobile-portfolio .mp-title { line-height: 1.13; }
-  [lang='ar'] #mobile-portfolio :is(.mp-tab, .mp-button, .mp-role) { font-size: 0.91rem; }
+  [lang='ar'] #mobile-portfolio :is(.mp-tab, .mp-button) { font-size: 0.91rem; }
 
   .mp-visually-hidden {
     position: absolute;
