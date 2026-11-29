@@ -416,7 +416,7 @@
   var navigationLinks = document.querySelectorAll('.case-study-nav .item');
   var mobileToc = document.querySelector('.mp-case-toc');
   if (mobileToc && article) {
-    // Mosaic's localization scripts populate the article and sidebar before this script runs.
+    // Keep the compact table of contents in sync with the article navigation.
     var chevron = mobileToc.querySelector('svg');
     var rows = Array.from(navigationLinks).flatMap(function (link) {
       var target = document.getElementById(link.hash.slice(1));

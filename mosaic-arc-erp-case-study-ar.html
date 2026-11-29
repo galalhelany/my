@@ -79,18 +79,26 @@
   <link href="assets/css/font.css" rel="stylesheet">
   <link href="assets/css/variables.css" rel="stylesheet">
   <link href="assets/css/color.css?v=20261120-mobile-theme-motion" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261129-headings" rel="stylesheet">
   <link href="assets/css/grid.css" rel="stylesheet">
-  <link href="assets/css/media-queries.css" rel="stylesheet">
+  <link href="assets/css/media-queries.css?v=20261129-headings" rel="stylesheet">
   <link href="assets/css/case-study.css" rel="stylesheet">
   <link href="assets/css/mosaic-case-study.css" rel="stylesheet">
+  <noscript>
+    <style>
+      .case-study-reading-bar,
+      [data-reading-nav="tldr"],
+      [data-reading-mode="tldr-only"] {
+        display: none !important;
+      }
+    </style>
+  </noscript>
   <script src="assets/js/modernizr.js"></script>
-  <script src="assets/js/mosaic-case-study-content.js" defer></script>
-  <script src="assets/js/mosaic-case-study-ar.js" defer></script>
+  <script src="assets/js/mosaic-case-study-interactions.js?v=20261129-headings" defer></script>
   <script src="assets/js/copyright.js" defer></script>
   <script src="assets/js/compact-navigation.js?v=20261120-mobile-editorial" defer></script>
   <script src="assets/js/case-study.js?v=20261123-case-toc" defer></script>
-  <script src="assets/js/cursor.js?v=216a5750a7" defer></script>
+  <script src="assets/js/cursor.js?v=20261129-headings" defer></script>
 
 
   <style>#mobile-portfolio { display: none; }</style>
@@ -102,7 +110,7 @@
 
 </head>
 
-<body class="case-study-page theme--16">
+<body class="case-study-page theme--16" data-case-study-project="mosaic-erp" data-reading-view="details">
 <script>window.dispatchEvent(new Event('mobile-portfolio-body'));</script>
 
 <span class="mp-header-boundary" aria-hidden="true"></span>
@@ -132,17 +140,32 @@
       <div class="mp-wrap mp-tools-inner"><a class="mp-back" href="index-ar.html#projects"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left mp-directional" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>العودة إلى الأعمال</a><div class="mp-tools-actions"><details class="mp-details">
       <summary class="mp-control" aria-label="محتويات دراسة الحالة"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list" aria-hidden="true"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg></summary>
       <div class="mp-popover"><p>محتويات دراسة الحالة</p><ul class="mp-case-toc">
-          <li><a href="#overview">نظرة عامة<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li><a href="#challenge">التحدي<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li data-mobile-reading="details"><a href="#research">البحث<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li><a href="#ecosystem">المنظومة<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li data-mobile-reading="details"><a href="#applicant-portal">منصة التقديم<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li data-mobile-reading="details"><a href="#awards-management">إدارة الجوائز<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li data-mobile-reading="details"><a href="#design-system">نظام التصميم<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li data-mobile-reading="details"><a href="#website">الموقع<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li data-mobile-reading="tldr"><a href="#solution">الحل<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li><a href="#outcomes">النتائج<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
-          <li><a href="#takeaways">الخلاصة<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-overview">نظرة عامة<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-challenge">التحدي<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-audit">التدقيق<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-discovery">الاستكشاف<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-domain-research">الأعمال والمجال<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-competition">المنافسون<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-users">المستخدمون<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-processes">العمليات<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-problem">المشكلة<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-iam">إدارة الهوية والوصول<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-ia">هندسة المعلومات<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-domain-model">نموذج المجال<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-flows">المسارات<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-ux">بنية تجربة المستخدم<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-design-system">نظام التصميم<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-key-ui">الواجهات الرئيسية<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-testing">الاختبار<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-handoff">التسليم للتطوير<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-outcome">النتيجة<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="details"><a href="#details-takeaways">الخلاصات<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="tldr"><a href="#tldr-overview">نظرة عامة<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="tldr"><a href="#tldr-challenge">التحدي<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="tldr"><a href="#tldr-insights">الاستنتاجات<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="tldr"><a href="#tldr-interface">الواجهات<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="tldr"><a href="#tldr-validation">التحقق<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li data-mobile-reading="tldr"><a href="#tldr-outcome">النتيجة<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right mp-directional" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></li>
         </ul></div>
     </details><button class="mp-control" type="button" data-reading-settings data-size-label="حجم النص" aria-label="إعدادات القراءة" aria-haspopup="dialog" aria-expanded="false" disabled><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.73l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></div>
     </div>
@@ -158,7 +181,7 @@
   <header class="app-header">
     <div class="content">
       <a class="brand case-study-back" href="index-ar.html" aria-label="العودة إلى الصفحة الرئيسية">
-        <h3><span>رجوع</span><span> </span><span>إلى الرئيسية</span></h3>
+        <span class="brand-label"><span>رجوع</span><span> </span><span>إلى الرئيسية</span></span>
       </a>
       <div class="actions">
         <button class="option navigation" type="button" aria-label="فتح تنقل دراسة الحالة" aria-expanded="false">
@@ -175,314 +198,776 @@
 
   <nav class="app-nav case-study-nav" id="portfolio-sections" aria-label="أقسام دراسة الحالة">
     <div class="content">
-      <a class="item is--active" href="#overview">نظرة عامة</a>
-      <a class="item" href="#challenge">التحدي</a>
-      <a class="item" href="#research" data-reading-nav="details">البحث</a>
-      <a class="item" href="#ecosystem">المنظومة</a>
-      <a class="item" href="#applicant-portal" data-reading-nav="details">منصة التقديم</a>
-      <a class="item" href="#awards-management" data-reading-nav="details">إدارة الجوائز</a>
-      <a class="item" href="#design-system" data-reading-nav="details">نظام التصميم</a>
-      <a class="item" href="#website" data-reading-nav="details">الموقع</a>
-      <a class="item" href="#solution" data-reading-nav="tldr">الحل</a>
-      <a class="item" href="#outcomes">النتائج</a>
-      <a class="item" href="#takeaways">الخلاصة</a>
+      <a class="item is--active" href="#details-overview" data-reading-nav="details">نظرة عامة</a>
+      <a class="item" href="#details-challenge" data-reading-nav="details">التحدي</a>
+      <a class="item" href="#details-audit" data-reading-nav="details">التدقيق</a>
+      <a class="item" href="#details-discovery" data-reading-nav="details">الاستكشاف</a>
+      <a class="item" href="#details-domain-research" data-reading-nav="details">الأعمال والمجال</a>
+      <a class="item" href="#details-competition" data-reading-nav="details">المنافسون</a>
+      <a class="item" href="#details-users" data-reading-nav="details">المستخدمون</a>
+      <a class="item" href="#details-processes" data-reading-nav="details">العمليات</a>
+      <a class="item" href="#details-problem" data-reading-nav="details">المشكلة</a>
+      <a class="item" href="#details-iam" data-reading-nav="details">إدارة الهوية والوصول</a>
+      <a class="item" href="#details-ia" data-reading-nav="details">هندسة المعلومات</a>
+      <a class="item" href="#details-domain-model" data-reading-nav="details">نموذج المجال</a>
+      <a class="item" href="#details-flows" data-reading-nav="details">المسارات</a>
+      <a class="item" href="#details-ux" data-reading-nav="details">بنية تجربة المستخدم</a>
+      <a class="item" href="#details-design-system" data-reading-nav="details">نظام التصميم</a>
+      <a class="item" href="#details-key-ui" data-reading-nav="details">الواجهات الرئيسية</a>
+      <a class="item" href="#details-testing" data-reading-nav="details">الاختبار</a>
+      <a class="item" href="#details-handoff" data-reading-nav="details">التسليم للتطوير</a>
+      <a class="item" href="#details-outcome" data-reading-nav="details">النتيجة</a>
+      <a class="item" href="#details-takeaways" data-reading-nav="details">الخلاصات</a>
+      <a class="item is--active" href="#tldr-overview" data-reading-nav="tldr">نظرة عامة</a>
+      <a class="item" href="#tldr-challenge" data-reading-nav="tldr">التحدي</a>
+      <a class="item" href="#tldr-insights" data-reading-nav="tldr">الاستنتاجات</a>
+      <a class="item" href="#tldr-interface" data-reading-nav="tldr">الواجهات</a>
+      <a class="item" href="#tldr-validation" data-reading-nav="tldr">التحقق</a>
+      <a class="item" href="#tldr-outcome" data-reading-nav="tldr">النتيجة</a>
     </div>
   </nav>
 
   <main class="app-main case-study-main" id="mobile-case-content" tabindex="-1">
-    <article class="case-study-article">
-      <header class="case-study-hero" id="overview" data-case-section data-reading-mode="essential">
-        <p class="case-study-eyebrow" data-project-field="category" data-reading-copy>نظام ERP مؤسسي · تفكير منظومي · مسارات عمل معقدة</p>
-        <h1 data-project-field="title" data-reading-copy>Mosaic — ARC ERP</h1>
-        <p class="case-study-lead" data-project-field="summary" data-reading-copy>تصميم نظام ERP قابل للتوسع لتوزيع التجهيزات المعمارية.</p>
-
-        <dl class="case-study-facts">
-          <div class="case-study-fact">
-            <dt data-project-field="role-label">الدور</dt>
-            <dd data-project-field="role">مصمم منتجات</dd>
-          </div>
-          <div class="case-study-fact">
-            <dt data-project-field="timeline-label">المدة</dt>
-            <dd data-project-field="timeline">9 أشهر</dd>
-          </div>
-          <div class="case-study-fact">
-            <dt data-project-field="platform-label">المنصة</dt>
-            <dd data-project-field="platform">الويب وiOS</dd>
-          </div>
-          <div class="case-study-fact">
-            <dt data-project-field="year-label">السنة</dt>
-            <dd data-project-field="year">2025–2026</dd>
-          </div>
-          <div class="case-study-fact">
-            <dt data-project-field="sector-label">القطاع</dt>
-            <dd data-project-field="sector">الإنشاءات · التجهيزات المعمارية · برمجيات B2B</dd>
-          </div>
-          <div class="case-study-fact">
-            <dt data-project-field="collaborator-label">المتعاونة</dt>
-            <dd data-project-field="collaborator">إشراقات ماهر — مصممة UI/UX</dd>
-          </div>
-        </dl>
-      </header>
-
-      <div class="case-study-reading-bar" data-reading-mode="chrome">
-        <div class="case-study-reading-mode" role="group" aria-label="نمط قراءة دراسة الحالة">
-          <button class="case-study-reading-mode__button is-active" type="button" data-reading-view="details"
-            aria-pressed="true">
-            <span>التفاصيل</span>
-          </button>
-          <button class="case-study-reading-mode__button" type="button" data-reading-view="tldr"
-            aria-pressed="false">
-            <span>الخلاصة</span>
-          </button>
-        </div>
+    <article class="case-study-article" data-mosaic-static-content>
+      <header class="case-study-hero" id="overview" data-reading-mode="essential">
+      <p class="case-study-eyebrow" data-project-field="category" data-reading-copy="">نظام ERP مؤسسي · تفكير منظومي · مسارات عمل معقدة</p>
+      <h1 data-project-field="title" data-reading-copy="">Mosaic — ARC ERP</h1>
+      <p class="case-study-lead" data-project-field="summary" data-reading-copy="">تصميم نظام ERP قابل للتوسع لتوزيع التجهيزات المعمارية.</p>
+      <dl class="case-study-facts">
+        <div class="case-study-fact"><dt>الدور</dt><dd>مصمم منتجات</dd></div>
+        <div class="case-study-fact"><dt>نوع المنتج</dt><dd>نظام ERP مؤسسي</dd></div>
+        <div class="case-study-fact"><dt>المنصة</dt><dd>الويب</dd></div>
+        <div class="case-study-fact"><dt>القطاع</dt><dd>الإنشاءات · التجهيزات المعمارية · برمجيات B2B</dd></div>
+        <div class="case-study-fact"><dt>المدة</dt><dd>9 أشهر</dd></div>
+        <div class="case-study-fact"><dt>النطاق</dt><dd>الاستكشاف · البحث · هندسة المعلومات · تجربة المستخدم · نظام تصميم وواجهات جاهزة للإنتاج · النمذجة الأولية · التحقق · التسليم</dd></div>
+      </dl>
+    </header>
+    <div class="case-study-reading-bar" data-reading-mode="chrome">
+      <div class="case-study-reading-mode" role="group" aria-label="نمط قراءة دراسة الحالة">
+        <button class="case-study-reading-mode__button is-active" type="button" data-reading-view="details" aria-pressed="true"><span>التفاصيل</span></button>
+        <button class="case-study-reading-mode__button" type="button" data-reading-view="tldr" aria-pressed="false"><span>الخلاصة</span></button>
       </div>
-
-      <figure class="case-study-media case-study-media--hero" data-reading-mode="essential">
-        <img src="assets/img/projects/mosaic-arc-erp-hero.png" alt="مشغّل وحدات ARC ERP ولوحة عمليات Mosaic"
-          srcset="assets/img/optimized/mosaic-arc-erp-hero-768.webp 768w, assets/img/optimized/mosaic-arc-erp-hero-1536.webp 1536w"
-          sizes="100vw" width="2796" height="1184" decoding="async" fetchpriority="high">
-        <figcaption data-reading-copy>مشغّل وحدات ARC ERP ولوحة عمليات Mosaic.</figcaption>
-      </figure>
-
-      <aside class="case-study-note" data-reading-mode="essential" aria-label="السرية واتفاقية عدم الإفصاح">
-        <strong>السرية واتفاقية عدم الإفصاح</strong>
-        <p data-reading-copy>تم حجب بعض شاشات الإدارة ومسارات العمل التشغيلية ونتائج البحث والتحليلات وبيانات المشروع الداخلية عمدًا، أو عرضها فقط على مستوى عام أو بشكل مموّه، نظرًا لحساسية المشروع والتزاماتي بموجب اتفاقية عدم الإفصاح.<br><br>تركّز دراسة الحالة هذه فقط على الواجهات المعتمدة، ومنطق التصميم، ومسارات العمل العامة، والنتائج غير الحساسة، مع حماية معلومات المتقدمين، والأبحاث المملوكة، والعمليات الداخلية، والبيانات المؤسسية السرية.</p>
-      </aside>
-
-      <section class="case-study-section" data-reading-mode="essential" aria-labelledby="overview-title">
-        <div class="case-study-section__heading">
-          <p class="case-study-section__label">دراسة الحالة · نظرة عامة</p>
-          <h2 id="overview-title" data-reading-copy>تجربة جوائز واحدة وثلاثة منتجات مترابطة</h2>
-        </div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>تخدم منظومة جوائز حمدان أكثر من 5,000 متقدم ومحكّم وعضو لجنة ومسؤول إداري. ربط العمل بين الموقع الرسمي للمؤسسة، ومنصة التقديم، ومنصة إدارة الجوائز الداخلية.</p>
-          <p data-reading-copy>كان الهدف تبسيط عملية طويلة ومتعددة المراحل من دون إلغاء المرونة المطلوبة لاختلاف فئات الجوائز والأدوار ومراحل التقييم واللغتين العربية والإنجليزية.</p>
-          <div data-reading-mode="supporting">
-            <h3>الهدف والنطاق</h3>
-            <p data-reading-copy>لم يكن المشروع تحديثًا بصريًا لواجهة واحدة، بل إعادة تنظيم للخدمة كاملة: اكتشاف الجائزة، فهم الأهلية، إعداد الطلب، رفع الأدلة، متابعة الحالة، مراجعة المشاركات، تنسيق المحكّمين، وإعلان النتيجة.</p>
-            <p data-reading-copy>شمل دوري استراتيجية التجربة، وهندسة المعلومات، وتدفقات المستخدم، وتصميم التفاعل والواجهات، والنماذج الأولية والاختبار، وتوجيه نظام التصميم والتسليم للتطوير. عملت مع إشراقات ماهر في تصميم UI/UX ومع أصحاب المصلحة والهندسة طوال التنفيذ.</p>
-          </div>
-          <div class="case-study-inline-meta" data-reading-mode="supporting">
-            <div><span>المستخدمون</span><strong>المتقدمون · المحكّمون · اللجان · الإدارة</strong></div>
-            <div><span>الحجم</span><strong>أكثر من 5,000 مستخدم</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-study-section" id="challenge" data-case-section data-reading-mode="essential" aria-labelledby="challenge-title">
-        <div class="case-study-section__heading">
-          <p class="case-study-section__label">01 · التحدي</p>
-          <h2 id="challenge-title" data-reading-copy>جعل التعقيد مفهومًا</h2>
-        </div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>كانت التجربة مجزأة بين الاكتشاف والتقديم والمراجعة والإدارة. احتاج المتقدمون إلى إرشاد أوضح، بينما احتاجت الفرق الداخلية إلى طريقة موثوقة لتنسيق عملية تحكمها أدوار وقواعد كثيرة.</p>
-          <div class="case-study-stack" data-reading-mode="supporting">
-            <article><h3>رحلة تقديم مجزأة</h3><p data-reading-copy>لم تظهر الأهلية والمتطلبات والأدلة والتقدم والنتائج كرحلة واحدة مترابطة.</p></article>
-            <article><h3>تعقيد تشغيلي</h3><p data-reading-copy>ينتقل الطلب بين الإدارة واللجان وقادة الفرق والمحكّمين، ولكل دور معلومات وصلاحيات مختلفة.</p></article>
-            <article><h3>خبرة رقمية متفاوتة</h3><p data-reading-copy>كان على المنتج خدمة المتقدم الذي يستخدمه مرة واحدة والمستخدم التشغيلي الخبير بالوضوح نفسه.</p></article>
-            <article><h3>التوسع دون جمود</h3><p data-reading-copy>احتاجت المؤسسة إلى أنماط تستوعب دورات وفئات متعددة بالعربية والإنجليزية.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-study-section case-study-research" id="research" data-case-section data-reading-mode="supporting" aria-labelledby="research-title">
-        <div class="case-study-section__heading">
-          <p class="case-study-section__label">02 · البحث</p>
-          <h2 id="research-title" data-reading-copy>الأدلة قبل قرارات الواجهة</h2>
-        </div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>بدأنا بدراسة المنصة القائمة ومراجعة التحليلات المتاحة خلال نحو خمسة أيام، ثم استخدمنا مقابلات أصحاب المصلحة والمستخدمين لفهم المسؤوليات والتبعيات ونقاط الالتباس في دورة الجوائز.</p>
-          <p data-reading-copy>تحولت النتائج إلى رحلات وأدوار وتدفقات ذات أولوية قبل الانتقال إلى المفاهيم والنماذج الأولية والتحقق والتسليم ثم القياس بعد الإطلاق.</p>
-        </div>
-        <div class="case-study-research__evidence">
-          <div class="case-study-research__preview" data-evidence-preview aria-hidden="true">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="793" height="468" loading="lazy" decoding="async">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="776" height="451" loading="lazy" decoding="async">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="776" height="451" loading="lazy" decoding="async">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="782" height="457" loading="lazy" decoding="async">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="773" height="448" loading="lazy" decoding="async">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" width="783" height="458" loading="lazy" decoding="async">
-          </div>
-          <ol class="case-study-process" aria-label="عملية البحث والتصميم">
-            <li tabindex="0"><strong>الفهم</strong><span>المنصة الحالية والتحليلات</span></li><li tabindex="0"><strong>الاستماع</strong><span>مقابلات المستخدمين وأصحاب المصلحة</span></li><li tabindex="0"><strong>التأطير</strong><span>الرحلات والأدوار والتدفقات</span></li><li tabindex="0"><strong>الاستكشاف</strong><span>المفاهيم والنماذج الأولية</span></li><li tabindex="0"><strong>التحقق</strong><span>الاختبار والتكرار</span></li><li tabindex="0"><strong>القياس</strong><span>الأداء بعد الإطلاق</span></li>
-          </ol>
-        </div>
-        <div class="case-study-section__content case-study-research__followup">
-          <h3>ما الذي غيّرته الأدلة؟</h3>
-          <p data-reading-copy>نقلت الأبحاث التركيز من إضافة مزيد من الوظائف إلى تقليل الجهد المطلوب لفهم العملية. ظهرت الفرص الأعلى قيمة في الانتقالات بين المراحل، ووضوح الحالة، ومعرفة من يملك الإجراء التالي.</p>
-          <ul><li data-reading-copy>إظهار المتطلبات مبكرًا مع تقدم واضح طوال الطلب.</li><li data-reading-copy>مطابقة واجهة كل دور مع مسؤولياته الفعلية.</li><li data-reading-copy>الحفاظ على كثافة المعلومات مع تسلسل بصري وفلاتر وسياق ثابت.</li><li data-reading-copy>تصميم العربية والإنجليزية من البداية بدل عكس الواجهة في النهاية.</li></ul>
-        </div>
-      </section>
-
-      <section class="case-study-section" id="ecosystem" data-case-section data-reading-mode="essential" aria-labelledby="ecosystem-title">
-        <div class="case-study-section__heading"><p class="case-study-section__label">03 · المنظومة</p><h2 id="ecosystem-title" data-reading-copy>رحلة مترابطة وليست شاشات منفصلة</h2></div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>نُظمت التجربة حول ثلاثة منتجات، لكل منها لحظته ووظيفته، لكنها تعمل ضمن رحلة واحدة من التعرف على الجائزة إلى التقديم والتقييم والنتيجة.</p>
-          <div class="case-study-product-map" aria-label="منتجات منظومة جوائز حمدان">
-            <article><h3>موقع المؤسسة</h3><p data-reading-copy>اكتشاف المؤسسة والجوائز والأهلية والمعلومات الرسمية.</p></article><article><h3>منصة التقديم</h3><p data-reading-copy>اختيار الفئة وتجهيز الأدلة وإرسال الطلب ومتابعته.</p></article><article><h3>إدارة الجوائز</h3><p data-reading-copy>تنسيق الطلبات واللجان والتحكيم والقرارات.</p></article>
-          </div>
-          <ol class="case-study-journey" data-reading-mode="supporting" aria-label="رحلة الجوائز">
-            <li tabindex="0"><strong>الاكتشاف</strong><small>العثور على الجائزة المناسبة وفهم متطلباتها.</small></li>
-            <li tabindex="0"><strong>التحقق من الأهلية</strong><small>تأكيد ملاءمة الفرصة قبل بدء الطلب.</small></li>
-            <li tabindex="0"><strong>التقديم</strong><small>إكمال النموذج الموجّه وإضافة الأدلة المطلوبة.</small></li>
-            <li tabindex="0"><strong>المراجعة</strong><small>التحقق من اكتمال الطلب وجاهزيته.</small></li>
-            <li tabindex="0"><strong>التقييم</strong><small>تقييم الطلب وفق المعايير المحددة.</small></li>
-            <li tabindex="0"><strong>القرار</strong><small>اعتماد النتائج من خلال اللجان المعنية.</small></li>
-            <li class="case-study-journey__final" tabindex="0"><strong>الإشعار</strong><small>إبلاغ النتيجة والخطوات التالية ذات الصلة.</small></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="case-study-section" id="applicant-portal" data-case-section data-reading-mode="supporting" aria-labelledby="applicant-title">
-        <div class="case-study-section__heading"><p class="case-study-section__label">04 · منصة التقديم</p><h2 id="applicant-title" data-reading-copy>تحويل طلب طويل إلى عملية موجهة</h2></div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>جرى تقسيم المتطلبات الطويلة إلى خطوات يمكن إدارتها، مع إرشاد سياقي وتحقق مبكر وشرح للأدلة قبل الرفع. وأصبحت لوحة المتقدم مصدرًا واحدًا للحالة والمواعيد والخطوة التالية.</p>
-          <h3>قرارات أساسية</h3>
-          <ul><li data-reading-copy>عرض فئات الجوائز بوضوح قبل بدء الطلب.</li><li data-reading-copy>تأكيد الأهلية في البداية لتجنب جهد غير ضروري.</li><li data-reading-copy>تحويل المتطلبات إلى قائمة مراحل ذات تقدم مرئي.</li><li data-reading-copy>شرح صيغ الملفات وحدودها بجانب إجراءات الرفع.</li></ul>
-          <h3>نتيجة المتقدمين</h3>
-          <p data-reading-copy>بعد الإطلاق ارتفع أداء التقديم بنسبة 1,352%. وجمع استبيان الرضا 257 إجابة وسجل أكثر من 80% رضا للمستخدمين.</p>
-        </div>
-      </section>
-
-      <div class="case-study-carousel" data-case-carousel data-carousel-type="applicant"
-        data-reading-mode="essential" data-carousel-language="ar" aria-label="معرض واجهات منصة التقديم">
-        <h3 class="case-study-carousel__title">منصة التقديم</h3>
-        <div class="case-study-carousel__viewport" data-case-carousel-viewport>
-          <div class="case-study-carousel__stage" data-case-carousel-stage></div>
-        </div>
-        <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
-          <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true">
-            <span data-case-carousel-current>٠١</span>
-            <span aria-hidden="true">/</span>
-            <span data-case-carousel-total>١٧</span>
-            <span class="visually-hidden">صورة</span>
-          </p>
-          <div class="case-study-carousel__actions" role="group" aria-label="عناصر التحكم في المعرض">
-            <button type="button" data-case-carousel-previous aria-label="الصورة السابقة">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button type="button" data-case-carousel-next aria-label="الصورة التالية">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
-          </div>
-          <a class="case-study-carousel__live-link" href="https://tahkeem.ha.ae/general" target="_blank"
-            rel="noopener noreferrer" aria-label="عرض منصة التقديم مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
-        </div>
+    </div>
+    <figure class="case-study-media case-study-media--hero mosaic-hero-media" data-reading-mode="essential">
+      <img src="assets/img/projects/mosaic-arc-erp-hero.png" alt="مشغّل وحدات ARC ERP ولوحة عمليات Mosaic" srcset="assets/img/optimized/mosaic-arc-erp-hero-768.webp 768w, assets/img/optimized/mosaic-arc-erp-hero-1536.webp 1536w" sizes="100vw" width="2796" height="1184" decoding="async" fetchpriority="high">
+      <figcaption data-reading-copy="">مشغّل وحدات ARC ERP ولوحة عمليات Mosaic.</figcaption>
+    </figure>
+    <aside class="case-study-note" data-reading-mode="essential" aria-label="ملاحظة حول السرية"><strong>السرية واتفاقية عدم الإفصاح</strong><p data-reading-copy="">بُسّطت بعض البيانات التشغيلية ومعلومات العملاء وتفاصيل التنفيذ الداخلية، أو أُخفيت هويتها أو حُذفت. وأُشير إلى مواضع تعذّر فيها الوصول إلى الأدلة الأصلية.</p></aside>
+      <section class="case-study-section" id="details-overview" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-overview-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">01 · نظرة عامة</p>
+        <h2 id="details-overview-title" data-reading-copy="">ما هو Mosaic؟</h2>
       </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">Mosaic نموذج متخصص ضمن ARC ERP صُمم للشركات العاملة في توزيع الأبواب والإطارات والتجهيزات المعمارية.</p>
+      <p data-reading-copy="">بخلاف أنظمة ERP العامة، بُني Mosaic حول الطريقة الفعلية لتخطيط مشاريع الفتحات المعمارية وتوصيفها وطلبها وتنسيقها وتسليمها. ويجمع معلومات المشاريع والفتحات والأبواب والإطارات ومجموعات التجهيزات والطلبات والموردين والوثائق والبيانات التشغيلية في بيئة مترابطة واحدة.</p>
+      <h3 data-reading-copy="">نظام واحد لعمليات المشاريع المعقدة</h3>
+      <p data-reading-copy="">تحتوي مشاريع التجهيزات المعمارية على معلومات شديدة الترابط.</p>
+      <p data-reading-copy="">قد يضم المشروع الواحد مئات الفتحات، ولكل فتحة متطلباتها الخاصة من الباب والإطار والجدار وتصنيف مقاومة الحريق والتجهيزات والمواصفات. وتؤثر هذه المتطلبات لاحقًا في عروض الأسعار والمشتريات والطلبات والشحنات والاستلام وتكاليف المشروع والوثائق.</p>
+      <p data-reading-copy="">ينشئ Mosaic علاقة منظمة بين هذه الكائنات التشغيلية بدل التعامل معها كسجلات منفصلة.</p>
+      </div>
+    </section>
 
-      <section class="case-study-section" id="awards-management" data-case-section data-reading-mode="supporting" aria-labelledby="management-title">
-        <div class="case-study-section__heading"><p class="case-study-section__label">05 · إدارة الجوائز</p><h2 id="management-title" data-reading-copy>دعم كل دور دون كشف كل شيء</h2></div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>تنسق المنصة الداخلية عملية كبيرة بين الإدارة ومديري اللجان وقادة الفرق والمحكّمين. صُممت المعلومات والإجراءات والتنقل وفق مسؤولية المستخدم ومرحلة العمل بدل فرض واجهة واحدة على الجميع.</p>
-          <div class="case-study-role-grid"><article><h3>الإدارة</h3><p data-reading-copy>إعداد الدورات والفئات والصلاحيات والإشراف.</p></article><article><h3>اللجان</h3><p data-reading-copy>تنظيم التعيينات ومراقبة التقدم والاستثناءات.</p></article><article><h3>قادة الفرق</h3><p data-reading-copy>تنسيق المراجعين وضمان جاهزية التقييم.</p></article><article><h3>المحكّمون</h3><p data-reading-copy>مراجعة الأدلة وتطبيق المعايير وإكمال التقييم.</p></article></div>
-          <h3>التقييم على نطاق تشغيلي</h3>
-          <p data-reading-copy>حافظت التجربة على سياق ثابت بين الطلب والأدلة والمعايير والحفظ والقرار، مع حالات واضحة وفلاتر وإجراءات متوقعة. أظهر الاختبار مع 20 مستخدمًا نجاحًا في المهام بنسبة 82%، وأنجز ستة من ثمانية مشاركين المهام ضمن الزمن المستهدف.</p>
-        </div>
-      </section>
+      <section class="case-study-section" id="details-challenge" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-challenge-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">02 · التحدي</p>
+        <h2 id="details-challenge-title" data-reading-copy="">تحويل التعقيد إلى نظام قابل للتوسع</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">لم يكن Mosaic مجرد إعادة تصميم للوحة معلومات. كان على المنتج دعم إعدادات تفصيلية وبيانات مترابطة وأدوار وصلاحيات متعددة ومعلومات كثيفة ومسارات تشغيل طويلة وتوسع مستقبلي، من دون جعل المهام اليومية أصعب فهمًا.</p>
+      <blockquote data-reading-copy="">كيف يمكننا تحويل مجموعة من شاشات ERP المنفصلة إلى نظام تشغيلي قابل للتوسع يدعم المشاريع والمنتجات والمسارات والأدوار والصلاحيات والوحدات المستقبلية المعقدة من دون إرباك المستخدمين؟</blockquote>
+      <div class="case-study-stack">
+        <article><h3>التعقيد</h3><p data-reading-copy="">تشمل بيانات التجهيزات المعمارية علاقات تفصيلية بين الأبواب والإطارات والتجهيزات والمواصفات ومتطلبات الامتثال.</p></article>
+        <article><h3>مسارات عمل متعددة الوظائف</h3><p data-reading-copy="">تعتمد المبيعات والمشاريع والمشتريات والمخزون والمالية وخدمة العملاء على معلومات مشتركة.</p></article>
+        <article><h3>قابلية التوسع</h3><p data-reading-copy="">احتاجت البنية إلى استيعاب مزيد من المؤسسات والمستخدمين والوحدات والبيانات والأدوار واحتياجات التكامل المدروسة.</p></article>
+        <article><h3>سهولة الاستخدام</h3><p data-reading-copy="">كان لا بد أن يبقى العمق التشغيلي واضحًا بما يكفي للعمل المتكرر والمراجعة واتخاذ القرار.</p></article>
+      </div>
+      </div>
+    </section>
 
-      <div class="case-study-carousel" data-case-carousel data-reading-mode="essential"
-        data-carousel-language="ar" aria-label="معرض واجهات إدارة الجوائز">
-        <h3 class="case-study-carousel__title">إدارة الجوائز</h3>
-        <div class="case-study-carousel__viewport" data-case-carousel-viewport>
-          <div class="case-study-carousel__stage" data-case-carousel-stage></div>
-        </div>
-        <div class="case-study-carousel__footer">
-          <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true">
-            <span data-case-carousel-current>٠١</span>
-            <span aria-hidden="true">/</span>
-            <span data-case-carousel-total>٣٨</span>
-            <span class="visually-hidden">صورة</span>
-          </p>
-          <div class="case-study-carousel__actions" role="group" aria-label="عناصر التحكم في المعرض">
-            <button type="button" data-case-carousel-previous aria-label="الصورة السابقة">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button type="button" data-case-carousel-next aria-label="الصورة التالية">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
+      <section class="case-study-section" id="details-audit" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-audit-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">03 · تدقيق المنتج الحالي</p>
+        <h2 id="details-audit-title" data-reading-copy="">مراجعة نظام ERP الحالي</h2>
+<div class="mosaic-audit-carousel" data-mosaic-audit-carousel="" data-mosaic-carousel-label="نظام ERP الحالي — interface review" aria-label="نظام ERP الحالي — interface review" aria-roledescription="عارض شرائح">
+        <div class="mosaic-audit-carousel__viewport" data-mosaic-audit-viewport="" tabindex="0">
+          <div class="mosaic-audit-carousel__track" data-mosaic-audit-track="">
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Existing ERP home page"><img src="assets/img/projects/mosaic-audit-home.png" alt="نظام ERP الحالي — home page with Templates, Orders, and Users navigation" width="1440" height="1024" loading="eager" decoding="async"></button><figcaption>الصفحة الرئيسية</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Existing ERP user management"><img data-src="assets/img/projects/mosaic-audit-user-management.png" alt="نظام ERP الحالي — user-management table" width="1440" height="1024" loading="lazy" decoding="async"></button><figcaption>إدارة المستخدمين</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Existing ERP all orders"><img data-src="assets/img/projects/mosaic-audit-all-orders.png" alt="نظام ERP الحالي — all-orders table" width="1440" height="1024" loading="lazy" decoding="async"></button><figcaption>كل الطلبات</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Existing ERP add order"><img data-src="assets/img/projects/mosaic-audit-add-order.png" alt="نظام ERP الحالي — create-new-order form" width="1440" height="1024" loading="lazy" decoding="async"></button><figcaption>إضافة طلب</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Existing ERP order detail"><img data-src="assets/img/projects/mosaic-audit-order-detail.png" alt="نظام ERP الحالي — order detail with door cards" width="1440" height="1024" loading="lazy" decoding="async"></button><figcaption>تفاصيل الطلب</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Existing ERP all templates"><img data-src="assets/img/projects/mosaic-audit-all-templates.png" alt="نظام ERP الحالي — all-templates table" width="1440" height="1024" loading="lazy" decoding="async"></button><figcaption>كل القوالب</figcaption></figure>
           </div>
         </div>
-      </div>
-
-      <section class="case-study-section" id="design-system" data-case-section data-reading-mode="supporting" aria-labelledby="system-title">
-        <div class="case-study-section__heading"><p class="case-study-section__label">06 · نظام التصميم</p><h2 id="system-title" data-reading-copy>اتساق بين المنتجات والأدوار واللغات</h2></div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>وحّد نظام تصميم مشترك الموقع ومنصة التقديم ومنصة الإدارة. شمل الأسس وأنماط النماذج والجداول والفلاتر والحالات والرفع والتنقل والتغذية الراجعة، مع مرونة تناسب سياق كل منتج.</p>
-          <h3>RTL وLTR منذ البداية</h3><p data-reading-copy>عوملت العربية والإنجليزية كتجربتين متساويتين، وجرى فحص الاتجاه والمحاذاة وسلوك الأيقونات وكثافة البيانات وتركيب المكونات في كلا الاتجاهين.</p>
-        </div>
-      </section>
-
-      <section class="case-study-section" id="website" data-case-section data-reading-mode="supporting" aria-labelledby="website-title">
-        <div class="case-study-section__heading"><p class="case-study-section__label">07 · الموقع</p><h2 id="website-title" data-reading-copy>ربط المعلومات العامة بالفعل</h2></div>
-        <div class="case-study-section__content"><p data-reading-copy>كان الموقع جزءًا من المنظومة، يشرح المؤسسة والجوائز ويحسن اكتشاف المحتوى ويقود الزائر من فهم الفرصة إلى بدء الطلب. أعيد تنظيم هندسة المعلومات والتسلسل الهرمي لربط المحتوى العام بتفاصيل الجائزة والمتطلبات ومسار التقديم.</p></div>
-      </section>
-
-      <div class="case-study-carousel" data-case-carousel data-carousel-type="website"
-        data-reading-mode="essential" data-carousel-language="ar" aria-label="معرض واجهات موقع المؤسسة">
-        <h3 class="case-study-carousel__title">الموقع</h3>
-        <div class="case-study-carousel__viewport" data-case-carousel-viewport>
-          <div class="case-study-carousel__stage" data-case-carousel-stage></div>
-        </div>
-        <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
-          <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true">
-            <span data-case-carousel-current>٠١</span>
-            <span aria-hidden="true">/</span>
-            <span data-case-carousel-total>٠٦</span>
-            <span class="visually-hidden">صورة</span>
-          </p>
-          <div class="case-study-carousel__actions" role="group" aria-label="عناصر التحكم في المعرض">
-            <button type="button" data-case-carousel-previous aria-label="الصورة السابقة">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            </button>
-            <button type="button" data-case-carousel-next aria-label="الصورة التالية">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            </button>
+        <div class="case-study-carousel__footer mosaic-audit-carousel__footer">
+          <p class="case-study-carousel__status" data-mosaic-audit-status="" aria-live="off" aria-atomic="true"><span data-mosaic-audit-current="">01</span><span aria-hidden="true"> / </span><span>06</span><span class="visually-hidden"> صور</span></p>
+          <div class="case-study-carousel__actions" role="group" aria-label="نظام ERP الحالي — — عناصر تحكم المعرض">
+            <button type="button" data-mosaic-audit-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+            <button type="button" data-mosaic-audit-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
           </div>
-          <a class="case-study-carousel__live-link" href="https://www.ha.ae/ar" target="_blank"
-            rel="noopener noreferrer" aria-label="عرض موقع المؤسسة مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
         </div>
+      </div></div><div class="case-study-section__content">
+
+      <p data-reading-copy="">رُوجع التصميم الحالي مقابل احتياجات نظام ERP قابل للتوسع. وفحص التدقيق البنية وإعادة الاستخدام والتجاوب واستمرارية المسارات ودعم العمليات المؤسسية، لا الاتساق البصري وحده.</p>
+      <div class="case-study-stack">
+        <article><h3>غياب نظام تصميم منظم</h3><p data-reading-copy="">كانت المكونات القابلة لإعادة الاستخدام والحالات المشتركة والرموز وقواعد توسيع المكونات محدودة.</p></article>
+        <article><h3>أساس شبكي غير كافٍ</h3><p data-reading-copy="">افتقر المحاذاة والتكيف عبر سطح المكتب والجهاز اللوحي والشاشات الأصغر إلى إطار متسق.</p></article>
+        <article><h3>تفكير محصور في لوحة المعلومات</h3><p data-reading-copy="">لم تراعِ البنية المبكرة بما يكفي الجداول والنماذج والموافقات والوثائق والتقارير والعلاقات بين الوحدات.</p></article>
+        <article><h3>غياب مسارات مستخدم واضحة</h3><p data-reading-copy="">احتاجت نقاط الدخول وتقدم المهام وحالات الإكمال والعلاقات بين الوحدات إلى تعريف واضح.</p></article>
+        <article><h3>مخاطر التجاوب</h3><p data-reading-copy="">لم تكن الجداول والنماذج الكثيفة والعمليات متعددة الأعمدة مهيأة للتكيف التدريجي.</p></article>
+        <article><h3>غياب إرشادات مشتركة</h3><p data-reading-copy="">لم تكن للوحدات المستقبلية قواعد موثقة للحفاظ على الاتساق.</p></article>
       </div>
+      <p class="case-study-caption" data-reading-copy="">لم تتوفر شاشات أصلية منفصلة تمثل حالة «قبل»، لذلك وُثق التدقيق من دون اختلاق مقارنة بصرية.</p>
+      </div>
+    </section>
 
-      <section class="case-study-section" id="solution" data-case-section data-reading-mode="tldr-only" aria-labelledby="solution-title">
-        <div class="case-study-section__heading"><p class="case-study-section__label">الخلاصة · الحل</p><h2 id="solution-title" data-reading-copy>ثلاثة تغييرات صنعت منظومة واحدة</h2></div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>ساعدت التحليلات والمقابلات ورسم التدفقات والنماذج الأولية والتحقق على تحديد اللحظات التي يحتاج فيها المستخدم إلى أكبر قدر من الوضوح.</p>
-          <ol class="case-study-summary-list"><li><strong>توجيه المتقدم</strong><span data-reading-copy>تقسيم المتطلبات إلى خطوات مع إرشاد وتحقق وتقدم واضح.</span></li><li><strong>دعم الأدوار</strong><span data-reading-copy>تقديم المعلومات والإجراءات المناسبة للإدارة واللجان وقادة الفرق والمحكّمين.</span></li><li><strong>توسيع المنظومة</strong><span data-reading-copy>استخدام نظام تصميم ثنائي اللغة عبر المنتجات الثلاثة.</span></li></ol>
+      <section class="case-study-section" id="details-discovery" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-discovery-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">04 · الاستكشاف والبحث</p>
+        <h2 id="details-discovery-title" data-reading-copy="">استكشاف مساحة المشكلة</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">نُظم الاستكشاف ضمن خمس عدسات تربط أولويات العمل وسلوك الأدوار ونطاق المنتج والقيود التقنية وجودة التجربة، حتى لا تنفصل قائمة الأسئلة الطويلة عن قرارات التصميم.</p>
+      <div class="mosaic-question-grid">
+        <article><h3>الأعمال</h3><p data-reading-copy="">مشكلات الأعمال والمسارات الحرجة ومعايير النجاح واتجاه المنتج المستقبلي.</p></article>
+        <article><h3>المستخدمون</h3><p data-reading-copy="">الأدوار الأساسية وسلوك المسارات ونقاط الألم في نظام ERP الحالي والتنقل بين الوحدات واحتياجات التخصيص.</p></article>
+        <article><h3>المنتج</h3><p data-reading-copy="">الوظائف الأساسية وفرص الأتمتة المدروسة ومتطلبات الإعداد ولوحات المعلومات.</p></article>
+        <article><h3>التقنية</h3><p data-reading-copy="">التكامل والتعاون والوصول السحابي والأمان والامتثال والعمل دون اتصال.</p></article>
+        <article><h3>التجربة</h3><p data-reading-copy="">الاتجاه البصري وكثافة المعلومات وإمكانية الوصول والسلوك المتجاوب وأعراف القطاع.</p></article>
+      </div>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-domain-research" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-domain-research-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">05 · بحث الأعمال والمجال</p>
+        <h2 id="details-domain-research-title" data-reading-copy="">لماذا لا يكفي نظام ERP عام؟</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">تربط مشاريع التجهيزات المعمارية الفتحات والأبواب والإطارات وأنواع الجدران وتصنيفات الحريق ومجموعات التجهيزات والمنتجات والمصنّعين والموردين والمواصفات والموافقات والطلبات والشحنات. وقد يؤثر تغيير كائن واحد في فرق وسجلات لاحقة متعددة.</p>
+      <div class="case-study-stack">
+        <article><h3>تعقيد القطاع</h3><p data-reading-copy="">يجب أن تبقى الإعدادات والمصنّعون واعتماديات المنتجات ومتطلبات الامتثال وتصنيفات الحريق والمواصفات مترابطة.</p></article>
+        <article><h3>تعقيد المشروع</h3><p data-reading-copy="">قد تضم المشاريع فتحات وجداول وأصحاب مصلحة وموردين وتغييرات وموافقات وطلبات مترابطة كثيرة.</p></article>
+        <article><h3>الاحتكاك التشغيلي</h3><p data-reading-copy="">حددت مواد البحث جداول البيانات والعمليات اليدوية وتكرار البيانات والتسعير والمشتريات والمخزون وتتبع الشحنات كمناطق مشكلة.</p></article>
+        <article><h3>الاحتياجات المالية</h3><p data-reading-copy="">تحتاج تكاليف المشروع والفوترة وإصدار الفواتير ووضوح الربحية والتقارير المالية إلى سياق المشروع.</p></article>
+        <article><h3>احتياجات العملاء وأصحاب المصلحة</h3><p data-reading-copy="">يعتمد وضوح الطلبات والتواصل وتتبع التسليم وحل المشكلات على حالة مشتركة وموثوقة.</p></article>
+      </div>
+      <p data-reading-copy="">استُخدم بحث السوق كإشارة ثانوية، ولم تُعرض إحصائية دقيقة لحجم السوق لأن مصدرها لم يكن متاحًا ضمن الملفات.</p>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-competition" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-competition-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">06 · تحليل المنافسين</p>
+        <h2 id="details-competition-title" data-reading-copy="">الوظائف العميقة موجودة؛ وكانت الفرصة في الوضوح</h2>
+<div class="mosaic-audit-carousel mosaic-competition-carousel" data-mosaic-audit-carousel="" data-mosaic-carousel-label="Competitive analysis — معرض" aria-label="Competitive analysis — معرض" aria-roledescription="عارض شرائح">
+        <div class="mosaic-audit-carousel__viewport" data-mosaic-audit-viewport="" tabindex="0">
+          <div class="mosaic-audit-carousel__track" data-mosaic-audit-track="">
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Competitive analysis overview"><img data-src="assets/img/projects/mosaic-competition-overview.png" alt="Competitive analysis overview comparing four architectural hardware ERP products" width="11850" height="5708" loading="lazy" decoding="async"></button><figcaption>نظرة عامة على تحليل المنافسين</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Comsense Enterprise"><img data-src="assets/img/projects/mosaic-competition-comsense.png" alt="Comsense Enterprise detailing and opening schedule interface" width="2176" height="1528" loading="lazy" decoding="async"></button><figcaption>Comsense Enterprise</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: PRO-TECH TITAN"><img data-src="assets/img/projects/mosaic-competition-protech-titan.png" alt="PRO-TECH TITAN product selector interface" width="2419" height="1528" loading="lazy" decoding="async"></button><figcaption>PRO-TECH TITAN</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: AVAware Technologies"><img data-src="assets/img/projects/mosaic-competition-avaware.png" alt="AVAware project and opening schedule interface" width="2205" height="1486" loading="lazy" decoding="async"></button><figcaption>AVAware Technologies</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Insite4Doors"><img data-src="assets/img/projects/mosaic-competition-insite4doors.png" alt="Insite4Doors financial dashboard interface" width="1880" height="1528" loading="lazy" decoding="async"></button><figcaption>Insite4Doors</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Competitor feature matrix"><img data-src="assets/img/projects/mosaic-competition-feature-matrix.png" alt="Feature comparison matrix for Comsense, PRO-TECH TITAN, AVAware, and Insite4Doors" width="3872" height="1766" loading="lazy" decoding="async"></button><figcaption>مصفوفة خصائص المنافسين</figcaption></figure>
+          </div>
         </div>
-      </section>
-
-      <section class="case-study-section" id="outcomes" data-case-section data-reading-mode="essential" aria-labelledby="outcomes-title">
-        <div class="case-study-section__heading"><p class="case-study-section__label">08 · النتائج</p><h2 id="outcomes-title" data-reading-copy>تحسن قابل للقياس على جانبي الرحلة</h2></div>
-        <div class="case-study-section__content">
-          <p data-reading-copy>كانت النتيجة رحلة أوضح للمتقدمين ونموذج تشغيل أكثر تنظيمًا للفرق التي تدير الجوائز.</p>
-          <div class="case-study-metrics"><article><strong>+1,352%</strong><span data-reading-copy>تحسن أداء التقديم</span></article><article><strong>80%+</strong><span data-reading-copy>رضا من 257 إجابة</span></article><article><strong>82%</strong><span data-reading-copy>نجاح المهام مع 20 مستخدمًا</span></article><article><strong>−21%</strong><span data-reading-copy>انخفاض معدل الارتداد</span></article><article><strong>~71%</strong><span data-reading-copy>متوسط عمق التمرير</span></article><article><strong>6 / 8</strong><span data-reading-copy>أنجزوا المهام ضمن الزمن المستهدف</span></article></div>
-          <p class="case-study-caption" data-reading-copy>تعكس الأرقام تقارير المشروع المعتمدة دون عرض تحليلات خاصة أو بيانات متقدمين.</p>
+        <div class="case-study-carousel__footer mosaic-audit-carousel__footer">
+          <p class="case-study-carousel__status" aria-live="off" aria-atomic="true"><span data-mosaic-audit-current="">01</span><span aria-hidden="true"> / </span><span>06</span><span class="visually-hidden"> صور</span></p>
+          <div class="case-study-carousel__actions" role="group" aria-label="Competitive analysis — عناصر تحكم المعرض">
+            <button type="button" data-mosaic-audit-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+            <button type="button" data-mosaic-audit-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+          </div>
         </div>
-      </section>
+      </div></div><div class="case-study-section__content">
 
-      <section class="case-study-section" id="takeaways" data-case-section data-reading-mode="essential" aria-labelledby="takeaways-title">
-        <div class="case-study-section__heading"><p class="case-study-section__label">09 · الخلاصة</p><h2 id="takeaways-title" data-reading-copy>الوضوح قرار على مستوى المنظومة</h2></div>
-        <div class="case-study-section__content"><p data-reading-copy>تصبح المنتجات المؤسسية المعقدة أسهل عندما تُصمم حول المسؤوليات والقرارات والانتقالات، لا حول مجموعة صفحات. إظهار الحالة والملكية والخطوة التالية خفّض الاحتكاك للمستخدمين العرضيين والخبراء.</p><p data-reading-mode="supporting" data-reading-copy>أكد المشروع أيضًا أهمية التعامل مع السلوك ثنائي اللغة والأنماط المشتركة كقرارات تأسيسية تربط المنتجات مع إبقاء المرونة المناسبة لكل منها.</p><button class="case-study-read-full" type="button" data-reading-switch="details" data-reading-mode="tldr-only">قراءة دراسة الحالة كاملة</button></div>
-      </section>
+      <p data-reading-copy="">راجع البحث منتجات Comsense Enterprise وPRO-TECH TITAN وAVAware Technologies وInsite4Doors. وركزت المقارنة على محاور البحث المتاحة من دون افتراض تكافؤ غير موثق في الخصائص.</p>
+      <div class="mosaic-table-wrap" role="region" aria-label="Competitor research comparison" tabindex="0">
+        <table class="mosaic-table">
+          <thead><tr><th>المنتج</th><th>محور البحث</th><th>الإشارة المدعومة</th><th>الفرصة المدروسة</th></tr></thead>
+          <tbody>
+            <tr><th>Comsense Enterprise</th><td>التقدير والتفصيل والمشاريع والكتالوجات والمحاسبة</td><td>تخصص راسخ في القطاع</td><td>وضوح الواجهة وتجربة التعلم</td></tr>
+            <tr><th>PRO-TECH TITAN</th><td>المشاريع ومسارات العمل والتغييرات وطلبات عروض الأسعار</td><td>تركيز سحابي على المشاريع</td><td>سهولة التعلم واتساق المسارات</td></tr>
+            <tr><th>AVAware Technologies</th><td>المناقصات والتفصيل والتقديمات والواجهات والجدولة</td><td>مسارات تقليدية عميقة</td><td>التحديث والوصول السحابي</td></tr>
+            <tr><th>Insite4Doors</th><td>المخزون والخدمة والجوال والعملاء والمشاريع</td><td>عمليات واسعة في قطاع الأبواب</td><td>تنقل مترابط وقابلية للتوسع</td></tr>
+            <tr class="is-opportunity"><th>Mosaic</th><td>عمليات مترابطة للتجهيزات المعمارية</td><td>اتجاه منتج معياري ومتجاوب</td><td>الوضوح والسياق والصلاحيات والأنظمة</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote data-reading-copy="">كان السوق يضم بالفعل وظائف عميقة. لم تكن فرصة Mosaic في إضافة مزيد من الخصائص فحسب، بل في جعل مسارات القطاع المعقدة أوضح وأكثر ترابطًا وأسهل تنقلًا وتوسعًا.</blockquote>
+      </div>
+    </section>
 
-      <!-- محفوظ في المصدر لتفعيله لاحقًا دون إعادة بناء المكوّن. -->
+      <section class="case-study-section" id="details-users" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-users-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">07 · المستخدمون والاحتياجات</p>
+        <h2 id="details-users-title" data-reading-copy="">أدوار مختلفة واحتياجات مختلفة</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">أبقت النماذج القائمة على الأدوار العمل مرتبطًا بالمسؤوليات بدل الأسماء والأعمار والسير المتخيلة.</p>
+      <div class="case-study-role-grid mosaic-role-grid">
+        <article><h3>مندوب المبيعات</h3><p data-reading-copy="">يدير عروض الأسعار وعلاقات العملاء وإنشاء الطلبات والمتابعة. ويحتاج إلى الأسعار وسياق المخزون وسرعة التسعير وحالة الطلب وسجل العميل؛ بينما يسبب الإدخال اليدوي وضعف الرؤية احتكاكًا.</p></article>
+        <article><h3>مدير المشروع</h3><p data-reading-copy="">ينسق الجداول الزمنية والميزانيات والموارد والموردين والتغييرات. ويحتاج إلى المراحل والموافقات وسياق المشتريات ووضوح المواد؛ بينما تبطئ المعلومات المجزأة التنسيق.</p></article>
+        <article><h3>خدمة العملاء</h3><p data-reading-copy="">تحتاج إلى سجل العميل والطلب وتتبع المشكلات وسياق التواصل وحالة التسليم الحالية.</p></article>
+        <article><h3>المخزون والمشتريات</h3><p data-reading-copy="">يحتاج إلى وضوح المخزون وسياق الموردين والشراء والاستلام وتخطيط المواد.</p></article>
+        <article><h3>المالية</h3><p data-reading-copy="">تحتاج إلى فواتير وتكاليف وبيانات فوترة وتقارير مرتبطة بالمشروع.</p></article>
+        <article><h3>مسؤول المؤسسة</h3><p data-reading-copy="">يحتاج إلى إدارة المستخدمين والأدوار والصلاحيات والإعدادات والتكاملات المدروسة.</p></article>
+      </div>
+      <h3>خلاصة احتياجات المستخدمين</h3>
+      <div class="case-study-principles"><span>الوضوح</span><span>الكفاءة</span><span>التنسيق</span><span>التحكم</span><span>التخصيص</span><span>قابلية التتبع</span></div>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-processes" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-processes-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">08 · رسم عمليات الأعمال</p>
+        <h2 id="details-processes-title" data-reading-copy="">فهم مسارات العمل من البداية إلى النهاية</h2>
+<div class="mosaic-audit-carousel mosaic-process-carousel" data-mosaic-audit-carousel="" data-mosaic-single-slide="" data-mosaic-carousel-label="Business process mapping" aria-label="Business process mapping" aria-roledescription="عارض شرائح">
+        <div class="mosaic-audit-carousel__viewport" data-mosaic-audit-viewport="" tabindex="0">
+          <div class="mosaic-audit-carousel__track" data-mosaic-audit-track="">
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Business process mapping"><img data-src="assets/img/projects/mosaic-business-process-mapping.png" alt="Business process map connecting strategic, tactical, operational, and task levels" width="5919" height="2437" loading="lazy" decoding="async"></button><figcaption>رسم عمليات الأعمال</figcaption></figure>
+          </div>
+        </div>
+        <div class="case-study-carousel__footer mosaic-audit-carousel__footer" aria-hidden="true">
+          <p class="case-study-carousel__status"><span data-mosaic-audit-current="">01</span><span aria-hidden="true"> / </span><span>01</span><span class="visually-hidden"> صورة</span></p>
+          <div class="case-study-carousel__actions" role="group" aria-label="Business process mapping — عناصر تحكم المعرض">
+            <button type="button" data-mosaic-audit-previous="" aria-label="الصور السابقة" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+            <button type="button" data-mosaic-audit-next="" aria-label="الصور التالية" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+      </div></div><div class="case-study-section__content">
+
+      <p data-reading-copy="">رُبطت المجالات الاستراتيجية—المشاريع والمبيعات والمخزون وسلسلة التوريد وعلاقات العملاء والمالية—بعمليات تكتيكية مثل التسعير والمشتريات وإدارة الطلبات وتنسيق المشاريع والدعم. ثم كشفت المسارات التشغيلية الاعتماديات ونقاط التسليم.</p>
+      <div class="mosaic-flow-group" aria-label="Quotation workflow model"><h3>التسعير</h3><ol class="mosaic-flow"><li>طلب العميل</li><li>التحقق من العميل</li><li>تحليل المتطلبات</li><li>تقييم نطاق المشروع</li><li>اختيار المنتجات</li><li>حساب التكلفة</li><li>حساب الهامش</li><li>إعداد عرض السعر</li><li>المراجعة</li><li>الموافقة</li><li>الإرسال</li><li>المتابعة</li></ol></div>
+      <div class="mosaic-flow-group" aria-label="Procurement workflow model"><h3>المشتريات</h3><ol class="mosaic-flow mosaic-flow--short"><li>احتياج المواد</li><li>اختيار المورد</li><li>أمر الشراء</li><li>معالجة المورد</li><li>الشحن</li><li>الاستلام</li><li>الفحص</li><li>تحديث المخزون / المشروع</li></ol></div>
+      <div class="mosaic-evidence-chain"><span>الدليل</span><strong>العمل يعبر الأقسام والوحدات</strong><span>الاستنتاج</span><strong>نقاط التسليم والحالة المشتركة أساسية</strong><span>القرار</span><strong>نمذجة العمليات كاملة قبل تصميم الواجهة</strong></div>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-problem" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-problem-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">09 · تعريف المشكلة</p>
+        <h2 id="details-problem-title" data-reading-copy="">الوضوح قبل التعقيد</h2>
+      </div>
+      <div class="case-study-section__content">
+      <blockquote data-reading-copy="">احتاج Mosaic إلى توحيد مسارات تشغيل شديدة الترابط من دون إعادة إنتاج التعقيد المرتبط بأنظمة ERP التقليدية.</blockquote>
+      <p data-reading-copy="">تعتمد المبيعات والمشاريع والمخزون والمشتريات والمالية وخدمة العملاء والإدارة على معلومات مشتركة. لكن كل دور يحتاج إلى مستوى مختلف من الرؤية والتحكم. وأصبح تحدي التصميم هو إظهار التعقيد عند الحاجة مع إبقاء العمل اليومي واضحًا ومتوقعًا وفعالًا.</p>
+      <div class="case-study-stack mosaic-principle-cards">
+        <article><h3>السياق قبل التعقيد</h3><p data-reading-copy="">إظهار المعلومات والإجراءات المرتبطة بالمهمة الحالية.</p></article>
+        <article><h3>مصدر تشغيلي موحد للحقيقة</h3><p data-reading-copy="">الحفاظ على اتساق كائنات الأعمال المشتركة عبر المسارات.</p></article>
+        <article><h3>التصميم حول مسارات العمل</h3><p data-reading-copy="">تنظيم التجربة حول العمل لا حول خريطة الوحدات الداخلية.</p></article>
+        <article><h3>الأدوار تشكل التجربة</h3><p data-reading-copy="">مواءمة الرؤية والإجراءات مع المسؤولية.</p></article>
+        <article><h3>التوسع عبر الأنظمة</h3><p data-reading-copy="">استخدام أنماط قابلة لإعادة الاستخدام تمتد إلى الوحدات المستقبلية.</p></article>
+        <article><h3>إظهار الحالة بوضوح</h3><p data-reading-copy="">توضيح ما حدث وما هو معلق ومن يملك الخطوة التالية.</p></article>
+      </div>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-iam" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-iam-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">10 · إدارة الهوية والصلاحيات</p>
+        <h2 id="details-iam-title" data-reading-copy="">تصميم الوصول والتحكم</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">كان على البنية أن تجيب ليس فقط عمّا هي المعلومات الموجودة، بل عمّن يستطيع رؤيتها وإنشاءها وتعديلها واعتمادها وحذفها وإدارتها.</p>
+      <div class="case-study-stack">
+        <article><h3>أساس RBAC</h3><p data-reading-copy="">يجمع التحكم بالوصول القائم على الدور الصلاحيات المتوقعة حسب المسؤولية بدل إعداد كل مستخدم بصورة مستقلة.</p></article>
+        <article><h3>استخدام ABAC عندما يفرض السياق ذلك</h3><p data-reading-copy="">يمكن لخصائص المؤسسة والقسم والموقع والمورد وغيرها أن تحدد الوصول السياقي عندما لا يكون الدور وحده كافيًا.</p></article>
+        <article><h3>أقل قدر من الصلاحيات</h3><p data-reading-copy="">ينبغي أن يحصل المستخدمون فقط على الوصول المطلوب لمسؤولياتهم.</p></article>
+        <article><h3>حدود DAC</h3><p data-reading-copy="">اعتُبرت المشاركة الفردية واسعة التقدير نموذجًا أساسيًا أضعف لأنها قد تصعّب الحوكمة والمراجعة.</p></article>
+      </div>
+      <h3>التسلسل المقترح للأدوار</h3>
+      <ol class="mosaic-hierarchy" aria-label="التسلسل المقترح لأدوار Mosaic"><li><strong>المسؤول الأعلى</strong><span>إدارة على مستوى المنصة</span></li><li><strong>مسؤول النظام</strong><span>إدارة النظام والمؤسسة</span></li><li><strong>مسؤول المؤسسة</strong><span>مستخدمو المؤسسة وإعداداتها</span></li><li><strong>الأدوار الافتراضية</strong><span>صلاحيات تشغيلية محددة مسبقًا</span></li><li><strong>أدوار مخصصة</strong><span>تركيبات صلاحيات مهيأة</span></li></ol>
+      <p class="case-study-caption" data-reading-copy="">هذا نموذج وصول مقترح جرى استكشافه أثناء التصميم، وليس ادعاءً باكتمال تنفيذه.</p>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-ia" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-ia-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">11 · هندسة المعلومات</p>
+        <h2 id="details-ia-title" data-reading-copy="">تنظيم بنية المنتج</h2>
+<div class="mosaic-ia-flow is-collapsed" data-mosaic-ia-flow="" aria-label="مخطط تفاعلي لخريطة الموقع المقترحة" aria-hidden="true" inert="">
+        <div class="mosaic-ia-flow__inner">
+          <div class="mosaic-ia-flow__header">
+            <h3 data-mosaic-ia-title="">نظرة عامة</h3>
+            <p data-mosaic-ia-path="" aria-live="polite">Mosaic ← نظرة عامة ← لوحة المعلومات</p>
+          </div>
+          <div class="mosaic-ia-flow__canvas">
+            <div class="mosaic-ia-flow__node mosaic-ia-flow__node--root"><strong>Mosaic</strong></div>
+            <span class="mosaic-ia-flow__connector" aria-hidden="true"></span>
+            <div class="mosaic-ia-flow__node mosaic-ia-flow__node--branch"><strong data-mosaic-ia-branch="">نظرة عامة</strong></div>
+            <span class="mosaic-ia-flow__connector" aria-hidden="true"></span>
+            <div class="mosaic-ia-flow__children" data-mosaic-ia-children="" aria-label="Overview destinations"><button type="button" aria-pressed="true" class="is-active">لوحة المعلومات</button><button type="button" aria-pressed="false">KPIs</button><button type="button" aria-pressed="false">Recent Projects</button><button type="button" aria-pressed="false">Alerts</button><button type="button" aria-pressed="false">Quick Actions</button></div>
+          </div>
+          <div class="mosaic-ia-flow__detail" aria-live="polite">
+            <strong data-mosaic-ia-destination="">لوحة المعلومات</strong>
+            <p data-mosaic-ia-description="">النظرة التشغيلية العامة ونقطة الدخول الرئيسية للعمل اليومي.</p>
+          </div>
+        </div>
+      </div></div><div class="case-study-section__content">
+
+      <p data-reading-copy="">يقع Mosaic ضمن سياق ARC ERP أوسع يضم المبيعات والمشتريات والتصنيع والمواد وMRP والموظفين والجودة وPLM والمشاريع والمدينين والدائنين وإدارة المشاريع والإدارة. وكان على بنيته أن تبقى متصلة بهذه المنظومة مع الحفاظ على اتساق العمل المتخصص.</p>
+      <h3>خريطة الموقع المقترحة</h3>
+      <div class="mosaic-sitemap" data-mosaic-sitemap="">
+        <details data-mosaic-items="لوحة المعلومات|مؤشرات الأداء|المشاريع الأخيرة|التنبيهات|إجراءات سريعة" class="is-selected"><summary><span>نظرة عامة</span><span class="mosaic-sitemap__icon" aria-hidden="true"></span></summary><div class="mosaic-sitemap__answer"><p>نقطة الانطلاق لمتابعة الأولويات والعمل الأخير والتنبيهات والإجراءات المتكررة.</p></div></details>
+        <details data-mosaic-items="كل المشاريع|المشاريع الأخيرة|متصفح المشاريع|التفاصيل|المراحل|الجدول الزمني|الحالة"><summary><span>المشاريع</span><span class="mosaic-sitemap__icon" aria-hidden="true"></span></summary><div class="mosaic-sitemap__answer"><p>مساحة العمل الرئيسية للعثور على المشاريع ومراجعة حالتها وإدارة أنشطتها عبر مراحلها.</p></div></details>
+        <details data-mosaic-items="القائمة|إنشاء|استيراد|الباب|الإطار|نوع الجدار|تصنيف الحريق|المواصفات|إسناد التجهيزات"><summary><span>الفتحات</span><span class="mosaic-sitemap__icon" aria-hidden="true"></span></summary><div class="mosaic-sitemap__answer"><p>مساحة منظّمة لإنشاء بيانات الفتحات والأبواب والإطارات والتصنيفات والمواصفات وصيانتها.</p></div></details>
+        <details data-mosaic-items="المكتبة|مجموعات التجهيزات|الفئات|المصنّعون|المواصفات|معلومات قابلة لإعادة الاستخدام"><summary><span>التجهيزات والمكتبات</span><span class="mosaic-sitemap__icon" aria-hidden="true"></span></summary><div class="mosaic-sitemap__answer"><p>معلومات قابلة لإعادة الاستخدام تساعد على اتساق اختيار التجهيزات وإعداد المواصفات.</p></div></details>
+        <details data-mosaic-items="مسودة|مرسل|معتمد|مرفوض|العناصر|التسعير|الكميات|الموردون|الشحنات|الاستلام"><summary><span>الطلبات</span><span class="mosaic-sitemap__icon" aria-hidden="true"></span></summary><div class="mosaic-sitemap__answer"><p>مسار عمل تجاري يربط حالة الطلب بالعناصر والأسعار والموردين والتسليم والاستلام.</p></div></details>
+        <details data-mosaic-items="التقدم|التكاليف|الميزانيات|الطلبات|الشحنات|المواعيد النهائية|التصدير|PDF|DWG|XLS|الوسوم|الإصدارات|التقديمات|الموافقات"><summary><span>التقارير والوثائق</span><span class="mosaic-sitemap__icon" aria-hidden="true"></span></summary><div class="mosaic-sitemap__answer"><p>تقارير المشاريع ووثائقها المنظمة لمتابعة التقدم والتكلفة والتسليم والمراجعة والتصدير.</p></div></details>
+        <details data-mosaic-items="المراحل|المهام|الموافقات|الطلبات|الشحنات"><summary><span>الإشعارات</span><span class="mosaic-sitemap__icon" aria-hidden="true"></span></summary><div class="mosaic-sitemap__answer"><p>عرض للأحداث والأعمال المعلّقة التي تتطلب الاطّلاع أو اتخاذ إجراء.</p></div></details>
+        <details data-mosaic-items="المستخدمون|الأدوار|الصلاحيات|النشاط|إعدادات الشركة|التكاملات المدروسة|حقول مخصصة"><summary><span>الإدارة</span><span class="mosaic-sitemap__icon" aria-hidden="true"></span></summary><div class="mosaic-sitemap__answer"><p>إدارة المستخدمين والصلاحيات والإعدادات والتتبّع وقابلية التوسّع على مستوى المؤسسة.</p></div></details>
+      </div>
+      <div class="mosaic-context-split">
+        <article><span>مساحة العمل العامة</span><h3>أين أحتاج إلى العمل؟</h3><p data-reading-copy="">نظرة عامة · المشاريع · المكتبات · الفتحات · التجهيزات · الطلبات · التقارير والتحليلات · مركز الوثائق · الإشعارات · الإدارة والإعدادات</p></article>
+        <article><span>مساحة عمل المشروع</span><h3>ماذا أحتاج إلى فعله داخل هذا المشروع؟</h3><p data-reading-copy="">الملخص · تفاصيل المشروع · المراحل والجدول الزمني · الفتحات · مجموعات التجهيزات · الطلبات · الاستلام · الشحنات · الوثائق · التقارير · إعدادات المشروع</p></article>
+      </div>
+      <p class="case-study-caption" data-reading-copy="">تجمع خريطة الموقع بين البنية المصممة والمجالات المقترحة والمدروسة، ولا تفترض أن كل قدرة مدرجة قد نُفذت.</p>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-domain-model" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-domain-model-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">12 · نموذج المجال</p>
+        <h2 id="details-domain-model-title" data-reading-copy="">كيف ترتبط كائنات الأعمال؟</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">احتاجت بنية الواجهة إلى الحفاظ على العلاقات بين كائنات الأعمال بدل التعامل مع كل وحدة ERP كوجهة منفصلة.</p>
+      <ol class="mosaic-domain-model" aria-label="علاقات مجال Mosaic الأساسية"><li>المؤسسة</li><li>المشروع</li><li>الفتحة</li><li>الباب / الإطار / نوع الجدار</li><li>مجموعة التجهيزات</li><li>عناصر التجهيزات</li><li>عرض السعر</li><li>الطلب</li><li>الشحن / الاستلام</li></ol>
+      <div class="mosaic-supporting-entities" aria-label="كيانات المجال المساندة"><span>الوثائق</span><span>الموردون</span><span>الموافقات</span><span>الإشعارات</span><span>التقارير</span><span>المستخدمون</span><span>Roles</span><span>الصلاحيات</span></div>
+      <div class="mosaic-evidence-chain"><span>الدليل</span><strong>تتغير الكائنات ضمن دورة حياة مشتركة</strong><span>الاستنتاج</span><strong>لا يمكن للوحدات أن تعمل كجزر منفصلة</strong><span>القرار</span><strong>اجعل المشروع هو السياق التشغيلي</strong></div>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-flows" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-flows-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">13 · مسارات المستخدم</p>
+        <h2 id="details-flows-title" data-reading-copy="">تحويل البنية إلى إجراءات</h2>
+<div class="mosaic-audit-carousel mosaic-flows-carousel" data-mosaic-audit-carousel="" data-mosaic-carousel-label="Mosaic — user flows and journey maps" aria-label="Mosaic — user flows and journey maps" aria-roledescription="عارض شرائح">
+        <div class="mosaic-audit-carousel__viewport" data-mosaic-audit-viewport="" tabindex="0">
+          <div class="mosaic-audit-carousel__track" data-mosaic-audit-track="">
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Role creation and login flows"><img data-src="assets/img/projects/mosaic-user-flow-role-login.png" alt="Role creation and login user-flow diagrams" width="3200" height="1880" loading="lazy" decoding="async"></button><figcaption>مسارات إنشاء الدور وتسجيل الدخول</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Role assignment and access denial flows"><img data-src="assets/img/projects/mosaic-user-flow-role-access.png" alt="Role assignment and access denial user-flow diagrams" width="3200" height="2148" loading="lazy" decoding="async"></button><figcaption>إسناد الدور ورفض الوصول</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Detailed custom role flow"><img data-src="assets/img/projects/mosaic-user-flow-custom-role-detailed.png" alt="Detailed custom-role creation and assignment flow" width="3200" height="1600" loading="lazy" decoding="async"></button><figcaption>المسار التفصيلي للدور المخصص</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Role assignment flow"><img data-src="assets/img/projects/mosaic-user-flow-role-assignment.png" alt="Role assignment and access denial flow summary" width="3200" height="2449" loading="lazy" decoding="async"></button><figcaption>مسار إسناد الدور</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Custom role flow"><img data-src="assets/img/projects/mosaic-user-flow-custom-role.png" alt="Custom-role creation, review, assignment, and permissions flow" width="3200" height="1617" loading="lazy" decoding="async"></button><figcaption>مسار الدور المخصص</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Password recovery flow"><img data-src="assets/img/projects/mosaic-user-flow-password-recovery.png" alt="Password recovery flows from login and user profile" width="3200" height="1851" loading="lazy" decoding="async"></button><figcaption>مسار استعادة كلمة المرور</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Starting a new project journey"><img data-src="assets/img/projects/mosaic-user-flow-new-project-journey.png" alt="Journey map for starting a new Mosaic project" width="3200" height="1301" loading="lazy" decoding="async"></button><figcaption>بدء مشروع جديد</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Managing openings journey"><img data-src="assets/img/projects/mosaic-user-flow-openings-journey.png" alt="Journey map for managing project openings" width="3200" height="1301" loading="lazy" decoding="async"></button><figcaption>إدارة الفتحات</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Ordering journey"><img data-src="assets/img/projects/mosaic-user-flow-ordering-journey.png" alt="Journey map for creating and tracking orders" width="3200" height="1301" loading="lazy" decoding="async"></button><figcaption>إدارة الطلبات</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Managing shipments journey"><img data-src="assets/img/projects/mosaic-user-flow-shipments-journey.png" alt="Journey map for managing shipment status and delivery updates" width="3200" height="1301" loading="lazy" decoding="async"></button><figcaption>إدارة الشحنات</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Generating reports journey"><img data-src="assets/img/projects/mosaic-user-flow-reports-journey.png" alt="Journey map for generating, customizing, and exporting reports" width="3200" height="1301" loading="lazy" decoding="async"></button><figcaption>إنشاء التقارير</figcaption></figure>
+          </div>
+        </div>
+        <div class="case-study-carousel__footer mosaic-audit-carousel__footer">
+          <p class="case-study-carousel__status" data-mosaic-audit-status="" aria-live="off" aria-atomic="true"><span data-mosaic-audit-current="">01</span><span aria-hidden="true"> / </span><span>11</span><span class="visually-hidden"> صور</span></p>
+          <div class="case-study-carousel__actions" role="group" aria-label="User-flow — عناصر تحكم المعرض">
+            <button type="button" data-mosaic-audit-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+            <button type="button" data-mosaic-audit-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+      </div></div><div class="case-study-section__content">
+
+      <p data-reading-copy="">توثق مواد دراسة الحالة ستة نماذج تمثيلية لمسارات العمل. وهي توضح البنية والاعتماديات المقصودة من دون الادعاء بأن كل مسار وصل إلى التنفيذ.</p>
+      <div class="mosaic-flow-cards">
+        <article><span>01</span><h3>إنشاء مشروع</h3><p>المشاريع ← مشروع جديد ← المعلومات ← الإعداد ← الفريق ← الحفظ ← مساحة عمل المشروع</p></article>
+        <article><span>02</span><h3>إنشاء / استيراد فتحة</h3><p>المشروع ← الفتحات ← إنشاء / استيراد ← الباب ← الإطار ← الجدار ← المواصفات ← الحفظ</p></article>
+        <article><span>03</span><h3>إسناد التجهيزات</h3><p>الفتحة ← التجهيزات ← اختيار المجموعة ← تعديل العناصر ← التحقق ← الإسناد</p></article>
+        <article><span>04</span><h3>من عرض السعر إلى الطلب</h3><p>المشروع ← اختيار العناصر ← الكمية ← التسعير ← عرض السعر ← الموافقة ← الطلب</p></article>
+        <article><span>05</span><h3>من الطلب إلى الاستلام</h3><p>الطلب ← المورد ← الإرسال ← الشحن ← الاستلام ← تحديث المشروع / المخزون</p></article>
+        <article><span>06</span><h3>إدارة الصلاحيات</h3><p>الإدارة ← المستخدم ← الدور ← الصلاحيات ← النطاق ← الحفظ</p></article>
+      </div>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-ux" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-ux-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">14 · بنية تجربة المستخدم</p>
+        <h2 id="details-ux-title" data-reading-copy="">أنماط قابلة للتوسع</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">تحولت البنية إلى مجموعة متوقعة من أنماط التنقل والمعلومات والعمليات والإجراءات والتغذية الراجعة.</p>
+      <div class="case-study-stack">
+        <article><h3>التنقل</h3><p data-reading-copy="">التنقل العام وتنقل المشروع ومسار التصفح وسياق المشروع المستمر.</p></article>
+        <article><h3>المعلومات</h3><p data-reading-copy="">تخلق النظرات العامة والقوائم وتفاصيل الكيانات وعلامات التبويب عمقًا تدريجيًا.</p></article>
+        <article><h3>عمليات البيانات</h3><p data-reading-copy="">نُظمت الجداول والبحث والتصفية والفرز وترقيم الصفحات والإجراءات الجماعية والتصدير حيث يلزم.</p></article>
+        <article><h3>الإجراءات</h3><p data-reading-copy="">تدعم الأدراج والنوافذ والنماذج والمسارات متعددة الخطوات مستويات مختلفة من تعقيد المهام.</p></article>
+        <article><h3>تغذية النظام الراجعة</h3><p data-reading-copy="">تجعل حالات الحالة والتنبيه والتحقق والتحميل والفراغ والخطأ التقدم والاستثناءات واضحة.</p></article>
+      </div>
+      <blockquote data-reading-copy="">نظرة عامة ← القائمة ← العنصر ← التفاصيل ← الإجراء</blockquote>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-design-system" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-design-system-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">15 · نظام التصميم</p>
+        <h2 id="details-design-system-title" data-reading-copy="">البناء من أجل الاتساق</h2>
+<div class="mosaic-audit-carousel mosaic-design-system-carousel" data-mosaic-audit-carousel="" data-mosaic-carousel-label="Mosaic — design system component — معرض" aria-label="Mosaic — design system component — معرض" aria-roledescription="عارض شرائح">
+        <div class="mosaic-audit-carousel__viewport" data-mosaic-audit-viewport="" tabindex="0">
+          <div class="mosaic-audit-carousel__track" data-mosaic-audit-track="">
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Dialog components"><img data-src="assets/img/projects/mosaic-design-system-dialog.png" alt="Mosaic — design system dialog layouts, content patterns, and actions" width="1984" height="1797" loading="lazy" decoding="async"></button><figcaption>نافذة حوار</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Badge components"><img data-src="assets/img/projects/mosaic-design-system-badge.png" alt="Mosaic — design system badges, statuses, and progress indicators" width="1763" height="918" loading="lazy" decoding="async"></button><figcaption>الشارات والتقدم</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Toast and snackbar components"><img data-src="assets/img/projects/mosaic-design-system-toast-snackbar.png" alt="Mosaic — toast and snackbar feedback component states" width="1826" height="682" loading="lazy" decoding="async"></button><figcaption>إشعارات Toast وSnackbar</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Navigation components"><img data-src="assets/img/projects/mosaic-design-system-navigation.png" alt="Mosaic — logos, utility navigation, menu items, and sidebar states" width="1152" height="1502" loading="lazy" decoding="async"></button><figcaption>التنقل</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: File uploader components"><img data-src="assets/img/projects/mosaic-design-system-file-uploader.png" alt="Mosaic — file-uploader drag, browse, selected, and progress states" width="622" height="1074" loading="lazy" decoding="async"></button><figcaption>رافع الملفات</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Date picker components"><img data-src="assets/img/projects/mosaic-design-system-date-picker.png" alt="Mosaic — date, range, and time picker component states" width="1237" height="1924" loading="lazy" decoding="async"></button><figcaption>منتقي التاريخ والوقت</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Input and textarea components"><img data-src="assets/img/projects/mosaic-design-system-input-textarea.png" alt="Mosaic — input, file input, and textarea component states" width="2048" height="1055" loading="lazy" decoding="async"></button><figcaption>حقول الإدخال والنص</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Combobox and autocomplete components"><img data-src="assets/img/projects/mosaic-design-system-combobox.png" alt="Mosaic — combobox and autocomplete component states" width="1891" height="1322" loading="lazy" decoding="async"></button><figcaption>القائمة المركبة والإكمال التلقائي</figcaption></figure>
+            <figure class="mosaic-audit-carousel__slide" data-mosaic-audit-slide=""><button class="case-study-carousel__zoom mosaic-audit-carousel__zoom" type="button" data-case-carousel-zoom="" data-mosaic-audit-zoom="" aria-label="فتح الصورة بالحجم الكامل: Button components"><img data-src="assets/img/projects/mosaic-design-system-buttons.png" alt="Mosaic — button variants, sizes, loading states, and icon buttons" width="1495" height="1037" loading="lazy" decoding="async"></button><figcaption>الأزرار</figcaption></figure>
+          </div>
+        </div>
+        <div class="case-study-carousel__footer mosaic-audit-carousel__footer">
+          <p class="case-study-carousel__status" data-mosaic-audit-status="" aria-live="off" aria-atomic="true"><span data-mosaic-audit-current="">01</span><span aria-hidden="true"> / </span><span>09</span><span class="visually-hidden"> صور</span></p>
+          <div class="case-study-carousel__actions" role="group" aria-label="Design-system — عناصر تحكم المعرض">
+            <button type="button" data-mosaic-audit-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+            <button type="button" data-mosaic-audit-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+          </div>
+        </div>
+      </div></div><div class="case-study-section__content">
+
+      <p data-reading-copy="">كشف التدقيق محدودية إعادة الاستخدام وعدم اتساق الأسس. ونظمت استجابة التصميم نظامًا مؤسسيًا قابلًا لإعادة الاستخدام كي تتشارك الوحدات السلوك بدل إعادة إنشائه شاشة بعد أخرى.</p>
+      <div class="mosaic-foundations" aria-label="Design system foundations"><span>Typography</span><span>Color</span><span>Spacing</span><span>Grid</span><span>Radius</span><span>Elevation</span><span>Iconography</span></div>
+      <h3>بنية المكونات</h3>
+      <div class="case-study-principles"><span>الأزرار</span><span>Inputs</span><span>Selects</span><span>Dropdowns</span><span>Checkboxes</span><span>Radio</span><span>Date inputs</span><span>Cards</span><span>Tables</span><span>Tabs</span><span>Tags</span><span>Alerts</span><span>التنقل</span><span>Pagination</span><span>Modals</span><span>Drawers</span><span>Tooltips</span></div>
+      <h3>الحالات وأساس التجاوب</h3>
+      <p data-reading-copy="">شملت التغطية المقصودة حالات الافتراضي والتحويم والتركيز والتحديد والتعطيل والخطأ والنجاح والتحميل. وأعطى السلوك المتجاوب الأولوية للتكيف التدريجي: يدعم سطح المكتب العمل التشغيلي الكثيف، بينما يركز الجهاز اللوحي والجوال على الاستعلام والحالة والموافقات والتحديثات الخفيفة بدل ضغط كل مسار.</p>
+      <p class="case-study-caption" data-reading-copy="">لم تتوفر مكتبة مكونات Figma الأصلية أو مواصفات الخطوط أو ملف الرموز أو توثيق الشبكة. ويُعرض نطاق المكونات وحالاتها بوصفه نموذج نظام التصميم الموثق، لا دليلًا على اكتمال التنفيذ.</p>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-key-ui" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-key-ui-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">16 · مسارات العمل والواجهات الرئيسية</p>
+        <h2 id="details-key-ui-title" data-reading-copy="">من التفكير في المنتج إلى الواجهة</h2>
+</div><div class="mosaic-create-role-carousel" data-mosaic-workflow-gallery="">
+        <div class="mosaic-workflow-tabs" role="tablist" aria-label="معارض مسارات العمل الرئيسية">
+          <button class="mosaic-workflow-tabs__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="mosaic-workflow-gallery-display" tabindex="0" data-mosaic-gallery-tab="create-new-role">إنشاء دور جديد</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display" tabindex="-1" data-mosaic-gallery-tab="sets-management">إدارة المجموعات</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display" tabindex="-1" data-mosaic-gallery-tab="role-management">إدارة الأدوار</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display" tabindex="-1" data-mosaic-gallery-tab="modify-users-super-admin">تعديل المستخدمين — المسؤول الأعلى</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display" tabindex="-1" data-mosaic-gallery-tab="modify-roles">تعديل الأدوار</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display" tabindex="-1" data-mosaic-gallery-tab="create-hardware-set">إنشاء مجموعة تجهيزات</button>
+        </div>
+        <div id="mosaic-workflow-gallery-display">
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-create-role" data-carousel-language="ar" data-mosaic-gallery-panel="create-new-role" aria-label="Create New Role — معرض الواجهات">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">14</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Create New Role — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-modify-roles" data-carousel-language="ar" data-mosaic-gallery-panel="modify-roles" aria-label="Modify Roles — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">06</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Modify Roles — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-create-hardware-set" data-carousel-language="ar" data-mosaic-gallery-panel="create-hardware-set" aria-label="Create Hardware Set — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">12</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Create Hardware Set — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-sets-management" data-carousel-language="ar" data-mosaic-gallery-panel="sets-management" aria-label="Sets Management — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">08</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Sets Management — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-role-management" data-carousel-language="ar" data-mosaic-gallery-panel="role-management" aria-label="Role Management — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">14</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Role Management — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-modify-users-super-admin" data-carousel-language="ar" data-mosaic-gallery-panel="modify-users-super-admin" aria-label="Modify Users Super Admin — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">05</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Modify Users Super Admin — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="mosaic-workflow-gallery-empty" data-mosaic-gallery-empty="" role="tabpanel" hidden="">
+            <strong data-mosaic-gallery-empty-title=""></strong>
+            <span>ستُضاف صور المعرض هنا.</span>
+          </div>
+        </div>
+        </div>
+    </section>
+
+      <section class="case-study-section" id="details-testing" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-testing-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">17 · النموذج الأولي والاختبار</p>
+        <h2 id="details-testing-title" data-reading-copy="">التحقق من قرارات التصميم</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">تجاوزت نماذج Figma الثابتة ببناء <strong>نموذج أولي للواجهة الأمامية جاهز للإنتاج</strong> للتحقق من مسارات Mosaic ومكونات نظام التصميم ضمن بيئة تفاعلية حقيقية.</p>
+      <p data-reading-copy="">ساعد ذلك في التحقق من <strong>التنقل وتسلسل المهام والحالات والصلاحيات والسلوك المتجاوب وتفاعلات المكونات</strong> قبل التسليم للتطوير.</p>
+      <h3 data-reading-copy="">استكشف مثالًا مباشرًا</h3>
+      <p data-reading-copy="">يوضح هذا النموذج التفاعلي سلوك <strong>التنقل الجانبي</strong> بحالاته الموسعة والمطوية والمثبتة، إلى جانب مسار صلاحيات <strong>إنشاء دور جديد</strong> الكامل.</p>
+      <p data-reading-copy=""><a class="mosaic-live-prototype-link" href="https://mosaic-rbac-prototype-roles.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="عرض نموذج Mosaic للأدوار والصلاحيات في علامة تبويب جديدة"><strong>عرض النموذج المباشر ↗</strong></a></p>
+      <p data-reading-copy="">هذا مثال تمثيلي على منهج النمذجة الأولية الأوسع المستخدم في Mosaic للتحقق من <strong>تفاعلات قابلة لإعادة الاستخدام وجاهزة للتنفيذ بدل شاشات منفصلة.</strong></p>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-handoff" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-handoff-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">18 · التسليم للمطورين</p>
+        <h2 id="details-handoff-title" data-reading-copy="">نظام جاهز للبناء</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">ربط نموذج التسليم الموثق نظام التصميم وقواعد التجاوب وبنية المسارات ومنطق الوصول، كي يتمكن فريق الهندسة من فهم السلوك عبر الوحدات.</p>
+      <div class="case-study-stack">
+        <article><h3>نظام قابل لإعادة الاستخدام</h3><p data-reading-copy="">المكونات والمتغيرات ورموز التصميم وحالات التفاعل وقواعد التجاوب.</p></article>
+        <article><h3>الحالات التشغيلية</h3><p data-reading-copy="">سلوك التحميل والفراغ والخطأ والنجاح والتحقق والحالة.</p></article>
+        <article><h3>منطق المنتج</h3><p data-reading-copy="">مسارات المستخدم وعلاقات المجال وقواعد الصلاحيات والسياق العام مقابل سياق المشروع.</p></article>
+        <article><h3>التوثيق</h3><p data-reading-copy="">مواصفات وتسميات مشتركة تهدف إلى تقليل الالتباس بين التصميم والتطوير.</p></article>
+      </div>
+      <p class="mosaic-storybook-note" data-reading-copy="">تجاوز التسليم مواصفات Figma؛ إذ حولت نظام تصميم Mosaic إلى <strong>Storybook</strong>، لتوفير مرجع جاهز للتنفيذ للمكونات القابلة لإعادة الاستخدام ومتغيراتها وحالاتها وأنماط التفاعل وإرشادات الاستخدام، بما يبني جسرًا أوضح بين التصميم والتطوير ويدعم الاتساق في المنتج. <a class="mosaic-live-prototype-link" href="https://storybook-lhtpruwo0-galalhelany-6581.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="عرض Storybook الخاص بـMosaic في علامة تبويب جديدة"><strong>عرض Storybook ↗</strong></a></p>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-outcome" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-outcome-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">19 · النتيجة</p>
+        <h2 id="details-outcome-title" data-reading-copy="">نظام مصمم للتوسع</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">لم تُقدّم مؤشرات أداء موثقة. وتتمثل النتائج المدعومة في مخرجات واتجاهات بنيوية لتصميم المنتج.</p>
+      <div class="case-study-metrics mosaic-outcomes">
+        <article><strong>هندسة المعلومات</strong><span data-reading-copy="">تحديد السياق العام وسياق المشروع</span></article>
+        <article><strong>Domain</strong><span data-reading-copy="">رسم علاقات ERP الأساسية</span></article>
+        <article><strong>إدارة الهوية والوصول</strong><span data-reading-copy="">اقتراح بنية الأدوار والصلاحيات</span></article>
+        <article><strong>UX</strong><span data-reading-copy="">تنظيم أنماط مؤسسية قابلة لإعادة الاستخدام</span></article>
+        <article><strong>System</strong><span data-reading-copy="">تأسيس اتجاه لنظام التصميم</span></article>
+        <article><strong>Scale</strong><span data-reading-copy="">إنشاء إطار للوحدات المستقبلية</span></article>
+      </div>
+      <p data-reading-copy="">حسّن العمل أيضًا الجاهزية للتجاوب ووضح التسليم المقصود من التصميم إلى التطوير. تصف هذه العبارات أساس المنتج الموثق ولا تدّعي نتائج إطلاق أو أداء أعمال.</p>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="details-takeaways" data-case-section="" data-reading-mode="details-only" aria-labelledby="details-takeaways-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">20 · أهم الخلاصات</p>
+        <h2 id="details-takeaways-title" data-reading-copy="">تحويل التعقيد إلى وضوح</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy="">لا يدور التصميم المؤسسي حول إزالة التعقيد، بل حول تنظيمه كي يتمكن المستخدمون من فهمه والتنقل فيه والتحكم به.</p>
+      <p data-reading-copy="">تطلب Mosaic تحليل الأعمال وبحث المجال والمنافسين وفهم المستخدمين ورسم العمليات والتفكير المنظومي وإدارة الهوية والوصول وهندسة المعلومات ونمذجة المجال وتصميم المسارات وتجربة مستخدم كثيفة البيانات وأنظمة التصميم والتصميم المتجاوب والتعاون التقني.</p>
+      <blockquote data-reading-copy="">كان التحول الأكبر هو الانتقال من تصميم شاشات ERP إلى تصميم نظام تشغيلي مترابط.</blockquote>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="tldr-overview" data-case-section="" data-reading-mode="tldr-only" aria-labelledby="tldr-overview-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">01 · نظرة عامة</p>
+        <h2 id="tldr-overview-title" data-reading-copy="">Mosaic في لمحة</h2>
+      </div>
+      <div class="case-study-section__content">
+      <p data-reading-copy=""><strong>Mosaic نموذج متخصص ضمن ARC ERP لموزعي الأبواب والإطارات والتجهيزات المعمارية.</strong></p>
+      <p data-reading-copy="">يجمع عمليات المشاريع المعقدة في مساحة عمل مترابطة واحدة، تربط <strong>المشاريع والفتحات والأبواب والإطارات والتجهيزات وعروض الأسعار والطلبات والموردين والشحنات والوثائق.</strong> تدعم المنصة أدوارًا تشغيلية متعددة تشمل <strong>المبيعات وإدارة المشاريع والمشتريات وخدمة العملاء والمالية والإدارة</strong>مع إبقاء معلومات المشروع ومسارات العمل مترابطة طوال دورة الحياة.</p>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="tldr-challenge" data-case-section="" data-reading-mode="tldr-only" aria-labelledby="tldr-challenge-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">02 · التحدي ونقطة البداية</p>
+        <h2 id="tldr-challenge-title" data-reading-copy="">تحويل التعقيد إلى نظام قابل للتوسع</h2>
+      </div>
+      <div class="case-study-section__content">
+      <div class="case-study-stack">
+        <article><h3>غياب نظام تصميم قابل للتوسع</h3><p data-reading-copy="">إعادة استخدام محدودة للمكونات والحالات المشتركة.</p></article>
+        <article><h3>أساس متجاوب ضعيف</h3><p data-reading-copy="">شبكة غير متسقة وتكيف غير محسوم للشاشات الكثيفة.</p></article>
+        <article><h3>مسارات غير واضحة</h3><p data-reading-copy="">احتاجت نقاط الدخول والتقدم والإكمال وعلاقات الوحدات إلى تعريف.</p></article>
+        <article><h3>بنية تتمحور حول لوحة المعلومات</h3><p data-reading-copy="">لم تُمثل الجداول والنماذج والموافقات والوثائق والعمل بين الوحدات بما يكفي.</p></article>
+        <article><h3>نموذج وصول محدود</h3><p data-reading-copy="">احتاجت الأدوار والصلاحيات والوضوح السياقي إلى بنية صريحة.</p></article>
+      </div>
+      <blockquote data-reading-copy="">كيف نحول شاشات ERP المنفصلة إلى نظام تشغيلي قابل للتوسع من دون إرباك المستخدمين؟</blockquote>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="tldr-insights" data-case-section="" data-reading-mode="tldr-only" aria-labelledby="tldr-insights-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">03 · ما تعلمته</p>
+        <h2 id="tldr-insights-title" data-reading-copy="">خمس إشارات شكّلت اتجاه المنتج</h2>
+      </div>
+      <div class="case-study-section__content">
+      <div class="mosaic-insight-grid">
+        <article><span>القطاع</span><p data-reading-copy="">تشكل الفتحات والأبواب والإطارات والتجهيزات والمواصفات والموردون والطلبات وبيانات الامتثال مجالًا مترابطًا.</p></article>
+        <article><span>المستخدمون</span><p data-reading-copy="">تحتاج أدوار المبيعات والمشاريع والخدمة والمشتريات والمالية والإدارة إلى معلومات ومستويات تحكم مختلفة.</p></article>
+        <article><span>الأعمال</span><p data-reading-copy="">يؤدي الاعتماد على جداول البيانات وتكرار البيانات والمسارات المنفصلة إلى احتكاك تشغيلي.</p></article>
+        <article><span>المنافسون</span><p data-reading-copy="">توفر المنتجات الحالية وظائف عميقة، بينما يبقى الوضوح وسهولة التعلم والترابط والتوسع فرصًا للتحسين.</p></article>
+        <article><span>مسارات العمل</span><p data-reading-copy="">يمتد التسعير والمشتريات عبر الأقسام والكائنات والقرارات ونقاط التسليم بدل وحدات منفصلة.</p></article>
+      </div>
+      <div class="mosaic-evidence-chain"><span>الدليل</span><strong>عمليات معقدة متعددة الوظائف</strong><span>الاستنتاج</span><strong>يحتاج المستخدمون إلى حقيقة مشتركة مع عروض مخصصة لكل دور</strong><span>القرار</span><strong>تصميم النموذج التشغيلي قبل الواجهة</strong></div>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="tldr-interface" data-case-section="" data-reading-mode="tldr-only" aria-labelledby="tldr-interface-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">16 · مسارات العمل والواجهات الرئيسية</p>
+        <h2 id="tldr-interface-title" data-reading-copy="">من التفكير في المنتج إلى الواجهة</h2>
+</div><div class="mosaic-create-role-carousel" data-mosaic-workflow-gallery="">
+        <div class="mosaic-workflow-tabs" role="tablist" aria-label="معارض مسارات العمل الرئيسية">
+          <button class="mosaic-workflow-tabs__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="mosaic-workflow-gallery-display-tldr" tabindex="0" data-mosaic-gallery-tab="create-new-role">إنشاء دور جديد</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display-tldr" tabindex="-1" data-mosaic-gallery-tab="sets-management">إدارة المجموعات</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display-tldr" tabindex="-1" data-mosaic-gallery-tab="role-management">إدارة الأدوار</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display-tldr" tabindex="-1" data-mosaic-gallery-tab="modify-users-super-admin">تعديل المستخدمين — المسؤول الأعلى</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display-tldr" tabindex="-1" data-mosaic-gallery-tab="modify-roles">تعديل الأدوار</button>
+          <button class="mosaic-workflow-tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="mosaic-workflow-gallery-display-tldr" tabindex="-1" data-mosaic-gallery-tab="create-hardware-set">إنشاء مجموعة تجهيزات</button>
+        </div>
+        <div id="mosaic-workflow-gallery-display-tldr">
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-create-role" data-carousel-language="ar" data-mosaic-gallery-panel="create-new-role" aria-label="Create New Role — معرض الواجهات">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">14</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Create New Role — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-modify-roles" data-carousel-language="ar" data-mosaic-gallery-panel="modify-roles" aria-label="Modify Roles — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">06</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Modify Roles — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-create-hardware-set" data-carousel-language="ar" data-mosaic-gallery-panel="create-hardware-set" aria-label="Create Hardware Set — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">12</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Create Hardware Set — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-sets-management" data-carousel-language="ar" data-mosaic-gallery-panel="sets-management" aria-label="Sets Management — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">08</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Sets Management — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-role-management" data-carousel-language="ar" data-mosaic-gallery-panel="role-management" aria-label="Role Management — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">14</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Role Management — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="case-study-carousel mosaic-workflow-gallery__carousel" data-case-carousel="" data-carousel-type="mosaic-modify-users-super-admin" data-carousel-language="ar" data-mosaic-gallery-panel="modify-users-super-admin" aria-label="Modify Users Super Admin — معرض الواجهات" hidden="">
+            <div class="case-study-carousel__viewport" data-case-carousel-viewport=""><div class="case-study-carousel__stage" data-case-carousel-stage=""></div></div>
+            <div class="case-study-carousel__footer case-study-carousel__footer--with-live">
+              <p class="case-study-carousel__status" aria-live="polite" aria-atomic="true"><span data-case-carousel-current="">01–02</span><span aria-hidden="true"> / </span><span data-case-carousel-total="">05</span><span class="visually-hidden"> صور</span></p>
+              <div class="case-study-carousel__actions" role="group" aria-label="Modify Users Super Admin — عناصر تحكم المعرض">
+                <button type="button" data-case-carousel-previous="" aria-label="الصور السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                <button type="button" data-case-carousel-next="" aria-label="الصور التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+              </div>
+              <a class="case-study-carousel__live-link" href="https://mosaic.arcerpsolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="عرض Mosaic مباشرة في علامة تبويب جديدة">عرض مباشر ↗</a>
+            </div>
+          </div>
+          <div class="mosaic-workflow-gallery-empty" data-mosaic-gallery-empty="" role="tabpanel" hidden="">
+            <strong data-mosaic-gallery-empty-title=""></strong>
+            <span>ستُضاف صور المعرض هنا.</span>
+          </div>
+        </div>
+        </div>
+    </section>
+
+      <section class="case-study-section" id="tldr-validation" data-case-section="" data-reading-mode="tldr-only" aria-labelledby="tldr-validation-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">07 · التحقق والتسليم</p>
+        <h2 id="tldr-validation-title" data-reading-copy="">نظام مصمم للتوسع</h2>
+      </div>
+      <div class="case-study-section__content">
+      <div class="case-study-stack">
+        <article>
+          <h3>التحقق من النموذج الأولي ومسار العمل</h3>
+          <p data-reading-copy="">غطى النطاق الموثق السياق والتسلسل والحالة والمسؤولية والإجراءات التالية عبر مسارات تمثيلية.</p>
+          <p data-reading-copy=""><a class="mosaic-live-prototype-link" href="https://mosaic-rbac-prototype-roles.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="عرض نموذج Mosaic للأدوار والصلاحيات في علامة تبويب جديدة"><strong>عرض النموذج المباشر ↗</strong></a></p>
+        </article>
+        <article>
+          <h3>التسليم للمطورين</h3>
+          <p data-reading-copy="">ربطت حزمة التسليم المقصودة المكونات ومتغيراتها والرموز وحالات التفاعل وقواعد التجاوب ومسارات تجربة المستخدم ومنطق الصلاحيات والتوثيق.</p>
+          <p data-reading-copy=""><a class="mosaic-live-prototype-link" href="https://storybook-lhtpruwo0-galalhelany-6581.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="عرض Storybook الخاص بـMosaic في علامة تبويب جديدة"><strong>عرض Storybook ↗</strong></a></p>
+        </article>
+      </div>
+      </div>
+    </section>
+
+      <section class="case-study-section" id="tldr-outcome" data-case-section="" data-reading-mode="tldr-only" aria-labelledby="tldr-outcome-title">
+      <div class="case-study-section__heading">
+        <p class="case-study-section__label">08 · النتيجة والخلاصات</p>
+        <h2 id="tldr-outcome-title" data-reading-copy="">تحويل التعقيد إلى وضوح</h2>
+      </div>
+      <div class="case-study-section__content">
+      <div class="case-study-metrics mosaic-outcomes"><article><strong>هندسة المعلومات</strong><span data-reading-copy="">سياق عام وسياق مشروع واضحان</span></article><article><strong>Domain</strong><span data-reading-copy="">علاقات منظمة بين الكائنات</span></article><article><strong>إدارة الهوية والوصول</strong><span data-reading-copy="">أساس مقترح للأدوار والصلاحيات</span></article><article><strong>UX</strong><span data-reading-copy="">أنماط مؤسسية قابلة لإعادة الاستخدام</span></article><article><strong>System</strong><span data-reading-copy="">اتجاه لنظام التصميم</span></article><article><strong>Scale</strong><span data-reading-copy="">إطار للوحدات المستقبلية</span></article></div>
+      <p data-reading-copy="">لا تُدعى مؤشرات أداء أو نتائج أعمال. والنتيجة المدعومة هي بنية منتج وأساس تصميم أكثر وضوحًا.</p>
+      <blockquote data-reading-copy="">كان التحول الأكبر هو الانتقال من تصميم شاشات ERP إلى تصميم نظام تشغيلي مترابط.</blockquote>
+      <button class="case-study-read-full" type="button" data-reading-switch="details">اقرأ دراسة الحالة كاملة</button>
+      </div>
+    </section>
+
       <a class="case-study-next" id="next-project" data-case-section data-reading-mode="chrome"
         href="hamdan-awards-case-study-ar.html" data-project-next hidden aria-hidden="true" tabindex="-1">
         <span data-project-field="next-label">دراسة الحالة التالية</span>
-        <strong data-project-field="next-title">تجربة مصرفية رقمية</strong>
+        <strong data-project-field="next-title">جوائز حمدان</strong>
       </a>
 
-      <section class="section pre-contact-cta contact case-study-closing-cta"
-        aria-labelledby="case-study-contact-title" data-reading-mode="chrome" data-case-closing>
+      <section class="section pre-contact-cta contact case-study-closing-cta" aria-labelledby="case-study-contact-title" data-reading-mode="chrome" data-case-closing="">
         <div class="content">
           <h2 id="case-study-contact-title">
             <span>دورك الآن.</span>
             <span>أخبرني عمّا تبنيه.</span>
           </h2>
-          <a class="pre-contact-cta__link" href="https://cal.com/galalhelany" target="_blank"
-            rel="noopener noreferrer">
+          <a class="pre-contact-cta__link" href="https://cal.com/galalhelany" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M7 3v3M17 3v3M4.5 9h15M6.5 5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+              <path d="M7 3v3M17 3v3M4.5 9h15M6.5 5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path>
             </svg>
             <span>لنتحدث</span>
           </a>
@@ -495,34 +980,24 @@
               <div class="ai-summary" data-ai-language="ar">
                 <p class="ai-summary__label">AI Summary</p>
                 <div class="ai-summary__models" role="list" aria-label="لخّص دراسة الحالة باستخدام مساعد ذكاء اصطناعي">
-                  <a class="ai-summary__link" href="https://claude.ai/new" data-ai-url="https://claude.ai/new?q="
-                    target="_blank" rel="noopener noreferrer" role="listitem"
-                    aria-label="لخّص دراسة الحالة باستخدام Claude" data-ai-name="Claude">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" /></svg>
+                  <a class="ai-summary__link" href="https://claude.ai/new" data-ai-url="https://claude.ai/new?q=" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="لخّص دراسة الحالة باستخدام Claude" data-ai-name="Claude">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"></path></svg>
                     <span class="ai-summary__tooltip" aria-hidden="true">Claude</span>
                   </a>
-                  <a class="ai-summary__link" href="https://chatgpt.com/" data-ai-url="https://chatgpt.com/?q="
-                    target="_blank" rel="noopener noreferrer" role="listitem"
-                    aria-label="لخّص دراسة الحالة باستخدام ChatGPT" data-ai-name="ChatGPT">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.25" r="4.1" /><circle cx="16.1" cy="9.65" r="4.1" /><circle cx="16.1" cy="14.35" r="4.1" /><circle cx="12" cy="16.75" r="4.1" /><circle cx="7.9" cy="14.35" r="4.1" /><circle cx="7.9" cy="9.65" r="4.1" /></svg>
+                  <a class="ai-summary__link" href="https://chatgpt.com/" data-ai-url="https://chatgpt.com/?q=" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="لخّص دراسة الحالة باستخدام ChatGPT" data-ai-name="ChatGPT">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.25" r="4.1"></circle><circle cx="16.1" cy="9.65" r="4.1"></circle><circle cx="16.1" cy="14.35" r="4.1"></circle><circle cx="12" cy="16.75" r="4.1"></circle><circle cx="7.9" cy="14.35" r="4.1"></circle><circle cx="7.9" cy="9.65" r="4.1"></circle></svg>
                     <span class="ai-summary__tooltip" aria-hidden="true">ChatGPT</span>
                   </a>
-                  <a class="ai-summary__link" href="https://gemini.google.com/app"
-                    data-ai-url="https://gemini.google.com/app?q=" target="_blank" rel="noopener noreferrer"
-                    role="listitem" aria-label="لخّص دراسة الحالة باستخدام Gemini" data-ai-name="Gemini">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ai-summary__gemini" d="M12 2.5c0 5.25-4.25 9.5-9.5 9.5 5.25 0 9.5 4.25 9.5 9.5 0-5.25 4.25-9.5 9.5-9.5-5.25 0-9.5-4.25-9.5-9.5Z" /></svg>
+                  <a class="ai-summary__link" href="https://gemini.google.com/app" data-ai-url="https://gemini.google.com/app?q=" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="لخّص دراسة الحالة باستخدام Gemini" data-ai-name="Gemini">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ai-summary__gemini" d="M12 2.5c0 5.25-4.25 9.5-9.5 9.5 5.25 0 9.5 4.25 9.5 9.5 0-5.25 4.25-9.5 9.5-9.5-5.25 0-9.5-4.25-9.5-9.5Z"></path></svg>
                     <span class="ai-summary__tooltip" aria-hidden="true">Gemini</span>
                   </a>
-                  <a class="ai-summary__link" href="https://grok.com/" data-ai-url="https://grok.com/?q="
-                    target="_blank" rel="noopener noreferrer" role="listitem"
-                    aria-label="لخّص دراسة الحالة باستخدام Grok" data-ai-name="Grok">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M8 5h11v11M5 7l12 12" /></svg>
+                  <a class="ai-summary__link" href="https://grok.com/" data-ai-url="https://grok.com/?q=" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="لخّص دراسة الحالة باستخدام Grok" data-ai-name="Grok">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M8 5h11v11M5 7l12 12"></path></svg>
                     <span class="ai-summary__tooltip" aria-hidden="true">Grok</span>
                   </a>
-                  <a class="ai-summary__link" href="https://www.perplexity.ai/"
-                    data-ai-url="https://www.perplexity.ai/search/?q=" target="_blank" rel="noopener noreferrer"
-                    role="listitem" aria-label="لخّص دراسة الحالة باستخدام Perplexity" data-ai-name="Perplexity">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M18 3v18M3 8.5h18v7H3zM6 8.5l6-5.5 6 5.5M6 15.5l6 5.5 6-5.5M12 3v18" /></svg>
+                  <a class="ai-summary__link" href="https://www.perplexity.ai/" data-ai-url="https://www.perplexity.ai/search/?q=" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="لخّص دراسة الحالة باستخدام Perplexity" data-ai-name="Perplexity">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18M18 3v18M3 8.5h18v7H3zM6 8.5l6-5.5 6 5.5M6 15.5l6 5.5 6-5.5M12 3v18"></path></svg>
                     <span class="ai-summary__tooltip" aria-hidden="true">Perplexity</span>
                   </a>
                 </div>

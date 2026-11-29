@@ -180,39 +180,41 @@
   <link href="assets/css/font.css?v=20261029-products-2" rel="stylesheet">
   <link href="assets/css/variables.css?v=20261029-products-2" rel="stylesheet">
   <link href="assets/css/color.css?v=20261120-mobile-theme-motion" rel="stylesheet">
-  <link href="assets/css/style.css?v=20261123-audience-underline" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261129-hero" rel="stylesheet">
   <link href="assets/css/grid.css" rel="stylesheet">
-  <link href="assets/css/media-queries.css?v=20261029-products-2" rel="stylesheet">
+  <link href="assets/css/media-queries.css?v=20261129-headings" rel="stylesheet">
 
   <script src="assets/js/modernizr.js"></script>
   <script src="assets/js/jquery-3.7.1.min.js"></script>
   <script src="assets/js/jquery-easing-1.4.1.js"></script>
   <script src="assets/js/copyright.js" defer></script>
   <script src="assets/js/compact-navigation.js?v=20261120-work-scroll"></script>
-  <script src="assets/js/script.js?v=20261123-audience-underline"></script>
-  <script src="assets/js/cursor.js?v=216a5750a7" defer></script>
+  <script src="assets/js/script.js?v=20261129-headings"></script>
+  <script src="assets/js/cursor.js?v=20261129-headings" defer></script>
 
 
 
 <style>#mobile-portfolio { display: none; }</style>
-<link rel="stylesheet" href="assets/css/mobile.css?v=20261123-work-image-links" media="(max-width: 1020px)">
-  <link rel="stylesheet" href="assets/css/portfolio-header.css?v=20261123-mobile-consistency">
-  <script src="assets/js/mobile-boot.js?v=20261123-work-full-bleed" data-kind="home"></script>
+<link rel="stylesheet" href="assets/css/mobile.css?v=20261129-hero" media="(max-width: 1020px)">
+  <link rel="stylesheet" href="assets/css/portfolio-header.css?v=20261129-hero">
+  <script src="assets/js/mobile-boot.js?v=20261129-hero" data-kind="home"></script>
   <script src="assets/js/portfolio-header.js?v=20261125-slider-haptics" defer></script>
   <script src="assets/js/portfolio-chat.js?v=20261121-mobile-chat" defer></script>
 <noscript><style>
   body.homepage-page.is--loading { overflow-y: visible; pointer-events: auto; }
   body.homepage-page.cover--is--visible .app-main { transform: none; }
-  body.homepage-page.is--loading .section.cover { display: none; }
-  body.homepage-page.cover--is--visible :is(.app-header, .mp-header-region) { opacity: 1; pointer-events: auto; }
+  body.homepage-page.is--loading .section.cover,
+  .section.intro .options[data-audience-label] { display: none; }
+  body.homepage-page.cover--is--visible .mp-header { opacity: 1; pointer-events: auto; }
   body.homepage-page.cover--is--visible .app-nav { opacity: 1; }
   @media (max-width: 1020px) {
     .homepage-page .mp-header-region { position: static; }
-    .homepage-page .mp-tools { display: none; }
+    .homepage-page :is(.mp-tools, .app-aside) { display: none; }
     .homepage-page .app-nav {
       position: static; display: block; height: auto; padding: 8px 0;
       pointer-events: auto; overflow: visible;
     }
+    .homepage-page .app-nav > .content { position: static; block-size: auto; overflow: visible; padding-block: 0; }
     .homepage-page .app-nav .item { opacity: 1; transform: none; }
   }
 </style></noscript>
@@ -225,7 +227,10 @@
     <header class="mp-header">
       <a class="mp-skip" href="#portfolio-content">Skip to content</a>
       <div class="mp-wrap mp-header-inner">
-        <a class="mp-brand" href="#hello" data-mobile-route=""><img src="assets/img/optimized/galal-helany-640.webp" width="36" height="36" alt="" loading="lazy" decoding="async"><strong>Galal Helany</strong></a>
+        <div class="home-wordmark">
+          <h1 id="site-title"><span>Galal</span><span class="home-wordmark__surname"> Helany</span></h1>
+          <a class="mp-brand" href="#hello" data-mobile-route aria-labelledby="site-title"><img src="assets/img/optimized/galal-helany-640.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></a>
+        </div>
         <div class="mp-header-switch">
           <div class="mp-header-actions mp-header-layer" data-header-expanded><button class="mp-control mp-theme-toggle" type="button" id="mp-theme" aria-label="Change color theme" aria-haspopup="dialog" aria-expanded="false" data-desktop-label="Change color theme" disabled><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="mp-control mp-language" href="index-ar.html" hreflang="ar" lang="ar">العربية</a></div>
           <div class="mp-header-actions mp-header-layer mp-header-contact" data-header-compact inert>
@@ -255,9 +260,8 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-down" aria-hidden="true"><path d="m7 6 5 5 5-5"></path><path d="m7 13 5 5 5-5"></path></svg>
           </div>
         </template>
-        <p class="mp-title mp-visually-hidden" role="heading" aria-level="1" tabindex="-1">Work</p>
         <section class="mp-section mp-work-selected" aria-labelledby="mp-selected-title">
-          <h2 id="mp-selected-title" class="mp-visually-hidden">Selected Work</h2>
+          <h2 id="mp-selected-title" class="mp-title mp-visually-hidden" tabindex="-1">Selected Work</h2>
           <div class="mp-cards">
             <div class="mp-work-project">
               <article class="mp-card mp-work-card">
@@ -357,7 +361,7 @@
       </div>
       <section id="mobile-products" class="mp-panel" data-mobile-panel="built" aria-labelledby="mp-products-title">
       <div class="mp-page-heading">
-        <p class="mp-title" role="heading" aria-level="1" tabindex="-1" id="mp-products-title">Things I&#x27;ve Built</p>
+        <h2 class="mp-title" tabindex="-1" id="mp-products-title">Things I&#x27;ve Built</h2>
         <p class="mp-lead">Independent products I design, build, and launch — turning ideas into real-world experiences.</p>
       </div>
       <div class="mp-cards"><article class="mp-card">
@@ -367,34 +371,32 @@
             <img data-work-image="dark" src="assets/img/projects/masaa-mobile.webp" alt="Masaa focus timer displayed on a laptop and three mobile screens" width="1735" height="1158" loading="lazy">
           </div>
           <div class="mp-card-copy">
-            <h2><a class="mp-stretched-link" href="https://masaa.app/" target="_blank" rel="noopener noreferrer"><bdi>Masaa — مسعى</bdi><span class="mp-visually-hidden"> (opens in a new tab)</span></a></h2>
+            <h3><a class="mp-stretched-link" href="https://masaa.app/" target="_blank" rel="noopener noreferrer"><bdi>Masaa — مسعى</bdi><span class="mp-visually-hidden"> (opens in a new tab)</span></a></h3>
             <p>A free focus timer that helps you stay focused without interrupting your flow. Built around a flexible Flow Pomodoro approach.</p>
           </div>
         </article></div>
     </section>
       <div class="mp-panel" data-mobile-panel="experience">
-        <div class="mp-page-heading"><p class="mp-title" role="heading" aria-level="1" tabindex="-1">Experience</p></div>
+        <div class="mp-page-heading" data-mobile-content="experience-title"></div>
         <div class="mp-content-slot" data-mobile-content="experience"></div>
         <div class="mp-section mp-content-slot" data-mobile-content="what-i-bring"></div>
         <div class="mp-section mp-content-slot" data-mobile-content="markets"></div>
       </div>
       <div class="mp-panel" data-mobile-panel="about">
-        <div class="mp-page-heading mp-wrap"><p class="mp-title" role="heading" aria-level="1" tabindex="-1">About</p></div>
+        <div class="mp-page-heading mp-wrap"><h2 class="mp-title" tabindex="-1">About</h2></div>
         <div class="mp-about">
           <img class="mp-portrait" src="assets/img/optimized/galal-helany-640.webp" srcset="assets/img/optimized/galal-helany-640.webp 640w, assets/img/optimized/galal-helany-1200.webp 1200w" sizes="100vw" alt="Portrait of Galal Helany" width="1200" height="1200" loading="lazy" decoding="async">
           <div class="mp-prose mp-wrap">
-            <h2>Galal Helany</h2>
+            <p class="mp-profile-name">Galal Helany</p>
             <p class="mp-role">Senior Product Designer</p>
-            <p>I’m Galal Helany, a Senior Product Designer and UX/UI Designer from Syria with 6+ years of specialized experience in Product Design and UX/UI, alongside more than 10 years of experience in visual design and a strong background in front-end development.</p><p>I first discovered computers at the age of 9 and became fascinated by design and curious about how user interfaces are created. That curiosity grew into a lifelong passion for building digital experiences and bridging the gap between design and development. I create interfaces that are visually engaging, functional, scalable, and focused on the people who use them.</p><p>Branding and visual identity remain supporting strengths in my work, helping me create cohesive digital experiences that resonate with audiences and deliver meaningful results.</p>
+            <p>I’m Galal Helany, a Senior Product Designer and UX/UI Designer from Syria specializing in SaaS and enterprise products. I have 6+ years of specialized experience in Product Design and UX/UI, alongside more than 10 years of experience in visual design and a strong background in front-end development.</p><p>I first discovered computers at the age of 9 and became fascinated by design and curious about how user interfaces are created. That curiosity grew into a lifelong passion for building digital experiences and bridging the gap between design and development. I create interfaces that are visually engaging, functional, scalable, and focused on the people who use them.</p><p>Branding and visual identity remain supporting strengths in my work, helping me create cohesive digital experiences that resonate with audiences and deliver meaningful results.</p>
           </div>
         </div>
-        <div class="mp-section mp-content-slot mp-wrap" data-mobile-content="principles">
-          <h2>Design Principles</h2>
-        </div>
+        <div class="mp-section mp-content-slot mp-wrap" data-mobile-content="principles"></div>
       </div>
       <div class="mp-panel" data-mobile-panel="contact">
         <div class="mp-page-heading">
-          <p class="mp-title" role="heading" aria-level="1" tabindex="-1">Contact</p>
+          <h2 class="mp-title" tabindex="-1">Contact</h2>
           <p class="mp-lead">Tell me what you’re building.</p>
           <div class="mp-availability"><span aria-hidden="true"></span>Currently working and open to new opportunities</div>
           <p class="mp-small">Contract · Freelance</p>
@@ -447,32 +449,6 @@
       style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <header class="app-header">
-    <div class="content">
-
-      <div class="brand">
-        <h3><span>Galal</span><span> </span><span>Helany
-          </span></h3>
-      </div>
-
-      <div class="actions">
-        <div class="option navigation" role="button" tabindex="0" aria-label="Open navigation" aria-expanded="false">
-          <div class="content">
-            <div class="icon">
-              <div class="line">
-                <div class="content"></div>
-              </div>
-              <div class="line">
-                <div class="content"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </header>
-
   <nav class="app-nav" id="portfolio-sections" aria-label="Primary">
     <div class="content">
       <a class="item intro is--active" href="#hello">Hello</a>
@@ -489,14 +465,14 @@
 
   <main class="app-main" id="portfolio-content" tabindex="-1">
 
-    <section class="section cover" id="hello">
+    <div class="section cover" aria-hidden="true">
       <div class="content">
         <p class="homepage-cover-title">
           Designing Complex <br> Digital Products <br> That Scale</p>
       </div>
-    </section>
+    </div>
 
-    <section class="section intro">
+    <section class="section intro" id="hello">
       <div class="content">
 
         <div class="gradient-mask left"></div>
@@ -510,24 +486,24 @@
         </div>
 
         <div id="audience-panel">
-          <h1 class="texts">
-            <span class="text anyone is--visible">Hello there <br>I’m a designer creating beautiful, <br> user-friendly
+          <div class="texts">
+            <p class="text anyone is--visible">Hello there <br>I’m a designer creating beautiful, <br> user-friendly
               digital
-              experiences that truly help people every day </span>
-            <span class="text recruiters">I’m a product designer with 6 years of experience delivering impactful designs
+              experiences that truly help people every day </p>
+            <p class="text recruiters" aria-hidden="true">I’m a product designer with 6 years of experience delivering impactful designs
               for
-              brands, products, and teams of all sizes</span>
-            <span class="text product-designers">I turn strategy into <br>pixels, creating high-quality, user-focused
-              experiences through careful, systems-driven design</span>
-            <span class="text product-managers">I bring end-to-end product expertise, partnering from vision and strategy
+              brands, products, and teams of all sizes</p>
+            <p class="text product-designers" aria-hidden="true">I turn strategy into <br>pixels, creating high-quality, user-focused
+              experiences through careful, systems-driven design</p>
+            <p class="text product-managers" aria-hidden="true">I bring end-to-end product expertise, partnering from vision and strategy
               to
-              discovery and delivery to create meaningful impact</span>
-            <span class="text engineers">tech-savvy designer with coding skills
+              discovery and delivery to create meaningful impact</p>
+            <p class="text engineers" aria-hidden="true">tech-savvy designer with coding skills
               Understands full development workflow
               Communicates seamlessly with you
               Builds functional, scalable solutions
-            </span>
-          </h1>
+            </p>
+          </div>
         </div>
 
         <!-- Client logo marquee: JavaScript duplicates this group once for a seamless loop. -->
@@ -614,7 +590,7 @@
                         <h3 class="project-card__name">Hamdan Awards</h3>
                         <span class="project-card__date"><bdi dir="ltr">2024</bdi></span>
                       </div>
-                      <h4 class="project-card__title">Simplifying a Complex Multi-Role Awards Management Platform</h4>
+                      <p class="project-card__title">Simplifying a Complex Multi-Role Awards Management Platform</p>
                       <p class="project-card__description">An end-to-end awards platform that unifies applications,
                         evaluation, administration, and multi-role workflows in one scalable experience.</p>
                     </div>
@@ -679,7 +655,7 @@
                         <h3 class="project-card__name">Mosaic / ARC ERP</h3>
                         <span class="project-card__date"><bdi dir="ltr">2025-2026</bdi></span>
                       </div>
-                      <h4 class="project-card__title">Designing a Specialized ERP for Architectural Hardware Operations</h4>
+                      <p class="project-card__title">Designing a Specialized ERP for Architectural Hardware Operations</p>
                       <p class="project-card__description">A specialized enterprise system that brings complex architectural
                         hardware operations, teams, and reporting into one coherent workflow.</p>
                     </div>
@@ -734,8 +710,8 @@
                       <h3 class="project-card__name">Laffah</h3>
                       <span class="project-card__date"><bdi dir="ltr">2024</bdi></span>
                     </div>
-                    <h4 class="project-card__title">Reimagining the Digital Ordering Experience for a Growing Restaurant
-                      Brand</h4>
+                    <p class="project-card__title">Reimagining the Digital Ordering Experience for a Growing Restaurant
+                      Brand</p>
                     <p class="project-card__description">A responsive ordering experience designed to make menu discovery,
                       customization, and checkout faster across mobile and desktop.</p>
                   </div>
@@ -763,8 +739,8 @@
                       <h3 class="project-card__name">ABH Manufacturing</h3>
                       <span class="project-card__date"><bdi dir="ltr">2025</bdi></span>
                     </div>
-                    <h4 class="project-card__title">Transforming a Complex Product Ecosystem into a Scalable Digital
-                      Experience</h4>
+                    <p class="project-card__title">Transforming a Complex Product Ecosystem into a Scalable Digital
+                      Experience</p>
                     <p class="project-card__description">A scalable B2B platform that simplifies product discovery,
                       technical information, and operational management across devices.</p>
                   </div>
@@ -792,8 +768,8 @@
                       <h3 class="project-card__name">Arab Tourism Organization</h3>
                       <span class="project-card__date"><bdi dir="ltr">2025</bdi></span>
                     </div>
-                    <h4 class="project-card__title">Restructuring a Content-Rich Digital Experience for Easier Discovery
-                    </h4>
+                    <p class="project-card__title">Restructuring a Content-Rich Digital Experience for Easier Discovery
+                    </p>
                     <p class="project-card__description">A clearer content architecture that helps visitors discover
                       destinations, reports, member information, and organizational resources.</p>
                   </div>
@@ -851,13 +827,14 @@
     </section>
     <!-- independent-products:end -->
 
-    <section class="section values" id="principles">
+    <section class="section values" id="principles" aria-labelledby="principles-title">
       <div class="content">
+        <h2 class="homepage-section-label" id="principles-title">Design Principles</h2>
         <div class="title">
-          <h2>Practical</h2>
-          <h2>Thoughtful</h2>
-          <h2>Elegant</h2>
-          <h2>Crafted with Care</h2>
+          <p class="principle-word">Practical</p>
+          <p class="principle-word">Thoughtful</p>
+          <p class="principle-word">Elegant</p>
+          <p class="principle-word">Crafted with Care</p>
         </div>
         <div class="description">
           <p>These are the guiding values I apply to every project. I focus on creating designs that address real
@@ -917,8 +894,9 @@
       </div>
     </section>
 
-    <section class="section background" id="experience">
+    <section class="section background" id="experience" aria-labelledby="experience-title">
       <div class="content">
+        <h2 class="homepage-section-label mp-title" id="experience-title" tabindex="-1">Experience</h2>
 
 
 
@@ -941,8 +919,8 @@
               </svg>
             </div>
           </div>
-          <h2 class="company">ICS / Innovation Consulting &amp; Solutions</h2>
-          <h3 class="role">Product Designer</h3>
+          <h3 class="company">ICS / Innovation Consulting &amp; Solutions</h3>
+          <p class="role">Product Designer</p>
           <p class="metadata">
             <span class="time">Dec 2025 - Aug 2026 · 8 mos</span> <br>
             <span class="location">Billingham, England, United Kingdom · Remote</span>
@@ -965,8 +943,8 @@
               </svg>
             </div>
           </div>
-          <h2 class="company">Digital Wink LTD</h2>
-          <h3 class="role">UI / UX Designer</h3>
+          <h3 class="company">Digital Wink LTD</h3>
+          <p class="role">UI / UX Designer</p>
           <p class="metadata">
             <span class="time">May 2025 - May 2026 · 1 yr 3 mos</span> <br>
             <span class="location">Jeddah, Saudi Arabia · Remote</span>
@@ -989,8 +967,8 @@
               </svg>
             </div>
           </div>
-          <h2 class="company">Variin</h2>
-          <h3 class="role">Product Designer</h3>
+          <h3 class="company">Variin</h3>
+          <p class="role">Product Designer</p>
           <p class="metadata">
             <span class="time">Oct 2024 — Sep 2025 · 1 yr 1 mos</span> <br>
             <span class="location">Ardmore Avenue, Itasca, IL, USA · Remote</span>
@@ -1017,8 +995,8 @@
 
             </div>
           </div>
-          <h2 class="company">Larsa</h2>
-          <h3 class="role">Product Designer</h3>
+          <h3 class="company">Larsa</h3>
+          <p class="role">Product Designer</p>
           <p class="metadata">
             <span class="time">Apr 2024 - Apr 2025 · 1 yr 1 mo</span> <br>
             <span class="location">Dubai, United Arab Emirates · Remote</span>
@@ -1041,8 +1019,8 @@
 
             </div>
           </div>
-          <h2 class="company">Data Masher</h2>
-          <h3 class="role">UI / UX Designer</h3>
+          <h3 class="company">Data Masher</h3>
+          <p class="role">UI / UX Designer</p>
           <p class="metadata">
             <span class="time">Aug 2023 - Feb 2025 · 1 yr 7 mos</span> <br>
             <span class="location">Prague, Czechia · Remote</span>
@@ -1064,8 +1042,8 @@
 
             </div>
           </div>
-          <h2 class="company">Workato</h2>
-          <h3 class="role">UX Designer</h3>
+          <h3 class="company">Workato</h3>
+          <p class="role">UX Designer</p>
           <p class="metadata">
             <span class="time">Jan 2024 to May 2024 · 5 mos</span><br>
             <span class="location">Munich, Germany · Remote</span>
@@ -1099,8 +1077,8 @@
 
             </div>
           </div>
-          <h2 class="company">Digital Upgrade ME</h2>
-          <h3 class="role"> UI / UX Designer</h3>
+          <h3 class="company">Digital Upgrade ME</h3>
+          <p class="role"> UI / UX Designer</p>
           <p class="metadata">
             <span class="time">Jan 2023 - Apr 2024 · 1 yr 4 mos</span></span><br>
             <span class="location"> Saudi Arabia · Remote</span>
@@ -1121,8 +1099,8 @@
 
             </div>
           </div>
-          <h2 class="company">Aktarr</h2>
-          <h3 class="role">UI / UX Designer</h3>
+          <h3 class="company">Aktarr</h3>
+          <p class="role">UI / UX Designer</p>
           <p class="metadata">
             <span class="time">Sep 2022 - Feb 2023 · 6 mos</span><br>
             <span class="location">Malmö, Skåne County, Sweden · Remote</span>
@@ -1141,8 +1119,8 @@
 
             </div>
           </div>
-          <h2 class="company">Agenda</h2>
-          <h3 class="role">Designer</h3>
+          <h3 class="company">Agenda</h3>
+          <p class="role">Designer</p>
           <p class="metadata">
             <span class="time"> 2015 - 2021 · 6 yrs</span> <br>
             <span class="location">Damascus , Syria , Canada .Hybrid</span>
@@ -1397,11 +1375,12 @@
       </div>
     </section>
 
-    <section class="section about" id="about">
+    <section class="section about" id="about" aria-labelledby="about-title">
       <div class="content">
 
         <div class="biography">
-          <p>I’m Galal Helany, a Senior Product Designer and UX/UI Designer from Syria with 6+ years of specialized
+          <h2 class="homepage-section-label" id="about-title">Who I Am</h2>
+          <p>I’m Galal Helany, a Senior Product Designer and UX/UI Designer from Syria specializing in SaaS and enterprise products. I have 6+ years of specialized
             experience in Product Design and UX/UI, alongside more than 10 years of experience in visual design and a
             strong background in front-end development.
 
@@ -1432,8 +1411,9 @@
       </div>
     </section>
 
-    <section class="section contact" id="contact">
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="content">
+        <h2 class="homepage-section-label" id="contact-title">Contact</h2>
 
         <div class="text">
 
@@ -1445,11 +1425,11 @@
             </div>
 
             <div class="status">
-              <h3>Currently working and open to new opportunities</h3>
+              <p>Currently working and open to new opportunities</p>
             </div>
 
             <div class="interest">
-              <h2>Contract · Freelance</h2>
+              <p class="contact-interest">Contract · Freelance</p>
             </div>
 
             <!-- AI Summary: opens the selected assistant with a ready-to-review website brief. -->

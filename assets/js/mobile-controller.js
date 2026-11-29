@@ -18,7 +18,6 @@
     CSS.supports('view-timeline-inset', '1px 1px') && CSS.supports('animation-timeline', '--mp-work-entry') &&
     CSS.supports('animation-range', 'entry 0% entry 100%');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const principles = document.querySelectorAll('#principles .title h2');
   const sharedSections = [...app.querySelectorAll('[data-mobile-content]')].map(slot => {
     const section = document.getElementById(slot.dataset.mobileContent);
     const origin = document.createComment('Original location of ' + section.id);
@@ -262,7 +261,7 @@
   }
 
   function focusScreen() {
-    home.querySelector('[data-mobile-panel="' + page.dataset.mobileScreen + '"] [aria-level="1"]')
+    home.querySelector('[data-mobile-panel="' + page.dataset.mobileScreen + '"] .mp-title')
       ?.focus({ preventScroll: true });
   }
 
@@ -327,10 +326,6 @@
       } else if (section.parentElement === slot) {
         origin.after(section);
       }
-    }
-    for (const title of principles) {
-      if (mobile) title.setAttribute('aria-level', '3');
-      else title.removeAttribute('aria-level');
     }
   }
 

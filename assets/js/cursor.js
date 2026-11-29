@@ -272,13 +272,14 @@
     pendingLogo = isCaseStudyPage || galleryZoomIn || galleryZoomOut
       ? null
       : target.closest('.section.background .logo');
-    // Use the same magnifying-lens treatment for H2 headings across the
-    // homepage and case-study pages in both languages.
-    pendingHeading = pendingLogo || galleryZoomIn || galleryZoomOut ? null : target.closest('h2');
+    // Keep the lens on the original editorial text as well as section headings.
+    pendingHeading = pendingLogo || galleryZoomIn || galleryZoomOut
+      ? null
+      : target.closest('h2, .principle-word, .section.background .company, .contact-interest');
     var isInteractive = !pendingLogo && !pendingHeading && !galleryZoomIn && !galleryZoomOut &&
       isInteractiveTarget(target);
     var paragraph = !pendingLogo && !pendingHeading && !isInteractive
-      ? target.closest('p, .section.intro h1.texts > .text')
+      ? target.closest('p')
       : null;
 
     if (paragraph && paragraph !== activeParagraph) {

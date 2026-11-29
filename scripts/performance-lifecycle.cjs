@@ -20,7 +20,7 @@ const baseline=process.argv[2];
      await p.goto(origin+'/'+file);await p.waitForFunction(()=>!document.body.classList.contains('is--loading'));
      for(const theme of [0,16]){
        await p.locator('.option.theme .slider').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},theme);
-       const h=p.locator('.section.values h2:not(.homepage-section-label)').first();
+       const h=p.locator('.section.values .title :is(.principle-word, h2)').first();
        await h.evaluate(el=>el.scrollIntoView({block:'center'}));await p.waitForTimeout(250);
        const b=await h.boundingBox();
        const x=file==='index-ar.html'?b.x+b.width-70:b.x+70,y=b.y+25;
@@ -37,7 +37,7 @@ const baseline=process.argv[2];
        const sample=async()=>{await cd.send('HeapProfiler.collectGarbage');return cd.send('Memory.getDOMCounters');};
        const initial=await sample();
        await p.evaluate(()=>{for(let i=0;i<30;i++){dispatchEvent(new PageTransitionEvent('pagehide'));dispatchEvent(new PageTransitionEvent('pageshow'));}});
-       await p.locator('.section.values h2:not(.homepage-section-label)').first().hover();await p.waitForTimeout(200);
+       await p.locator('.section.values .title :is(.principle-word, h2)').first().hover();await p.waitForTimeout(200);
        const final=await sample();assert.equal(final.jsEventListeners,initial.jsEventListeners);
        assert.equal(await p.locator('.site-cursor').count(),1);
        result.lifecycle.push({file,initial,final,syntheticPageLifecycleCycles:30});

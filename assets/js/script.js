@@ -356,25 +356,21 @@ $(document).ready(function() {
     }
   }
 
-  // Auto hide app cover on load
-  function hideAppCoverDelay() {
-    // window.setTimeout(hideAppCover, 1500);
-    window.setTimeout(hideAppCover, 1750);
-  }
+  // Auto hide the cover on load, skipping the splash in reduced motion.
   function hideAppCover() {
     $('body').removeClass('cover--is--visible');
-  }
-  hideAppCoverDelay();
-
-  // Auto remove body loading class to have a hook to prevent UI bugs
-  function removeLoadingClassDelay() {
-    window.setTimeout(removeLoadingClass, 3250);
   }
   function removeLoadingClass() {
     $('body').removeClass('is--loading');
     window.dispatchEvent(new Event('homepage-ready'));
   }
-  removeLoadingClassDelay();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hideAppCover();
+    removeLoadingClass();
+  } else {
+    window.setTimeout(hideAppCover, 1750);
+    window.setTimeout(removeLoadingClass, 3250);
+  }
 
   // Scroll to Contact from app header
   $('.app-header .contact').click(function() {
@@ -1269,9 +1265,7 @@ $(function () {
   var items = Array.from(document.querySelectorAll('.app-nav .item[href^="#"]')).map(function (link) {
     return {
       link: link,
-      // #hello belongs to the transient cover; track the persistent intro instead.
-      section: link.classList.contains('intro') ? document.querySelector('.section.intro') :
-        document.getElementById(link.getAttribute('href').slice(1))
+      section: document.getElementById(link.getAttribute('href').slice(1))
     };
   });
   homepageCompactNavigation = window.createCompactNavigationViewport({

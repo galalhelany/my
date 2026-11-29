@@ -33,7 +33,7 @@ const pause = ms => new Promise(r=>setTimeout(r,ms));
  if(baseline && !process.env.PERF_SKIP_TRACES)for(let repeat=0;repeat<3;repeat++)for(const before of [true,false]){
    const c=await context(before),p=await c.newPage();await ready(p,'index.html');
    const cd=await c.newCDPSession(p);await cd.send('Performance.enable');
-   for(const [name,selector] of [['project','[data-project-cursor-zone="live"]'],['heading','.section.values h2:not(.homepage-section-label)']]){
+   for(const [name,selector] of [['project','[data-project-cursor-zone="live"]'],['heading','.section.values .title :is(.principle-word, h2)']]){
      const el=p.locator(selector).first();await el.scrollIntoViewIfNeeded();await p.waitForTimeout(400);
      const box=await el.boundingBox();
      const metric=async()=>Object.fromEntries((await cd.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
@@ -90,7 +90,7 @@ const pause = ms => new Promise(r=>setTimeout(r,ms));
        const option=p.locator('.section.intro .option[role="button"]').nth(1);await option.focus();await p.keyboard.press('Enter');
        assert.equal(await option.getAttribute('aria-pressed'),'true');
        if(width===1440){
-         for(const [kind,selector,cls] of [['heading','.section.values h2:not(.homepage-section-label)','is-magnifier'],['logo','.section.background .logo','is-logo-magnifier']]){
+         for(const [kind,selector,cls] of [['heading','.section.values .title :is(.principle-word, h2)','is-magnifier'],['logo','.section.background .logo','is-logo-magnifier']]){
            await p.locator(selector).first().hover(kind === 'heading' ? {position:{x:70,y:25}} : {});await p.waitForTimeout(350);
            assert(await p.locator('.site-cursor').evaluate((el,s)=>el.classList.contains(s),cls));
            await p.screenshot({path:path.join(out,`${file}-${kind}.png`)});
@@ -109,7 +109,7 @@ const pause = ms => new Promise(r=>setTimeout(r,ms));
          await p.emulateMedia({reducedMotion:'reduce'});await p.waitForTimeout(100);
          assert(!(await p.locator('html').evaluate(el=>el.classList.contains('custom-cursor-enabled'))));
          await p.evaluate(()=>scrollToIntro());assert.equal(await p.evaluate(()=>jQuery(document.documentElement).queue('fx').length),0);
-         await p.emulateMedia({reducedMotion:'no-preference'});await p.locator('.section.values h2:not(.homepage-section-label)').first().hover();await p.waitForTimeout(100);
+         await p.emulateMedia({reducedMotion:'no-preference'});await p.locator('.section.values .title :is(.principle-word, h2)').first().hover();await p.waitForTimeout(100);
          assert(await p.locator('.site-cursor').evaluate(el=>el.classList.contains('is-visible')));
        }
        results.checks.push({file,width,faq:'pass',audienceKeyboard:'pass',queue:'pass',cursorAndAmbient:width===1440?'pass':'native touch'});

@@ -173,7 +173,7 @@
           detail: {
             items: lightboxItems,
             index: index,
-            language: 'en',
+            language: isArabic ? 'ar' : 'en',
             label: carouselLabel,
             onChange: render
           }
@@ -383,7 +383,7 @@
       activeBranch = branch;
       title.textContent = branch;
       branchLabel.textContent = branch;
-      children.setAttribute('aria-label', branch + ' destinations');
+      children.setAttribute('aria-label', isArabic ? 'وجهات ' + branch : branch + ' destinations');
       children.replaceChildren();
 
       branches.forEach(function (item) {

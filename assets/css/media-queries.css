@@ -38,7 +38,7 @@
   .app-header .contact {
     padding: 10px 0 14px 0;
   }
-  .app-header .brand h3,
+  .app-header .brand .brand-label,
   .app-header .contact {
     line-height: 24px;
   }
@@ -176,7 +176,7 @@
     --home-compact-utilities-space: calc(var(--grid--app-margin) + 48px);
   }
   /* Mirror the existing wordmark correction and 12px close-button hit-area offset. */
-  .homepage-page .app-header .brand h3 {
+  .homepage-page .app-header .brand .brand-label {
     margin-inline: var(--font--margin-left) 0;
   }
   .homepage-page .app-header .navigation {

@@ -69,7 +69,7 @@ function instrument() {
   await page.waitForFunction(() => !document.body.classList.contains('is--loading'));
   await snapshot('initial');
   // Deterministic event burst exposes work performed per event versus per paint.
-  for (const [name, selector] of [['project', '[data-project-cursor-zone="live"]'], ['heading', '.section.values h2']]) {
+  for (const [name, selector] of [['project', '[data-project-cursor-zone="live"]'], ['heading', '.section.values .title .principle-word']]) {
     const target = page.locator(selector).first();
     await target.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
@@ -93,7 +93,7 @@ function instrument() {
   const start = Date.now();
   let cycle = 0;
   while (Date.now() - start < seconds*1000) {
-    const selector = ['.section.intro', '.section.values h2', '[data-project-dual-card] figure', '.section.background .logo', '.section.contact'][cycle%5];
+    const selector = ['.section.intro', '.section.values .title .principle-word', '[data-project-dual-card] figure', '.section.background .logo', '.section.contact'][cycle%5];
     await page.locator(selector).first().scrollIntoViewIfNeeded();
     const box = await page.locator(selector).first().boundingBox();
     for (let i=0;i<90;i++) {

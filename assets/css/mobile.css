@@ -157,7 +157,8 @@
 
   .mp-section { margin-block-start: clamp(32px, 6vw, 52px); }
 
-  .mp-main h2 {
+  .mp-main h2:where(:not(.mp-title)),
+  .mp-main .mp-profile-name {
     font-size: clamp(1.22rem, 2.8vw + 0.55rem, 1.8rem);
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -263,7 +264,7 @@
   }
 
   .mp-card-copy p,
-  .mp-prose p:not(.mp-role) {
+  .mp-prose p:not(.mp-role, .mp-profile-name) {
     color: var(--mp-secondary);
     font-size: var(--mp-body-size);
     line-height: var(--mp-body-leading);
@@ -552,7 +553,7 @@
     background: var(--mp-soft);
   }
 
-  .mp-prose > p {
+  .mp-prose > p:not(.mp-profile-name) {
     max-inline-size: 60ch;
     margin-block-start: 13px;
   }
@@ -793,7 +794,7 @@
     transition: none;
   }
 
-  html[lang='ar'] .mp-content-slot #principles .homepage-section-label {
+  .homepage-page :is(.mp-page-heading, .mp-content-slot #principles) .homepage-section-label {
     position: static;
     inline-size: auto;
     block-size: auto;
@@ -814,7 +815,7 @@
     padding: 0;
   }
 
-  .mp-content-slot #principles .title h2 {
+  .mp-content-slot #principles .principle-word {
     position: relative;
     flex: none;
     margin: 0;
@@ -824,7 +825,7 @@
     line-height: 1.35;
   }
 
-  .mp-content-slot #principles .title h2 + h2::before {
+  .mp-content-slot #principles .principle-word + .principle-word::before {
     content: "";
     position: absolute;
     inset-inline-start: calc((var(--mp-principle-gap) + 3px) / -2);
@@ -1040,7 +1041,7 @@
   }
 
   :dir(rtl) .mp-directional { transform: scaleX(-1); }
-  [lang='ar'] #mobile-portfolio :is(.mp-title, h2, h3) { letter-spacing: normal; }
+  [lang='ar'] #mobile-portfolio :is(.mp-title, .mp-profile-name, h2, h3) { letter-spacing: normal; }
   [lang='ar'] #mobile-portfolio .mp-title { line-height: 1.13; }
   [lang='ar'] #mobile-portfolio :is(.mp-tab, .mp-button, .mp-role) { font-size: 0.91rem; }
 

@@ -154,6 +154,15 @@ body.theme--00 { --mp-home-surface: #101010; }
   background: var(--mp-soft);
 }
 
+.home-wordmark h1 {
+  font-size: 0.91rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.home-wordmark h1 span { font-weight: inherit; }
+
 .mp-header-actions,
 .mp-tools-actions {
   display: flex;
@@ -529,6 +538,25 @@ body:not([data-reading-view='tldr']) .mp-case-toc [data-mobile-reading='tldr'] {
 @media (max-width: 1020px) {
   body > .app-header { display: none; }
 
+  .home-wordmark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-inline-size: 0;
+  }
+
+  .home-wordmark .mp-brand { order: -1; }
+
+  .home-wordmark .mp-brand::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-wordmark .mp-brand:focus-visible { outline: none; }
+  .home-wordmark .mp-brand:focus-visible::after { outline: 2px solid var(--mp-ink); outline-offset: 3px; }
+
   html[data-mobile-active] .mp-hero { display: block; }
 
   html[data-mobile-active]:not([data-mobile-screen='work']) .mp-header-region {
@@ -851,7 +879,48 @@ body:not([data-reading-view='tldr']) .mp-case-toc [data-mobile-reading='tldr'] {
   .mp-header-region,
   .mp-header-boundary { display: none; }
 
+  .homepage-page .mp-header-region {
+    display: block;
+    z-index: 100;
+    user-select: none;
+  }
+
+  .homepage-page .mp-header { background: transparent; }
+
+  .homepage-page .mp-header-inner {
+    inline-size: auto;
+    min-block-size: 0;
+    padding: 20px var(--grid--app-margin);
+  }
+
+  .homepage-page :is(.mp-header-switch, .home-wordmark .mp-brand) { display: none; }
+
+  .home-wordmark { padding-block: 12px; }
+
+  .home-wordmark h1 {
+    margin-left: var(--font--margin-left);
+    font-size: var(--font--size-medium);
+    font-weight: var(--font--weight);
+    line-height: 1;
+    letter-spacing: var(--tracking-body);
+    white-space: nowrap;
+  }
+
+  .home-wordmark__surname {
+    margin-left: -0.035em;
+    opacity: 0;
+  }
+
+  .home-wordmark:hover .home-wordmark__surname { margin-left: 0; opacity: 1; }
+
   html:is([data-mobile-page='hamdan'], [data-mobile-page='mosaic']) :is(#cw-widget-holder, #cw-bubble-holder) { display: none; }
+}
+
+@media (width > 1020px) and (prefers-reduced-motion: no-preference) {
+  body.homepage-page.is--loading .mp-header { transition: opacity 1s cubic-bezier(0.33, 0, 0.2, 1) 0.75s; }
+  body.homepage-page.cover--is--visible .mp-header { opacity: 0; }
+  .home-wordmark__surname { transition: margin-left 0.3s ease-in 0.1s, opacity 0.3s ease-in 0.1s; }
+  .home-wordmark:hover .home-wordmark__surname { transition: margin-left 0.3s ease-out 0.01s, opacity 0.3s ease-out 0.01s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
