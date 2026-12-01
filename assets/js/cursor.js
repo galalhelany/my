@@ -7,10 +7,16 @@
     return;
   }
 
+  var clientMarquee = document.getElementById('clients');
   var cursor = document.createElement('div');
   cursor.className = 'site-cursor';
   cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<span class="site-cursor__halo"></span><span class="site-cursor__dot"></span>' +
+  cursor.innerHTML = '<span class="site-cursor__halo">' +
+    (clientMarquee ? '<span class="site-cursor__client-ripple"></span>' +
+      '<svg class="site-cursor__client-arrow" width="20" height="20" viewBox="0 0 24 24" ' +
+      'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M7 17 17 7M7 7h10v10"/></svg>' : '') +
+    '</span><span class="site-cursor__dot"></span>' +
     '<span class="site-cursor__caret"></span>' +
     '<span class="site-cursor__zoom"><span class="site-cursor__zoom-bar"></span>' +
     '<span class="site-cursor__zoom-bar site-cursor__zoom-bar--vertical"></span></span>' +
@@ -25,6 +31,7 @@
   var magnifierZoom = 1.55;
   var activeHeading = null;
   var activeLogo = null;
+  var activeClientLink = null;
   var pendingHeading = null;
   var pendingLogo = null;
   var pointerX = -80;
@@ -231,6 +238,7 @@
     pendingHeading = null;
     pendingLogo = null;
     clearMagnifier();
+    updateClientLink(null);
     ['is-visible', 'is-interactive', 'is-text', 'is-gallery-zoom-in',
       'is-gallery-zoom-out', 'is-pressed'].forEach(function (name) { toggleClass(name, false); });
   }
@@ -258,13 +266,39 @@
       return;
     }
 
-    pointerTarget = event.target instanceof Element ? event.target : null;
+    var target = event.type === 'pointerout' ? event.relatedTarget : event.target;
+    pointerTarget = target instanceof Element ? target : null;
     pointerX = event.clientX;
     pointerY = event.clientY;
     if (!cursorFrame) { cursorFrame = window.requestAnimationFrame(renderCursor); }
   }
 
+  function updateClientLink(link) {
+    if (link === activeClientLink) { return; }
+    if (activeClientLink) {
+      activeClientLink.style.removeProperty('--client-logo-hover-x');
+      activeClientLink.style.removeProperty('--client-logo-hover-origin');
+    }
+    activeClientLink = link;
+    toggleClass('is-client-link', Boolean(link));
+    if (!link) { return; }
+
+    // Bring a partly visible link inside the marquee without seeking the track.
+    var viewport = clientMarquee.getBoundingClientRect();
+    var item = link.getBoundingClientRect();
+    var left = item.left - viewport.left;
+    var right = viewport.right - item.right;
+    var shift = Math.max(0, -left) - Math.max(0, -right);
+    if (shift) { link.style.setProperty('--client-logo-hover-x', shift + 'px'); }
+    if (Math.min(left, right) < 6) {
+      link.style.setProperty('--client-logo-hover-origin', left < right ? 'left' : 'right');
+    }
+  }
+
   function updateTarget(target) {
+    var clientLink = clientMarquee ? target.closest('#clients .client-logo-marquee__item') : null;
+    updateClientLink(clientLink);
+
     var galleryZoomOut = target.closest('[data-case-lightbox-media]');
     var galleryZoomIn = galleryZoomOut ? null : target.closest('[data-case-carousel-zoom], [data-mosaic-audit-zoom]');
     // Experience-logo lenses are homepage-only. Their SVG clone is recolored
@@ -290,7 +324,7 @@
       cursor.style.setProperty('--site-cursor-caret-height', Math.max(16, Math.min(caretHeight, 42)) + 'px');
     }
     activeParagraph = paragraph;
-    toggleClass('is-interactive', isInteractive);
+    toggleClass('is-interactive', isInteractive && !clientLink);
     toggleClass('is-text', Boolean(paragraph));
     toggleClass('is-gallery-zoom-in', Boolean(galleryZoomIn));
     toggleClass('is-gallery-zoom-out', Boolean(galleryZoomOut));
@@ -327,6 +361,10 @@
     enabled = true;
     document.documentElement.classList.add('custom-cursor-enabled');
     document.addEventListener('pointermove', onPointerMove, { passive: true });
+    if (clientMarquee) {
+      clientMarquee.addEventListener('pointerover', onPointerMove, { passive: true });
+      clientMarquee.addEventListener('pointerout', onPointerMove, { passive: true });
+    }
     // Observe only shell attributes, never the moving cursor subtree.
     styleObserver.observe(document.body, { attributes: true });
     styleObserver.observe(document.documentElement, { attributes: true });
@@ -335,6 +373,10 @@
   function stop() {
     enabled = false;
     document.removeEventListener('pointermove', onPointerMove);
+    if (clientMarquee) {
+      clientMarquee.removeEventListener('pointerover', onPointerMove);
+      clientMarquee.removeEventListener('pointerout', onPointerMove);
+    }
     styleObserver.disconnect();
     hideCursor();
     document.documentElement.classList.remove('custom-cursor-enabled');

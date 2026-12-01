@@ -146,6 +146,55 @@ $(document).ready(function() {
     }
   });
 
+  var clientMarquee = document.getElementById('clients');
+  if (clientMarquee) {
+    var clientTrack = clientMarquee.querySelector('.client-logo-marquee__track');
+    var clientFocusOffset = 0;
+    var pressedClientLink = null;
+
+    clientMarquee.addEventListener('pointerdown', function(event) {
+      if (event.pointerType === 'mouse' || !event.isPrimary) { return; }
+      pressedClientLink = event.target.closest('.client-logo-marquee__item');
+      if (pressedClientLink) { pressedClientLink.classList.add('is-pressed'); }
+    }, { passive: true });
+
+    function clearPressedClientLink(event) {
+      if (pressedClientLink && event.pointerType !== 'mouse' && event.isPrimary) {
+        pressedClientLink.classList.remove('is-pressed');
+        pressedClientLink = null;
+      }
+    }
+    clientMarquee.addEventListener('pointerup', clearPressedClientLink, { passive: true });
+    clientMarquee.addEventListener('pointercancel', clearPressedClientLink, { passive: true });
+
+    function clearClientFocusOffset() {
+      clientFocusOffset = 0;
+      clientTrack.style.removeProperty('translate');
+    }
+
+    clientMarquee.addEventListener('focusin', function(event) {
+      if (!event.target.matches('.client-logo-marquee__item:focus-visible') ||
+          getComputedStyle(clientTrack).animationName === 'none') {
+        clearClientFocusOffset();
+        return;
+      }
+
+      // Reveal the original link inside the edge fade without seeking the loop.
+      var bounds = clientMarquee.getBoundingClientRect();
+      var item = event.target.getBoundingClientRect();
+      var inset = bounds.width * 0.08;
+      clientFocusOffset += Math.max(bounds.left + inset - item.left, 0) -
+        Math.max(item.right - (bounds.right - inset), 0);
+      clientTrack.style.translate = clientFocusOffset + 'px';
+    });
+
+    clientMarquee.addEventListener('focusout', function(event) {
+      if (!clientMarquee.contains(event.relatedTarget)) {
+        clearClientFocusOffset();
+      }
+    });
+  }
+
   // Keep decorative loops at their current phase while outside the viewport.
   // A single observer owns all targets; no polling or extra animation loop.
   if ('IntersectionObserver' in window) {

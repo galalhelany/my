@@ -119,6 +119,57 @@ body {
   background: var(--color--foreground--100);
   box-shadow: 0 2px 7px rgb(0 0 0 / 0.14);
 }
+.site-cursor__client-arrow {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--color-text-primary);
+  opacity: 0;
+  transform: translate(var(--site-cursor-arrow-x, -2px), 2px) scale(0.8);
+  transition: color 200ms ease-out, opacity 200ms ease-out, transform 200ms ease-out;
+}
+:is(.theme--16, .theme--00) .site-cursor__client-arrow {
+  color: var(--color--foreground--100);
+}
+.theme--07 .site-cursor__client-arrow {
+  color: color-mix(in srgb, var(--color-text-primary), var(--mono-light-paper));
+}
+[dir="rtl"] .site-cursor__client-arrow {
+  --site-cursor-arrow-x: 2px;
+}
+[dir="rtl"] .site-cursor__client-arrow path {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+.site-cursor.is-client-link .site-cursor__client-arrow {
+  opacity: 1;
+  transform: none;
+}
+.site-cursor__client-ripple {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.site-cursor__client-ripple::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color--foreground--33);
+  border-radius: inherit;
+  animation: clientLogoCursorRipple 1.8s ease-out infinite paused;
+}
+.site-cursor.is-client-link .site-cursor__client-ripple {
+  opacity: 1;
+}
+.site-cursor.is-client-link .site-cursor__client-ripple::before {
+  animation-play-state: running;
+}
+@keyframes clientLogoCursorRipple {
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.35); }
+}
 .site-cursor__magnifier {
   width: 174px;
   height: 174px;
@@ -171,6 +222,15 @@ body {
 .site-cursor.is-interactive .site-cursor__dot {
   transform: translate3d(-50%, -50%, 0) scale(0.82);
 }
+.site-cursor.is-client-link .site-cursor__halo {
+  background-color: color-mix(in srgb, var(--color--background--100) 24%, var(--color--foreground--5));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: none;
+}
+.site-cursor.is-client-link .site-cursor__dot {
+  opacity: 0;
+}
 .site-cursor.is-text .site-cursor__halo,
 .site-cursor.is-text .site-cursor__dot,
 .site-cursor.is-text .site-cursor__magnifier {
@@ -207,7 +267,7 @@ body {
 .site-cursor.is-gallery-zoom-out.is-pressed .site-cursor__zoom {
   transform: translate3d(-50%, -50%, 0) scale(0.86);
 }
-.site-cursor.is-pressed .site-cursor__halo {
+.site-cursor.is-pressed:where(:not(.is-client-link)) .site-cursor__halo {
   transform: translate3d(-50%, -50%, 0) scale(0.88);
 }
 .site-cursor.is-magnifier .site-cursor__halo,
@@ -1096,14 +1156,24 @@ body.theme-slider--is--visible .app-aside .option.theme .dot:nth-child(1)  { tra
 /* Client logos: a seamless GPU-accelerated marquee with a monochrome treatment. */
 .client-logo-marquee {
   --client-logo-gap: 24px;
+  --client-logo-top: clamp(36px, 5vw, 72px);
   position: relative;
   width: 100%;
-  margin-top: clamp(36px, 5vw, 72px);
+  margin-top: var(--client-logo-top);
   overflow: hidden;
   direction: ltr;
   contain: layout paint;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+.client-logo-marquee:where(#clients) {
+  --client-logo-bleed: calc(var(--focus-width) + var(--focus-offset));
+  margin-block: calc(var(--client-logo-top) - var(--client-logo-bleed)) calc(-1 * var(--client-logo-bleed));
+  padding-block: var(--client-logo-bleed);
+  overflow: clip;
+}
+[data-mobile-content="clients"] {
+  scroll-snap-align: end;
 }
 .client-logo-marquee__track {
   width: max-content;
@@ -1116,7 +1186,7 @@ body.theme-slider--is--visible .app-aside .option.theme .dot:nth-child(1)  { tra
   will-change: transform;
 }
 .client-logo-marquee.is-motion-paused .client-logo-marquee__track,
-.client-logo-marquee.is-motion-paused .client-logo-marquee__item,
+.client-logo-marquee:has(.client-logo-marquee__item:is(:focus-visible, :active, .is-pressed)) .client-logo-marquee__track,
 .project-card__date.is-motion-paused > span::after,
 .look.is-motion-paused .radius {
   animation-play-state: paused;
@@ -1129,6 +1199,7 @@ body.theme-slider--is--visible .app-aside .option.theme .dot:nth-child(1)  { tra
   margin-inline-end: var(--client-logo-gap);
 }
 .client-logo-marquee__item {
+  position: relative;
   width: auto;
   height: clamp(56px, 5.8vw, 76px);
   display: flex;
@@ -1137,8 +1208,6 @@ body.theme-slider--is--visible .app-aside .option.theme .dot:nth-child(1)  { tra
   flex: 0 0 auto;
   color: inherit;
   text-decoration: none;
-  opacity: 0.55;
-  animation: clientLogoLuminosity 5.8s ease-in-out infinite;
 }
 /* Logo links stay visually clean while retaining their accessible focus ring. */
 .app-main .client-logo-marquee__item,
@@ -1150,10 +1219,6 @@ body.theme-slider--is--visible .app-aside .option.theme .dot:nth-child(1)  { tra
   outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
-.client-logo-marquee__item:nth-child(5n + 2) { animation-delay: -1.15s; }
-.client-logo-marquee__item:nth-child(5n + 3) { animation-delay: -2.3s; }
-.client-logo-marquee__item:nth-child(5n + 4) { animation-delay: -3.45s; }
-.client-logo-marquee__item:nth-child(5n + 5) { animation-delay: -4.6s; }
 .client-logo-marquee__item img {
   width: auto;
   height: 100%;
@@ -1162,8 +1227,11 @@ body.theme-slider--is--visible .app-aside .option.theme .dot:nth-child(1)  { tra
   object-fit: contain;
   filter: grayscale(1) saturate(0) contrast(1.15);
   mix-blend-mode: multiply;
+  opacity: 0.55;
+  pointer-events: none;
   transform: translateZ(0);
   transition:
+    opacity 200ms ease-out,
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 240ms ease-out;
 }
@@ -1179,34 +1247,50 @@ body.theme--00 .client-logo-marquee__item img {
   filter: grayscale(1) saturate(0) invert(1) contrast(1.15);
   mix-blend-mode: screen;
 }
-@media (hover: hover) {
-  /* Reveal each brand's original colors while preserving the subtle scale. */
-  .app-main .client-logo-marquee__item:hover {
-    opacity: 1 !important;
+.client-logo-marquee__item:focus-visible img {
+  opacity: 1;
+  transform: translateZ(0) scale(1.05);
+}
+@media (width > 1020px) and (hover: hover) and (pointer: fine) {
+  .client-logo-marquee:has(.client-logo-marquee__item:hover) .client-logo-marquee__track {
     animation-play-state: paused;
   }
-  .app-main .client-logo-marquee__item:hover img {
+  #clients:has(.client-logo-marquee__item:hover) {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .client-logo-marquee__item:hover {
+    z-index: 1;
+    translate: var(--client-logo-hover-x, 0px);
+  }
+  .client-logo-marquee:has(.client-logo-marquee__item:hover) .client-logo-marquee__item:not(:hover) img {
+    opacity: 0.35;
+  }
+  .client-logo-marquee__item:focus-visible img {
     filter: none;
     mix-blend-mode: normal;
-    transform: translateZ(0) scale(1.045);
   }
+  .client-logo-marquee .client-logo-marquee__item:hover img {
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 1;
+    transform: translateZ(0) scale(1.05);
+    transform-origin: var(--client-logo-hover-origin, center) center;
+    transition-property: transform;
+  }
+}
+.client-logo-marquee__item.is-pressed img {
+  opacity: 1;
+  transform: translateZ(0) scale(0.97);
 }
 @keyframes clientLogoMarquee {
   to {
     transform: translate3d(-50%, 0, 0);
   }
 }
-@keyframes clientLogoLuminosity {
-  0%, 100% {
-    opacity: 0.38;
-  }
-  50% {
-    opacity: 0.78;
-  }
-}
 @media (max-width: 500px) {
   .client-logo-marquee {
-    margin-top: 32px;
+    --client-logo-top: 32px;
   }
   .client-logo-marquee__item {
     height: 56px;
@@ -1234,14 +1318,12 @@ body.theme--00 .client-logo-marquee__item img {
   .client-logo-marquee__group--clone {
     display: none;
   }
-  .client-logo-marquee__item {
-    opacity: 0.65;
-    animation: none;
-  }
   .client-logo-marquee__item img {
+    opacity: 0.65;
     transition: none;
   }
-  .client-logo-marquee__item:hover img {
+  .client-logo-marquee .client-logo-marquee__item:is(:hover, :focus-visible, .is-pressed) img {
+    transition: none;
     transform: translateZ(0);
   }
 }
