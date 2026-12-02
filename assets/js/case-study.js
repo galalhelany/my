@@ -55,31 +55,31 @@
         challenge: 'احتوى التصميم المبكر على شاشات واجهة، لكنه افتقر إلى البنية ومسارات العمل ونظام التصميم وأسس التجاوب ونموذج الصلاحيات اللازمة لمنتج مؤسسي قابل للتوسع.'
       }
     },
-    'workforce-system': {
-      image: 'assets/img/projects/laffah-mockup.png',
+    'design-system': {
+      image: 'assets/img/client-logos/arab-organization.png',
       en: {
-        title: 'Laffah',
-        category: 'Consumer Product · E-commerce · Responsive Web',
-        summary: 'Reimagining the digital ordering experience for a growing restaurant brand.',
-        role: 'Product Designer',
-        timeline: '10 weeks',
-        platform: 'Responsive web',
-        year: '2025',
-        sector: 'Food & Beverage · E-commerce · Consumer',
-        overview: 'This placeholder case study outlines a scalable B2B product approach for managers, employees, and administrators. Replace it later with the real workflows, constraints, and implementation details.',
-        challenge: 'Different roles needed quick access to different actions, while legacy navigation and dense forms created avoidable errors and support requests.'
+        title: 'Arab Tourism Organization',
+        category: 'Information Architecture · UX/UI · Responsive Web',
+        summary: 'Restructuring a content-rich digital experience for easier discovery.',
+        role: 'Design System Lead',
+        timeline: 'Ongoing',
+        platform: 'Multi-platform',
+        year: '2026',
+        sector: 'Tourism · Public Sector · Content Platform',
+        overview: 'This placeholder case study describes the foundations, governance, and product patterns behind a scalable design system. Component coverage and adoption data can replace the sample content later.',
+        challenge: 'Product teams were recreating similar patterns independently, producing inconsistent interactions and slowing the design-to-development handoff.'
       },
       ar: {
-        title: 'لفاح',
-        category: 'منتج استهلاكي · تجارة إلكترونية · ويب متجاوب',
-        summary: 'إعادة تصور تجربة الطلب الرقمي لعلامة مطاعم متنامية.',
-        role: 'مصمم منتجات',
-        timeline: '10 أسابيع',
-        platform: 'ويب متجاوب',
-        year: '2025',
-        sector: 'أغذية ومشروبات · تجارة إلكترونية · مستهلك',
-        overview: 'توضح دراسة الحالة التجريبية نهجًا قابلًا للتوسع لمنتج B2B يخدم المديرين والموظفين والمسؤولين. يمكن استبدالها لاحقًا بسير العمل والقيود وتفاصيل التنفيذ الحقيقية.',
-        challenge: 'احتاج كل دور إلى وصول سريع لإجراءات مختلفة، بينما تسببت بنية التنقل القديمة والنماذج الكثيفة في أخطاء وطلبات دعم يمكن تجنبها.'
+        title: 'المنظمة العربية للسياحة',
+        category: 'هندسة معلومات · UX/UI · ويب متجاوب',
+        summary: 'إعادة هيكلة تجربة رقمية غنية بالمحتوى لتسهيل الاكتشاف.',
+        role: 'قائد نظام التصميم',
+        timeline: 'مستمر',
+        platform: 'منصات متعددة',
+        year: '2026',
+        sector: 'سياحة · قطاع عام · منصة محتوى',
+        overview: 'تصف دراسة الحالة التجريبية الأسس والحوكمة وأنماط المنتج وراء نظام تصميم قابل للتوسع. يمكن استبدال المحتوى التجريبي ببيانات تغطية المكونات والتبني لاحقًا.',
+        challenge: 'كانت فرق المنتجات تعيد إنشاء أنماط متشابهة بشكل مستقل، مما أدى إلى تفاعلات غير متسقة وأبطأ عملية التسليم من التصميم إلى التطوير.'
       }
     },
     'retail-dashboard': {
@@ -136,31 +136,31 @@
         challenge: 'واجه العملاء صعوبة في مقارنة مقدمي الخدمة، بينما افتقرت فرق الخدمة إلى طريقة موحدة لإدارة التوفر والطلبات وتغييرات الحجز.'
       }
     },
-    'design-system': {
-      image: 'assets/img/client-logos/arab-organization.png',
+    'workforce-system': {
+      image: 'assets/img/projects/laffah-mockup.png',
       en: {
-        title: 'Arab Tourism Organization',
-        category: 'Information Architecture · UX/UI · Responsive Web',
-        summary: 'Restructuring a content-rich digital experience for easier discovery.',
-        role: 'Design System Lead',
-        timeline: 'Ongoing',
-        platform: 'Multi-platform',
-        year: '2026',
-        sector: 'Tourism · Public Sector · Content Platform',
-        overview: 'This placeholder case study describes the foundations, governance, and product patterns behind a scalable design system. Component coverage and adoption data can replace the sample content later.',
-        challenge: 'Product teams were recreating similar patterns independently, producing inconsistent interactions and slowing the design-to-development handoff.'
+        title: 'Laffah',
+        category: 'Consumer Product · E-commerce · Responsive Web',
+        summary: 'Reimagining the digital ordering experience for a growing restaurant brand.',
+        role: 'Product Designer',
+        timeline: '10 weeks',
+        platform: 'Responsive web',
+        year: '2025',
+        sector: 'Food & Beverage · E-commerce · Consumer',
+        overview: 'This placeholder case study outlines a scalable B2B product approach for managers, employees, and administrators. Replace it later with the real workflows, constraints, and implementation details.',
+        challenge: 'Different roles needed quick access to different actions, while legacy navigation and dense forms created avoidable errors and support requests.'
       },
       ar: {
-        title: 'المنظمة العربية للسياحة',
-        category: 'هندسة معلومات · UX/UI · ويب متجاوب',
-        summary: 'إعادة هيكلة تجربة رقمية غنية بالمحتوى لتسهيل الاكتشاف.',
-        role: 'قائد نظام التصميم',
-        timeline: 'مستمر',
-        platform: 'منصات متعددة',
-        year: '2026',
-        sector: 'سياحة · قطاع عام · منصة محتوى',
-        overview: 'تصف دراسة الحالة التجريبية الأسس والحوكمة وأنماط المنتج وراء نظام تصميم قابل للتوسع. يمكن استبدال المحتوى التجريبي ببيانات تغطية المكونات والتبني لاحقًا.',
-        challenge: 'كانت فرق المنتجات تعيد إنشاء أنماط متشابهة بشكل مستقل، مما أدى إلى تفاعلات غير متسقة وأبطأ عملية التسليم من التصميم إلى التطوير.'
+        title: 'لفاح',
+        category: 'منتج استهلاكي · تجارة إلكترونية · ويب متجاوب',
+        summary: 'إعادة تصور تجربة الطلب الرقمي لعلامة مطاعم متنامية.',
+        role: 'مصمم منتجات',
+        timeline: '10 أسابيع',
+        platform: 'ويب متجاوب',
+        year: '2025',
+        sector: 'أغذية ومشروبات · تجارة إلكترونية · مستهلك',
+        overview: 'توضح دراسة الحالة التجريبية نهجًا قابلًا للتوسع لمنتج B2B يخدم المديرين والموظفين والمسؤولين. يمكن استبدالها لاحقًا بسير العمل والقيود وتفاصيل التنفيذ الحقيقية.',
+        challenge: 'احتاج كل دور إلى وصول سريع لإجراءات مختلفة، بينما تسببت بنية التنقل القديمة والنماذج الكثيفة في أخطاء وطلبات دعم يمكن تجنبها.'
       }
     }
   };
