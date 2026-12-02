@@ -5,6 +5,60 @@
 var homepageCompactNavigation;
 var mobileNavCloseTimer;
 
+(function () {
+  const startYears = { product: 2020, visual: 2016 };
+  const selector = '[data-experience]';
+  const arabicPlurals = document.documentElement.lang === 'ar' ? new Intl.PluralRules('ar') : null;
+  let rolloverTimer;
+
+  function updateText(element, value) {
+    // Keep the hero's per-word animation span when the value changes in place.
+    const text = element.querySelector('.audience-reading-word') || element;
+    if (text.textContent !== value) text.textContent = value;
+  }
+
+  function renderExperience(currentYear) {
+    document.querySelectorAll(selector).forEach(function (counter) {
+      // Wait until the parser has inserted the complete fallback number.
+      if (!counter.textContent.endsWith('+')) return;
+      const years = currentYear - startYears[counter.dataset.experience];
+      updateText(counter, years + '+');
+
+      const unit = counter.nextElementSibling;
+      if (arabicPlurals && unit?.hasAttribute('data-experience-unit') && /^(سنوات|سنة)$/.test(unit.textContent)) {
+        updateText(unit, arabicPlurals.select(years) === 'few' ? 'سنوات' : 'سنة');
+      }
+    });
+  }
+
+  function updateExperience() {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    renderExperience(currentYear);
+
+    // Recheck long waits for clock changes and schedule local midnight on January 1.
+    window.clearTimeout(rolloverTimer);
+    const nextYear = new Date(currentYear + 1, 0, 1);
+    rolloverTimer = window.setTimeout(updateExperience, Math.min(nextYear - now, 86400000));
+  }
+
+  // Update as the HTML streams in so even a partial render has current values.
+  const parserObserver = new MutationObserver(function () {
+    renderExperience(new Date().getFullYear());
+  });
+  parserObserver.observe(document.documentElement, { childList: true, characterData: true, subtree: true });
+
+  document.addEventListener('readystatechange', function () {
+    parserObserver.disconnect();
+    if (!document.querySelector(selector)) return;
+    updateExperience();
+    window.addEventListener('pageshow', updateExperience);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) updateExperience();
+    });
+  }, { once: true });
+}());
+
 function setLanguage(lang) {
 
 const currentPage = window.location.pathname.split("/").pop();
