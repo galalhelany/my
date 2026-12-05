@@ -299,8 +299,9 @@
     var clientLink = clientMarquee ? target.closest('#clients .client-logo-marquee__item') : null;
     updateClientLink(clientLink);
 
-    var galleryZoomOut = target.closest('[data-case-lightbox-media]');
-    var galleryZoomIn = galleryZoomOut ? null : target.closest('[data-case-carousel-zoom], [data-mosaic-audit-zoom]');
+    var viewerImage = target.closest('[data-viewer="desktop"] [data-case-lightbox-media]');
+    var galleryZoomOut = viewerImage && viewerImage.classList.contains('is-zoomed');
+    var galleryZoomIn = viewerImage ? !galleryZoomOut : target.closest('[data-case-carousel-zoom], [data-mosaic-audit-zoom]');
     // Experience-logo lenses are homepage-only. Their SVG clone is recolored
     // with the original palette while the visible logo remains theme-aware.
     pendingLogo = isCaseStudyPage || galleryZoomIn || galleryZoomOut
@@ -329,6 +330,10 @@
     toggleClass('is-gallery-zoom-in', Boolean(galleryZoomIn));
     toggleClass('is-gallery-zoom-out', Boolean(galleryZoomOut));
   }
+
+  document.addEventListener('case-study:zoom-change', function (event) {
+    if (enabled && event.target instanceof Element && event.target.matches(':hover')) updateTarget(event.target);
+  });
 
   document.addEventListener('pointerdown', function (event) {
     if (enabled && (!event.pointerType || event.pointerType === 'mouse')) {

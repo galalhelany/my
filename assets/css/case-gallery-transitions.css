@@ -1,0 +1,36 @@
+[data-gallery-tabs] [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.gallery-tab-count {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  color: var(--color--background--100);
+  background-color: var(--color--foreground--100);
+  font-size: var(--text-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.theme--08 .gallery-tab-count, .theme--09 .gallery-tab-count { color: var(--mono-light-ink); }
+
+.theme--00 .gallery-tab-count { color: #000; }
+.theme--16 .gallery-tab-count { color: #fff; }
+
+.gallery-transition-host {
+  position: relative;
+  min-inline-size: 0;
+  display: flow-root;
+}
+.gallery-transition-layer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.gallery-transition-layer.gallery-transition-preparing { visibility: hidden; }

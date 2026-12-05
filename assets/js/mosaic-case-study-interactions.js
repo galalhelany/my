@@ -92,7 +92,8 @@
     var carouselLabel = carousel.getAttribute('data-mosaic-carousel-label') || carousel.getAttribute('aria-label') || 'Mosaic image gallery';
     var activeIndex = 0;
     var autoTimer = null;
-    var pointerStartX = null;
+    var swipeStart = null;
+    var suppressClick = false;
     var isVisible = !('IntersectionObserver' in window);
     var hasRendered = false;
     var isHovered = false;
@@ -129,7 +130,8 @@
     }
 
     function canAutoPlay() {
-      return slides.length > 1 && !reducedMotion && !isHovered && !hasFocus && isVisible && !document.hidden;
+      return slides.length > 1 && !reducedMotion && !isHovered && !hasFocus && isVisible &&
+        !document.hidden && !document.querySelector('[data-case-lightbox]');
     }
 
     function scheduleAutoPlay() {
@@ -144,16 +146,20 @@
       }, 4500);
     }
 
-    function showManual(nextIndex) {
+    function showManual(nextIndex, event) {
+      var previousIndex = activeIndex;
       render(nextIndex);
+      if (previousIndex !== activeIndex && event) {
+        document.dispatchEvent(new CustomEvent('case-study:gallery-feedback', { detail: event }));
+      }
       scheduleAutoPlay();
     }
 
-    previousButton.addEventListener('click', function () {
-      showManual(activeIndex - 1);
+    previousButton.addEventListener('click', function (event) {
+      showManual(activeIndex - 1, event);
     });
-    nextButton.addEventListener('click', function () {
-      showManual(activeIndex + 1);
+    nextButton.addEventListener('click', function (event) {
+      showManual(activeIndex + 1, event);
     });
 
     var lightboxItems = slides.map(function (slide) {
@@ -168,13 +174,15 @@
       };
     });
     zoomButtons.forEach(function (button, index) {
-      button.addEventListener('click', function () {
+      button.addEventListener('click', function (event) {
+        button.focus({ preventScroll: true });
         document.dispatchEvent(new CustomEvent('case-study:open-lightbox', {
           detail: {
             items: lightboxItems,
             index: index,
             language: isArabic ? 'ar' : 'en',
             label: carouselLabel,
+            pointerType: event.pointerType,
             onChange: render
           }
         }));
@@ -191,23 +199,27 @@
       }
     });
     viewport.addEventListener('pointerdown', function (event) {
-      if (event.isPrimary) {
-        pointerStartX = event.clientX;
-      }
+      suppressClick = false;
+      if (event.isPrimary && event.pointerType !== 'mouse') swipeStart = { x: event.clientX, y: event.clientY };
     }, { passive: true });
     viewport.addEventListener('pointerup', function (event) {
-      if (pointerStartX === null || !event.isPrimary) {
-        return;
-      }
-      var distance = event.clientX - pointerStartX;
-      pointerStartX = null;
-      if (Math.abs(distance) >= 48) {
-        showManual(activeIndex + (distance < 0 ? 1 : -1));
+      if (!swipeStart || !event.isPrimary) return;
+      var dx = event.clientX - swipeStart.x;
+      var dy = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        suppressClick = true;
+        showManual(activeIndex + (dx < 0 ? 1 : -1), event);
       }
     }, { passive: true });
     viewport.addEventListener('pointercancel', function () {
-      pointerStartX = null;
+      swipeStart = null;
     }, { passive: true });
+    viewport.addEventListener('click', function (event) {
+      if (!suppressClick || !event.detail) return;
+      suppressClick = false;
+      event.stopImmediatePropagation();
+    }, true);
 
     carousel.addEventListener('mouseenter', function () {
       isHovered = true;

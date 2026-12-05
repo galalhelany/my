@@ -215,7 +215,7 @@
   <link href="assets/css/font.css?v=20261029-products-2" rel="stylesheet">
   <link href="assets/css/variables.css?v=20261029-products-2" rel="stylesheet">
   <link href="assets/css/color.css?v=20261120-mobile-theme-motion" rel="stylesheet">
-  <link href="assets/css/style.css?v=20261201-client-logo-arrow" rel="stylesheet">
+  <link href="assets/css/style.css?v=20261205-ato-card" rel="stylesheet">
   <link href="assets/css/grid.css" rel="stylesheet">
   <link href="assets/css/media-queries.css?v=20261129-headings" rel="stylesheet">
 
@@ -230,7 +230,7 @@
 
 
 <style>#mobile-portfolio { display: none; }</style>
-<link rel="stylesheet" href="assets/css/mobile.css?v=20261129-about-spacing" media="(max-width: 1020px)">
+<link rel="stylesheet" href="assets/css/mobile.css?v=20261205-ato-card" media="(max-width: 1020px)">
   <link rel="stylesheet" href="assets/css/portfolio-header.css?v=20261129-hero">
   <script src="assets/js/mobile-boot.js?v=20261129-hero" data-kind="home"></script>
   <script src="assets/js/portfolio-header.js?v=20261125-slider-haptics" defer></script>
@@ -344,16 +344,18 @@
               <article class="mp-card mp-work-card">
                 <div class="mp-card-meta">
                   <h3><bdi>Arab Tourism Organization</bdi></h3>
-                  <bdi>2025</bdi>
                 </div>
                 <div class="mp-work-artwork">
-                  <div class="mp-project-image mp-work-image-pair">
+                  <a class="mp-project-image mp-work-image-pair" href="arab-tourism-organization-case-study.html" aria-label="View Arab Tourism Organization case study">
                     <img data-work-image="light" src="assets/img/mobile-work/arab-tourism-organization-light.webp" alt="" width="427" height="400" loading="lazy">
                     <img data-work-image="dark" src="assets/img/mobile-work/arab-tourism-organization.webp" alt="" width="427" height="400" loading="lazy">
-                  </div>
+                  </a>
                 </div>
                 <div class="mp-card-copy">
-                  <p class="mp-project-summary">Restructuring a Content-Rich Digital Experience for Easier Discovery</p>
+                  <div class="mp-work-card-actions">
+                    <a class="mp-button mp-work-primary" href="arab-tourism-organization-case-study.html">View case study<span class="mp-visually-hidden"> · <bdi>Arab Tourism Organization</bdi></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right mp-directional" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+                    <a class="mp-button" href="https://atoorg.org/" target="_blank" rel="noopener noreferrer">View live<span class="mp-visually-hidden"> · <bdi>Arab Tourism Organization</bdi> (opens in a new tab)</span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right mp-directional" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+                  </div>
                 </div>
               </article>
             </div>
@@ -730,30 +732,63 @@
           </li>
 
           <li class="project-card-item">
-            <article class="project-card">
+            <article class="project-card project-card--dual" data-project-dual-card>
               <figure>
-                <img src="assets/img/projects/arab-tourism-organization-mockup.png"
-                  alt="Arab Tourism Organization website with a map, destination cards, and news pages"
-                  srcset="assets/img/optimized/arab-tourism-organization-mockup-768.webp 768w, assets/img/optimized/arab-tourism-organization-mockup-1536.webp 1536w"
-                  sizes="(max-width: 760px) 100vw, (max-width: 1200px) 90vw, 1200px"
-                  width="3057" height="2018"
-                  loading="lazy" decoding="async">
+                <a class="project-card__media-link" href="https://atoorg.org/" target="_blank"
+                  rel="noopener noreferrer" data-project-cursor-zone="live"
+                  aria-label="Visit the Arab Tourism Organization’s live website (opens in a new tab)">
+                  <img src="assets/img/projects/arab-tourism-organization-mockup.png"
+                    alt="Arab Tourism Organization website with a map, destination cards, and news pages"
+                    srcset="assets/img/optimized/arab-tourism-organization-mockup-768.webp 768w, assets/img/optimized/arab-tourism-organization-mockup-1536.webp 1536w"
+                    sizes="(max-width: 760px) 100vw, (max-width: 1200px) 90vw, 1200px"
+                    width="3057" height="2018"
+                    loading="lazy" decoding="async">
+                </a>
                 <figcaption>
-                  <div class="project-card__identity">
-                    <div class="project-card__header">
-                      <h3 class="project-card__name">Arab Tourism Organization</h3>
-                      <span class="project-card__date"><bdi dir="ltr">2025</bdi></span>
+                  <a class="project-card__case-content" href="arab-tourism-organization-case-study.html"
+                    data-project-cursor-zone="case" aria-label="Open the Arab Tourism Organization case study">
+                    <div class="project-card__identity">
+                      <div class="project-card__header">
+                        <h3 class="project-card__name">Arab Tourism Organization</h3>
+                        <span class="project-card__date"><bdi dir="ltr">2025</bdi></span>
+                      </div>
+                      <p class="project-card__title">Website Redesign</p>
+                      <p class="project-card__description">A comprehensive website redesign focused on restructuring content, simplifying navigation, and creating a consistent digital experience that reflects the organization's institutional identity and makes information and services easier to discover.</p>
                     </div>
-                    <p class="project-card__title">Restructuring a Content-Rich Digital Experience for Easier Discovery
-                    </p>
-                    <p class="project-card__description">A clearer content architecture that helps visitors discover
-                      destinations, reports, member information, and organizational resources.</p>
+                    <div class="project-card__tags" aria-label="Project disciplines">
+                      <span>Information Architecture</span><span>UX/UI</span><span>Interaction Design</span>
+                    </div>
+                    <div class="project-card__metrics" role="list" aria-label="Selected project statistics">
+                      <div class="project-card__metric" role="listitem">
+                        <strong dir="ltr">70+</strong>
+                        <span>Designed Screens &amp; Sections</span>
+                      </div>
+                      <div class="project-card__metric" role="listitem">
+                        <strong dir="ltr">2</strong>
+                        <span>Months of Design</span>
+                      </div>
+                    </div>
+                  </a>
+                  <div class="project-card__actions">
+                    <a class="project-card__action project-card__action--case"
+                      href="arab-tourism-organization-case-study.html" data-project-cursor-zone="case">
+                      <span>View case study</span>
+                      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+                    </a>
+                    <a class="project-card__action project-card__action--live"
+                      href="https://atoorg.org/" target="_blank" rel="noopener noreferrer"
+                      data-project-cursor-zone="live">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" /><path d="M2.8 10h14.4M10 2.5c2.2 2.2 3.3 4.7 3.3 7.5S12.2 15.3 10 17.5C7.8 15.3 6.7 12.8 6.7 10S7.8 4.7 10 2.5Z" /></svg>
+                      <span>View live</span>
+                    </a>
                   </div>
-                  <div class="project-card__tags" aria-label="Project disciplines">
-                    <span>Information Architecture</span><span>UX/UI</span><span>Responsive Web</span>
-                  </div>
-                  <span class="project-card__action">Full case study coming soon</span>
                 </figcaption>
+                <span class="project-card__cursor" aria-hidden="true">
+                  <svg class="project-card__cursor-icon" viewBox="0 0 24 24">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                  <span data-project-cursor-label>View case</span>
+                </span>
               </figure>
             </article>
           </li>
@@ -1536,7 +1571,7 @@
                 <span class="description">Made by <a href="https://galalhelany.com/">Galal
                     Helany</a></span>
 
-                <span class="copyright">© <bdi class="year" dir="ltr">2018 - 2026</bdi> <bdi class="copyright__version" dir="ltr">v4.5</bdi></span>
+                <span class="copyright">© <bdi class="year" dir="ltr">2018 - 2026</bdi> <bdi class="copyright__version" dir="ltr">v4.6</bdi></span>
               </p>
             </div>
           </div>

@@ -1,0 +1,1422 @@
+[
+  {
+    "id": "ato-explorer-68",
+    "title": {
+      "en": "About the Organization",
+      "ar": "عن المنظمة"
+    },
+    "category": "about",
+    "description": {
+      "en": "An institutional overview that brings together the organization’s mandate and founding history.",
+      "ar": "صفحة تعريفية تجمع بين دور المنظمة وتاريخ تأسيسها."
+    },
+    "width": 1512,
+    "height": 4290,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-68.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-68-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-68-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-63",
+    "title": {
+      "en": "About the Organization Header",
+      "ar": "واجهة عن المنظمة"
+    },
+    "category": "about",
+    "description": {
+      "en": "A dedicated opening gives visitors a clear entry point to the organization’s profile.",
+      "ar": "واجهة افتتاحية تمنح الزائر نقطة دخول واضحة إلى الملف التعريفي للمنظمة."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-63.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-63-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-63-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-64",
+    "title": {
+      "en": "Organization Overview",
+      "ar": "نبذة عن المنظمة"
+    },
+    "category": "about",
+    "description": {
+      "en": "The group photograph introduces the institutional story and places it in a regional context.",
+      "ar": "تمهّد الصورة الجماعية للتعريف بالمنظمة وتبرز سياق عملها الإقليمي."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-64.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-64-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-64-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-65",
+    "title": {
+      "en": "The Organization’s Role",
+      "ar": "التعريف بالمنظمة"
+    },
+    "category": "about",
+    "description": {
+      "en": "The emblem and introductory text establish the organization’s identity before explaining its role.",
+      "ar": "يعرّف الشعار والنص التمهيدي بهوية المنظمة قبل توضيح دورها."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-65.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-65-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-65-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-66",
+    "title": {
+      "en": "Founding of the Organization",
+      "ar": "نشأة المنظمة"
+    },
+    "category": "about",
+    "description": {
+      "en": "The founding story pairs an archival photograph with text to give the organization’s origins context.",
+      "ar": "تجمع فقرة النشأة بين صورة أرشيفية ونص يوضح خلفية تأسيس المنظمة."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-66.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-66-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-66-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-67",
+    "title": {
+      "en": "About Page Contact and Footer",
+      "ar": "التواصل وتذييل صفحة عن المنظمة"
+    },
+    "category": "about",
+    "description": {
+      "en": "Visitors can continue from the organization profile to contact details and other parts of the site.",
+      "ar": "يمكن للزائر الانتقال من الملف التعريفي إلى بيانات التواصل وأقسام الموقع الأخرى."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-67.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-67-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-67-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-73",
+    "title": {
+      "en": "President’s Message",
+      "ar": "كلمة الرئيس"
+    },
+    "category": "about",
+    "description": {
+      "en": "A portrait and dedicated reading area give visitors context for the president’s message.",
+      "ar": "تقدّم الصورة الشخصية ومساحة القراءة المخصصة سياقًا لكلمة الرئيس."
+    },
+    "width": 1512,
+    "height": 2882,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-73.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-73-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-73-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-69",
+    "title": {
+      "en": "President’s Message Header",
+      "ar": "واجهة كلمة الرئيس"
+    },
+    "category": "about",
+    "description": {
+      "en": "A prominent heading leads visitors directly into the president’s address.",
+      "ar": "عنوان بارز يقود الزائر مباشرة إلى كلمة الرئيس."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-69.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-69-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-69-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-70",
+    "title": {
+      "en": "President’s Portrait and Introduction",
+      "ar": "صورة الرئيس ومقدمة الكلمة"
+    },
+    "category": "about",
+    "description": {
+      "en": "The portrait identifies the speaker before the visitor begins reading.",
+      "ar": "تعرّف الصورة بقائل الكلمة قبل أن يبدأ الزائر القراءة."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-70.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-70-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-70-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-71",
+    "title": {
+      "en": "President’s Message Body",
+      "ar": "نص كلمة الرئيس"
+    },
+    "category": "about",
+    "description": {
+      "en": "The message continues in a dedicated reading area beneath the president’s portrait.",
+      "ar": "يستمر نص الكلمة في مساحة قراءة مخصصة أسفل صورة الرئيس."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-71.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-71-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-71-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-72",
+    "title": {
+      "en": "President’s Message Page Footer",
+      "ar": "تذييل صفحة كلمة الرئيس"
+    },
+    "category": "about",
+    "description": {
+      "en": "The footer gives readers a way to continue browsing or get in touch after reading the address.",
+      "ar": "يتيح التذييل متابعة التصفح أو التواصل بعد الانتهاء من قراءة الكلمة."
+    },
+    "width": 1512,
+    "height": 956,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-72.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-72-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-72-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-32",
+    "title": {
+      "en": "Vision and Objectives",
+      "ar": "الرؤية والأهداف"
+    },
+    "category": "about",
+    "description": {
+      "en": "Expandable topics organize the organization’s vision, goals, and methods for selective reading.",
+      "ar": "تنظّم الأقسام القابلة للتوسيع رؤية المنظمة وأهدافها ووسائل عملها ليختار الزائر ما يقرأه."
+    },
+    "width": 1512,
+    "height": 3036,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-32.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-32-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-32-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-28",
+    "title": {
+      "en": "Vision and Objectives Header",
+      "ar": "واجهة الرؤية والأهداف"
+    },
+    "category": "about",
+    "description": {
+      "en": "A dedicated opening identifies the strategy topics visitors can explore on the page.",
+      "ar": "تعرّف الواجهة الافتتاحية بالموضوعات الاستراتيجية التي يمكن استكشافها في الصفحة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-28.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-28-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-28-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-29",
+    "title": {
+      "en": "Expanded Vision Panel",
+      "ar": "قسم الرؤية مفتوح"
+    },
+    "category": "about",
+    "description": {
+      "en": "The expanded panel shows the vision in context while keeping the other topics nearby.",
+      "ar": "يعرض القسم المفتوح نص الرؤية مع إبقاء الموضوعات الأخرى قريبة منه."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-29.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-29-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-29-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-30",
+    "title": {
+      "en": "Collapsed Vision and Objectives Panels",
+      "ar": "أقسام الرؤية والأهداف مطوية"
+    },
+    "category": "about",
+    "description": {
+      "en": "Closed panels show the available topics at a glance and let readers choose what to open.",
+      "ar": "تعرض الأقسام المطوية الموضوعات المتاحة وتتيح للقارئ اختيار القسم الذي يريد فتحه."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-30.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-30-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-30-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-31",
+    "title": {
+      "en": "Vision and Objectives Page Footer",
+      "ar": "تذييل صفحة الرؤية والأهداف"
+    },
+    "category": "about",
+    "description": {
+      "en": "Contact details and site links give readers somewhere to go after reviewing the strategic objectives.",
+      "ar": "تمنح بيانات التواصل وروابط الموقع القارئ مسارًا للمتابعة بعد الاطلاع على الأهداف."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-31.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-31-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-31-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-47",
+    "title": {
+      "en": "Executive Council",
+      "ar": "المجلس التنفيذي للمنظمة"
+    },
+    "category": "about",
+    "description": {
+      "en": "Leadership appears before the wider member roster so readers can understand the council’s structure.",
+      "ar": "تظهر القيادة قبل بقية الأعضاء لتوضيح بنية المجلس للقارئ."
+    },
+    "width": 1512,
+    "height": 2788,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-47.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-47-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-47-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-43",
+    "title": {
+      "en": "Executive Council Header",
+      "ar": "واجهة المجلس التنفيذي"
+    },
+    "category": "about",
+    "description": {
+      "en": "The opening makes clear that the page covers the organization’s executive council.",
+      "ar": "توضح الواجهة أن الصفحة مخصصة للمجلس التنفيذي للمنظمة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-43.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-43-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-43-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-44",
+    "title": {
+      "en": "Executive Council Leadership",
+      "ar": "قيادة المجلس التنفيذي"
+    },
+    "category": "about",
+    "description": {
+      "en": "The leadership group is highlighted so visitors can identify it before browsing the full roster.",
+      "ar": "تبرز مجموعة القيادات ليتعرّف إليها الزائر قبل تصفح قائمة الأعضاء كاملة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-44.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-44-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-44-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-45",
+    "title": {
+      "en": "Executive Council Member Profiles",
+      "ar": "ملفات أعضاء المجلس التنفيذي"
+    },
+    "category": "about",
+    "description": {
+      "en": "Consistent portraits and text placement make individual council profiles easier to scan.",
+      "ar": "يسهّل اتساق الصور ومواضع النصوص استعراض ملفات أعضاء المجلس."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-45.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-45-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-45-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-46",
+    "title": {
+      "en": "Executive Council Page Footer",
+      "ar": "تذييل صفحة المجلس التنفيذي"
+    },
+    "category": "about",
+    "description": {
+      "en": "Site and contact links are available at the end of the council directory.",
+      "ar": "تظهر روابط الموقع وبيانات التواصل في نهاية دليل المجلس."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-46.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-46-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-46-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-02",
+    "title": {
+      "en": "General Secretariat",
+      "ar": "الأمانة العامة"
+    },
+    "category": "about",
+    "description": {
+      "en": "An organizational chart presents reporting relationships across the Secretariat.",
+      "ar": "يوضح الهيكل التنظيمي علاقات الإشراف داخل الأمانة العامة."
+    },
+    "width": 1512,
+    "height": 3033,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-02.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-02-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-02-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-74",
+    "title": {
+      "en": "General Secretariat Header",
+      "ar": "واجهة الأمانة العامة"
+    },
+    "category": "about",
+    "description": {
+      "en": "A clear title introduces the Secretariat before visitors move into the organizational chart.",
+      "ar": "يقدّم العنوان الأمانة العامة قبل انتقال الزائر إلى الهيكل التنظيمي."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-74.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-74-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-74-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-75",
+    "title": {
+      "en": "Secretariat Organizational Chart",
+      "ar": "الهيكل التنظيمي للأمانة"
+    },
+    "category": "about",
+    "description": {
+      "en": "The chart groups related roles so readers can follow the hierarchy visually.",
+      "ar": "يجمع المخطط الوظائف المرتبطة لتسهيل تتبّع التسلسل الإداري بصريًا."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-75.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-75-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-75-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-76",
+    "title": {
+      "en": "Secretariat Departments",
+      "ar": "إدارات الأمانة العامة"
+    },
+    "category": "about",
+    "description": {
+      "en": "The lower part of the chart shows how the Secretariat’s departments relate to the broader structure.",
+      "ar": "يوضح الجزء السفلي من المخطط موقع إدارات الأمانة ضمن الهيكل العام."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-76.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-76-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-76-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-01",
+    "title": {
+      "en": "General Secretariat Page Footer",
+      "ar": "تذييل صفحة الأمانة العامة"
+    },
+    "category": "about",
+    "description": {
+      "en": "Contact and navigation links follow the chart so visitors can continue without returning to the top.",
+      "ar": "تلي المخطط روابط التواصل والتنقّل حتى يواصل الزائر التصفح دون العودة إلى أعلى الصفحة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-01.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-01-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-01-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-42",
+    "title": {
+      "en": "Tourism Councils",
+      "ar": "المجالس السياحية"
+    },
+    "category": "about",
+    "description": {
+      "en": "A dedicated directory brings the tourism councils together in a browsable card layout.",
+      "ar": "يجمع دليل مخصص المجالس السياحية في بطاقات قابلة للاستعراض."
+    },
+    "width": 1512,
+    "height": 3565,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-42.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-42-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-42-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-35",
+    "title": {
+      "en": "Tourism Councils Header",
+      "ar": "واجهة المجالس السياحية"
+    },
+    "category": "about",
+    "description": {
+      "en": "The opening identifies the tourism councils as a distinct part of the organization.",
+      "ar": "تعرّف الواجهة بالمجالس السياحية بوصفها قسمًا مستقلًا ضمن المنظمة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-35.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-35-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-35-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-37",
+    "title": {
+      "en": "Tourism Councils Card Grid",
+      "ar": "شبكة بطاقات المجالس السياحية"
+    },
+    "category": "about",
+    "description": {
+      "en": "A consistent card layout gives each council a clear visual entry point.",
+      "ar": "يمنح تنسيق البطاقات المتّسق كل مجلس مدخلًا بصريًا واضحًا."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-37.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-37-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-37-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-39",
+    "title": {
+      "en": "Tourism Councils Grid Continued",
+      "ar": "بقية بطاقات المجالس السياحية"
+    },
+    "category": "about",
+    "description": {
+      "en": "The same grid continues down the directory so visitors can browse the remaining councils consistently.",
+      "ar": "تمتد الشبكة نفسها في الدليل ليتمكّن الزائر من استعراض بقية المجالس بالطريقة ذاتها."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-39.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-39-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-39-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-41",
+    "title": {
+      "en": "Tourism Councils Page Footer",
+      "ar": "تذييل صفحة المجالس السياحية"
+    },
+    "category": "about",
+    "description": {
+      "en": "The footer reconnects council visitors with the site’s contact and navigation links.",
+      "ar": "يعيد التذييل ربط زوّار صفحة المجالس بروابط الموقع والتواصل."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-41.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-41-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-41-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-27",
+    "title": {
+      "en": "Member States",
+      "ar": "الدول الأعضاء"
+    },
+    "category": "about",
+    "description": {
+      "en": "A regional map and country cards give visitors two ways to find member information.",
+      "ar": "تمنح الخريطة الإقليمية وبطاقات البلدان الزائر طريقتين للوصول إلى معلومات الدول الأعضاء."
+    },
+    "width": 1512,
+    "height": 3393,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-27.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-27-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-27-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-23",
+    "title": {
+      "en": "Member States Header",
+      "ar": "واجهة الدول الأعضاء"
+    },
+    "category": "about",
+    "description": {
+      "en": "A dedicated title introduces the member directory before the map and country profiles.",
+      "ar": "يقدّم عنوان مستقل دليل الدول الأعضاء قبل الخريطة وبطاقات البلدان."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-23.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-23-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-23-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-24",
+    "title": {
+      "en": "Member States Map",
+      "ar": "خريطة الدول الأعضاء"
+    },
+    "category": "about",
+    "description": {
+      "en": "The map places member states in geographic context before readers explore individual profiles.",
+      "ar": "تضع الخريطة الدول الأعضاء في سياقها الجغرافي قبل استعراض ملفاتها الفردية."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-24.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-24-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-24-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-25",
+    "title": {
+      "en": "Member State Profiles",
+      "ar": "بطاقات تعريف الدول الأعضاء"
+    },
+    "category": "about",
+    "description": {
+      "en": "Country cards give visitors a way to browse members individually after consulting the map.",
+      "ar": "تتيح بطاقات البلدان استعراض معلومات كل دولة على حدة بعد الاطلاع على الخريطة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-25.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-25-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-25-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-26",
+    "title": {
+      "en": "Member States Page Footer",
+      "ar": "تذييل صفحة الدول الأعضاء"
+    },
+    "category": "about",
+    "description": {
+      "en": "Contact information and site links sit at the end of the member directory.",
+      "ar": "تظهر بيانات التواصل وروابط الموقع في نهاية دليل الدول الأعضاء."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-26.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-26-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-26-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-06",
+    "title": {
+      "en": "Arab Tourism Strategy",
+      "ar": "الاستراتيجية العربية للسياحة"
+    },
+    "category": "about",
+    "description": {
+      "en": "The page gives the strategy its own summary and a dedicated document area.",
+      "ar": "تمنح الصفحة الاستراتيجية ملخصًا ومساحة مخصصة لعرض الوثيقة."
+    },
+    "width": 1512,
+    "height": 2872,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-06.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-06-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-06-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-03",
+    "title": {
+      "en": "Arab Tourism Strategy Header",
+      "ar": "واجهة الاستراتيجية العربية للسياحة"
+    },
+    "category": "about",
+    "description": {
+      "en": "The opening makes the regional strategy identifiable before the introductory text.",
+      "ar": "تعرّف الواجهة بالاستراتيجية الإقليمية قبل الانتقال إلى النص التمهيدي."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-03.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-03-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-03-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-04",
+    "title": {
+      "en": "Arab Tourism Strategy PDF Panel",
+      "ar": "لوحة ملف الاستراتيجية العربية للسياحة"
+    },
+    "category": "about",
+    "description": {
+      "en": "A dedicated PDF panel visually separates the strategy document from the surrounding explanation.",
+      "ar": "تفصل لوحة مخصصة لملف PDF وثيقة الاستراتيجية بصريًا عن الشرح المحيط بها."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-04.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-04-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-04-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-05",
+    "title": {
+      "en": "Arab Tourism Strategy Page Footer",
+      "ar": "تذييل صفحة الاستراتيجية العربية للسياحة"
+    },
+    "category": "about",
+    "description": {
+      "en": "Readers can return to other resources or get in touch after consulting the strategy.",
+      "ar": "يمكن للقارئ الانتقال إلى موارد أخرى أو التواصل بعد الاطلاع على الاستراتيجية."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-05.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-05-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-05-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-14",
+    "title": {
+      "en": "Training Overview",
+      "ar": "نظرة عامة على التدريب"
+    },
+    "category": "training",
+    "description": {
+      "en": "Courses are grouped under distinct headings so visitors can browse by topic.",
+      "ar": "تُجمع الدورات تحت عناوين مميّزة لتسهيل تصفحها حسب الموضوع."
+    },
+    "width": 1512,
+    "height": 4013,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-14.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-14-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-14-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-07",
+    "title": {
+      "en": "Training Header",
+      "ar": "واجهة التدريب"
+    },
+    "category": "training",
+    "description": {
+      "en": "A dedicated opening establishes training as a service area of the site.",
+      "ar": "تقدّم الواجهة التدريب بوصفه قسمًا مستقلًا للخدمات في الموقع."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-07.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-07-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-07-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-08",
+    "title": {
+      "en": "Training Introduction and Course Group",
+      "ar": "مقدمة التدريب ومجموعة الدورات"
+    },
+    "category": "training",
+    "description": {
+      "en": "The introduction explains the service before showing a first group of available courses.",
+      "ar": "تشرح المقدمة خدمة التدريب قبل عرض المجموعة الأولى من الدورات."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-08.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-08-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-08-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-09",
+    "title": {
+      "en": "Training Course Groups",
+      "ar": "مجموعات الدورات التدريبية"
+    },
+    "category": "training",
+    "description": {
+      "en": "Group headings separate course collections and help visitors understand what they’re browsing.",
+      "ar": "تفصل عناوين المجموعات بين الدورات وتوضح للزائر طبيعة المحتوى الذي يتصفّحه."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-09.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-09-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-09-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-10",
+    "title": {
+      "en": "Courses from Other Providers",
+      "ar": "الدورات التدريبية في جهات أخرى"
+    },
+    "category": "training",
+    "description": {
+      "en": "Training from other providers is grouped separately so its source is visible during browsing.",
+      "ar": "تُعرض دورات الجهات الأخرى في مجموعة مستقلة ليظهر مصدرها أثناء التصفح."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-10.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-10-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-10-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-11",
+    "title": {
+      "en": "Training Page Contact and Footer",
+      "ar": "التواصل وتذييل صفحة التدريب"
+    },
+    "category": "training",
+    "description": {
+      "en": "Visitors can move from the training directory to contact information when they have questions.",
+      "ar": "يمكن للزائر الانتقال من دليل التدريب إلى بيانات التواصل عند وجود استفسار."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-11.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-11-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-11-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-12",
+    "title": {
+      "en": "Tourism, Hospitality and Aviation Course Catalog",
+      "ar": "دليل دورات السياحة والفنادق والطيران"
+    },
+    "category": "training",
+    "description": {
+      "en": "The catalog brings courses in tourism, hospitality, and aviation together for focused browsing.",
+      "ar": "يجمع الدليل دورات السياحة والفنادق والطيران ضمن مساحة تصفح مخصصة."
+    },
+    "width": 1512,
+    "height": 3386,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-12.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-12-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-12-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-13",
+    "title": {
+      "en": "Tourism, Hospitality and Aviation Course Detail",
+      "ar": "تفاصيل دورة في السياحة والفنادق والطيران"
+    },
+    "category": "training",
+    "description": {
+      "en": "The course detail gives a selected offering space for its image and explanatory text.",
+      "ar": "تخصّص صفحة التفاصيل مساحة لصورة الدورة المختارة والنص الذي يشرحها."
+    },
+    "width": 1512,
+    "height": 2925,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-13.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-13-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-13-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-61",
+    "title": {
+      "en": "Research, Studies and Statistics",
+      "ar": "البحوث والدراسات والإحصائيات"
+    },
+    "category": "research",
+    "description": {
+      "en": "A dedicated collection brings tourism research, reports, and statistics into one browsing area.",
+      "ar": "تجمع الصفحة البحوث والتقارير والإحصائيات السياحية في مساحة تصفح واحدة."
+    },
+    "width": 1512,
+    "height": 3062,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-61.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-61-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-61-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-56",
+    "title": {
+      "en": "Research, Studies and Statistics Header",
+      "ar": "واجهة البحوث والدراسات والإحصائيات"
+    },
+    "category": "research",
+    "description": {
+      "en": "The section title describes the kinds of material readers will find in the research collection.",
+      "ar": "يوضح عنوان القسم أنواع المواد التي سيجدها القارئ في مجموعة البحوث."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-56.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-56-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-56-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-57",
+    "title": {
+      "en": "Research and Report Cards",
+      "ar": "بطاقات البحوث والتقارير"
+    },
+    "category": "research",
+    "description": {
+      "en": "Images and titles work together to help visitors compare publications before opening one.",
+      "ar": "تساعد الصور والعناوين الزائر على المقارنة بين المنشورات قبل فتح أحدها."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-57.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-57-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-57-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-58",
+    "title": {
+      "en": "Research Collection Continued",
+      "ar": "بقية مجموعة البحوث"
+    },
+    "category": "research",
+    "description": {
+      "en": "The publication grid preserves the same browsing pattern as the collection continues.",
+      "ar": "تحافظ شبكة المنشورات على نمط التصفح نفسه مع استعراض بقية المجموعة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-58.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-58-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-58-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-59",
+    "title": {
+      "en": "Research Collection Page Footer",
+      "ar": "تذييل صفحة مجموعة البحوث"
+    },
+    "category": "research",
+    "description": {
+      "en": "Contact and navigation links give readers a next step after browsing the publications.",
+      "ar": "تتيح روابط التواصل والتنقّل للقارئ متابعة رحلته بعد تصفح المنشورات."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-59.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-59-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-59-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-60",
+    "title": {
+      "en": "Tourism’s Role in the Egyptian Economy",
+      "ar": "أهمية السياحة في دعم الاقتصاد المصري"
+    },
+    "category": "research",
+    "description": {
+      "en": "A dedicated reading page gives the report on Egypt’s tourism economy room for text and supporting imagery.",
+      "ar": "تمنح صفحة قراءة مستقلة تقرير السياحة والاقتصاد المصري مساحة للنص والصور الداعمة."
+    },
+    "width": 1512,
+    "height": 2950,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-60.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-60-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-60-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-55",
+    "title": {
+      "en": "Media Center",
+      "ar": "المركز الإعلامي"
+    },
+    "category": "media",
+    "description": {
+      "en": "The Media Center separates prominent stories from the broader news collection.",
+      "ar": "يميّز المركز الإعلامي بين المواد البارزة ومجموعة الأخبار الأوسع."
+    },
+    "width": 1512,
+    "height": 3709,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-55.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-55-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-55-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-48",
+    "title": {
+      "en": "Media Center Header",
+      "ar": "واجهة المركز الإعلامي"
+    },
+    "category": "media",
+    "description": {
+      "en": "The opening identifies the Media Center before visitors reach the stories and features.",
+      "ar": "تعرّف الواجهة بالمركز الإعلامي قبل وصول الزائر إلى الأخبار والمواد البارزة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-48.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-48-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-48-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-49",
+    "title": {
+      "en": "Featured News and Recent Stories",
+      "ar": "الخبر البارز وأحدث الأخبار"
+    },
+    "category": "media",
+    "description": {
+      "en": "A larger feature draws attention to a lead story while keeping recent news visible.",
+      "ar": "تبرز مساحة العرض الأكبر الخبر الرئيسي مع إبقاء الأخبار الحديثة في المتناول."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-49.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-49-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-49-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-50",
+    "title": {
+      "en": "News Cards and Media Feature",
+      "ar": "بطاقات الأخبار ومحتوى إعلامي بارز"
+    },
+    "category": "media",
+    "description": {
+      "en": "Compact stories and a larger media feature give readers two levels of prominence to scan.",
+      "ar": "تمنح بطاقات الأخبار الموجزة والمادة الإعلامية الأكبر القارئ مستويين واضحين للأهمية البصرية."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-50.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-50-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-50-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-51",
+    "title": {
+      "en": "Featured Media Stories",
+      "ar": "المواد الإعلامية البارزة"
+    },
+    "category": "media",
+    "description": {
+      "en": "Alternating image and text blocks give featured stories room for more context.",
+      "ar": "يمنح تعاقب الصور والنصوص المواد البارزة مساحة لتقديم سياق أوسع."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-51.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-51-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-51-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-52",
+    "title": {
+      "en": "Media Center Page Footer",
+      "ar": "تذييل صفحة المركز الإعلامي"
+    },
+    "category": "media",
+    "description": {
+      "en": "The page footer leads readers from media coverage to contact information and the rest of the site.",
+      "ar": "ينقل التذييل القارئ من التغطية الإعلامية إلى بيانات التواصل وبقية أقسام الموقع."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-52.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-52-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-52-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-53",
+    "title": {
+      "en": "News Archive",
+      "ar": "أرشيف الأخبار"
+    },
+    "category": "media",
+    "description": {
+      "en": "A dedicated news grid lets readers browse more stories after the featured coverage.",
+      "ar": "تتيح شبكة أخبار مخصصة استعراض مزيد من المواد بعد الاطلاع على التغطية البارزة."
+    },
+    "width": 1512,
+    "height": 3272,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-53.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-53-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-53-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-54",
+    "title": {
+      "en": "Arab Business Incubators for Tourism Projects",
+      "ar": "برنامج حاضنات الأعمال العربية للمشاريع السياحية"
+    },
+    "category": "media",
+    "description": {
+      "en": "The article gives the tourism incubator initiative a standalone page for its description and imagery.",
+      "ar": "تخصّص صفحة المقال مساحة مستقلة لشرح مبادرة حاضنات المشاريع السياحية وعرض صورها."
+    },
+    "width": 1512,
+    "height": 3150,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-54.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-54-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-54-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-22",
+    "title": {
+      "en": "Awards Overview",
+      "ar": "نظرة عامة على الجوائز"
+    },
+    "category": "awards",
+    "description": {
+      "en": "Awards are grouped for browsing, with images and titles giving context to individual honors.",
+      "ar": "تُنظّم الجوائز للتصفح، وتوضّح الصور والعناوين سياق كل تكريم."
+    },
+    "width": 1512,
+    "height": 3189,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-22.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-22-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-22-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-15",
+    "title": {
+      "en": "Awards Header",
+      "ar": "واجهة الجوائز"
+    },
+    "category": "awards",
+    "description": {
+      "en": "The page opening identifies awards as a distinct part of the organization’s work.",
+      "ar": "تقدّم الواجهة الجوائز بوصفها جانبًا مستقلًا من عمل المنظمة."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-15.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-15-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-15-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-16",
+    "title": {
+      "en": "Awards Categories and Cards",
+      "ar": "فئات الجوائز وبطاقاتها"
+    },
+    "category": "awards",
+    "description": {
+      "en": "Category controls sit above the cards to give visitors a clear way to change the listing.",
+      "ar": "تظهر خيارات الفئات فوق البطاقات لتتيح للزائر تغيير القائمة بوضوح."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-16.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-16-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-16-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-17",
+    "title": {
+      "en": "Awards Card Grid Continued",
+      "ar": "بقية بطاقات الجوائز"
+    },
+    "category": "awards",
+    "description": {
+      "en": "The card grid continues with the same visual cues as visitors browse further honors.",
+      "ar": "تستمر شبكة البطاقات بالمؤشرات البصرية نفسها عند استعراض مزيد من الجوائز."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-17.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-17-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-17-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-18",
+    "title": {
+      "en": "Awards Page Footer",
+      "ar": "تذييل صفحة الجوائز"
+    },
+    "category": "awards",
+    "description": {
+      "en": "The footer leads from the awards directory back to contact information and site navigation.",
+      "ar": "يتيح التذييل الانتقال من دليل الجوائز إلى بيانات التواصل وروابط الموقع."
+    },
+    "width": 1512,
+    "height": 952,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-18.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-18-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 604,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-18-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-19",
+    "title": {
+      "en": "Alternate Awards Listing",
+      "ar": "عرض بديل لقائمة الجوائز"
+    },
+    "category": "awards",
+    "description": {
+      "en": "The alternate listing changes which awards are visible while keeping the card format familiar.",
+      "ar": "تتغيّر الجوائز الظاهرة في القائمة البديلة مع الحفاظ على تنسيق البطاقات المألوف."
+    },
+    "width": 1512,
+    "height": 3189,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-19.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-19-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-19-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-20",
+    "title": {
+      "en": "Arab Tourism Capital",
+      "ar": "عاصمة السياحة العربية"
+    },
+    "category": "awards",
+    "description": {
+      "en": "A dedicated page gives the Arab Tourism Capital program space for its introduction and city cards.",
+      "ar": "تمنح صفحة مخصصة برنامج عاصمة السياحة العربية مساحة للمقدمة وبطاقات المدن."
+    },
+    "width": 1512,
+    "height": 2534,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-20.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-20-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-20-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-21",
+    "title": {
+      "en": "Award Article",
+      "ar": "مقال عن إحدى الجوائز"
+    },
+    "category": "awards",
+    "description": {
+      "en": "A standalone article gives visitors room to read about an individual award and see related imagery.",
+      "ar": "يمنح المقال المستقل الزائر مساحة للقراءة عن جائزة بعينها والاطلاع على صورها."
+    },
+    "width": 1512,
+    "height": 3150,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-21.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-21-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-21-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  },
+  {
+    "id": "ato-explorer-62",
+    "title": {
+      "en": "Contact Us",
+      "ar": "تواصل معنا"
+    },
+    "category": "contact",
+    "description": {
+      "en": "A dedicated contact form sits alongside the organization’s other contact information.",
+      "ar": "يظهر نموذج التواصل المخصص إلى جانب بيانات الاتصال الأخرى للمنظمة."
+    },
+    "width": 1512,
+    "height": 2726,
+    "full": "assets/img/case-studies/ato/design-explorer/ato-explorer-62.webp",
+    "thumb": "assets/img/case-studies/ato/design-explorer/ato-explorer-62-thumb.webp",
+    "thumbWidth": 960,
+    "thumbHeight": 607,
+    "thumbWide": "assets/img/case-studies/ato/design-explorer/ato-explorer-62-thumb-wide.webp",
+    "thumbWideWidth": 1440
+  }
+]

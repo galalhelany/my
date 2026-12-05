@@ -1976,19 +1976,22 @@ body.theme--00 .client-logo-marquee__item img {
 
 /* Selected projects: keep the shared card/media architecture and let long
  * bilingual content set a safe minimum height. Independent products stay as-is. */
+#projects .project-card,
+#mobile-portfolio .mp-work-card {
+  --project-text-metric: clamp(1.375rem, calc(var(--text-stat) * 0.75), 2.125rem);
+  --project-surface-color: var(--color-graphic-primary);
+}
 #projects .project-card {
   container-type: inline-size;
   /* Local type roles follow the existing locale-aware body/heading scale. */
   --project-text-name: max(1.1875rem, calc(var(--text-body) * 1.125));
   --project-text-headline: clamp(1.375rem, calc(var(--text-h3) * 0.9), 1.625rem);
   --project-text-description: calc((var(--text-body) + var(--text-body-sm)) / 2);
-  --project-text-metric: clamp(1.375rem, calc(var(--text-stat) * 0.75), 2.125rem);
   --project-surface: 1%;
-  --project-surface-color: var(--color-graphic-primary);
   --project-media-height: calc(max(365px, 100cqw * 4.86 / 16) - 2px);
 }
 /* This palette has little contrast headroom; retain its existing surface. */
-.theme--07 #projects .project-card {
+.theme--07 :is(#projects .project-card, #mobile-portfolio .mp-work-card) {
   --project-surface-color: var(--color--background--100);
 }
 #projects .project-card-item:nth-child(even) .project-card {
@@ -2073,10 +2076,10 @@ body.theme--00 .client-logo-marquee__item img {
 #projects .project-card figcaption > .project-card__tags {
   margin-block-start: var(--space-5);
 }
-#projects .project-card__tags {
+:is(#projects, #mobile-portfolio) .project-card__tags {
   gap: var(--space-2);
 }
-#projects .project-card__tags span {
+:is(#projects, #mobile-portfolio) .project-card__tags span {
   max-width: 100%;
   padding: 6px var(--space-3);
   color: var(--color-text-secondary);
@@ -2088,39 +2091,39 @@ body.theme--00 .client-logo-marquee__item img {
   letter-spacing: normal;
   overflow-wrap: break-word;
 }
-#projects .project-card__metrics {
+:is(#projects, #mobile-portfolio) .project-card__metrics {
   margin: 0;
   margin-block-start: var(--space-1);
   padding-block-start: var(--space-4);
   gap: var(--space-4);
 }
-#projects .project-card__metric {
+:is(#projects, #mobile-portfolio) .project-card__metric {
   min-width: 0;
   min-height: 0;
   justify-content: flex-start;
   gap: var(--space-2);
 }
-#projects .project-card__metric + .project-card__metric {
+:is(#projects, #mobile-portfolio) .project-card__metric + .project-card__metric {
   padding-inline-start: var(--space-4);
   border-inline-start: 1px solid var(--color--foreground--10);
 }
-#projects .project-card__metric strong {
+:is(#projects, #mobile-portfolio) .project-card__metric strong {
   font-size: var(--project-text-metric);
   font-weight: 600;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
-#projects .project-card__metric strong[dir="ltr"] {
+:is(#projects, #mobile-portfolio) .project-card__metric strong[dir="ltr"] {
   align-self: flex-start;
   unicode-bidi: isolate;
 }
-#projects .project-card__metric span {
+:is(#projects, #mobile-portfolio) .project-card__metric span {
   color: var(--color-text-muted);
   font-weight: 400;
   font-size: var(--text-caption);
   line-height: var(--leading-caption);
 }
-#projects .project-card__metric strong {
+:is(#projects, #mobile-portfolio) .project-card__metric strong {
   font-variant-numeric: tabular-nums;
 }
 /* Preserve the original image box even when text makes a card taller. The

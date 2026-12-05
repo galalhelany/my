@@ -371,6 +371,11 @@
     overflow-wrap: anywhere;
   }
 
+  .mp-work-card .project-card__case-content {
+    display: grid;
+    gap: inherit;
+  }
+
   .mp-card-copy .mp-work-status {
     display: grid;
     place-items: center;
