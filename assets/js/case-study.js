@@ -940,15 +940,23 @@
     try { navigator.vibrate(10); } catch { /* Optional on supported devices. */ }
   }
 
-  function openCaseStudyLightbox(items, startIndex, language, galleryLabel, syncCarousel, pointerType) {
+  var galleryHistory;
+
+  function isGalleryHistoryEntry(entry, state = window.history.state) {
+    return entry && window.location.href === entry.url && state?.caseStudyLightbox === entry.id;
+  }
+
+  function openCaseStudyLightbox(items, startIndex, language, galleryLabel, syncCarousel, pointerType, historyEntry) {
     if (document.querySelector('[data-case-lightbox]')) return;
     var arabic = language === 'ar';
     var multiple = items.length > 1;
     var touchViewer = pointerType === 'touch' || window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-    var returnFocus = document.activeElement;
-    var originScroll = [window.scrollX, window.scrollY];
+    var returnFocus = historyEntry ? historyEntry.returnFocus : document.activeElement;
+    var originScroll = historyEntry?.originScroll || [window.scrollX, window.scrollY];
     var index = -1;
     var closing = false;
+    var waitingForBack = false;
+    var restoreOnClose = true;
     var dialog = document.createElement('div');
     dialog.className = 'case-study-lightbox' + (multiple ? '' : ' case-study-lightbox--single');
     dialog.dataset.caseLightbox = '';
@@ -1075,6 +1083,17 @@
     function move(direction, event) { if (multiple) show(index + direction, direction, event); }
 
     function close() {
+      if (closing || waitingForBack) return;
+      if (isGalleryHistoryEntry(historyEntry)) {
+        waitingForBack = true;
+        window.history.back();
+        return;
+      }
+      dismiss(true);
+    }
+
+    function dismiss(restorePosition) {
+      restoreOnClose = restorePosition;
       if (closing) return;
       closing = true;
       resize.disconnect();
@@ -1086,17 +1105,22 @@
         dialog.remove();
         document.documentElement.classList.remove('case-study-lightbox-open');
         body.classList.remove('case-study-lightbox-open');
-        if (window.scrollX !== originScroll[0] || window.scrollY !== originScroll[1]) {
+        if (restoreOnClose && (window.scrollX !== originScroll[0] || window.scrollY !== originScroll[1])) {
           window.scrollTo({ left: originScroll[0], top: originScroll[1], behavior: 'instant' });
         }
         var cursor = document.querySelector('.site-cursor');
         if (cursor) cursor.classList.remove('is-visible', 'is-gallery-zoom-in', 'is-gallery-zoom-out');
-        if (returnFocus && document.contains(returnFocus)) {
+        if (restoreOnClose && returnFocus && document.contains(returnFocus)) {
           var gallery = returnFocus.closest('[data-case-carousel], [data-mosaic-audit-carousel]');
           var focus = gallery && returnFocus.tabIndex < 0
             ? gallery.querySelector('[aria-hidden="false"] :is([data-case-carousel-zoom], [data-mosaic-audit-zoom])')
             : returnFocus;
           if (focus) focus.focus({ preventScroll: true });
+        }
+        if (historyEntry) {
+          historyEntry.dismiss = null;
+          // Forward may arrive while the closing transition is still running.
+          if (isGalleryHistoryEntry(historyEntry)) historyEntry.reopen();
         }
       }, prefersReducedMotion ? 0 : 200);
     }
@@ -1216,6 +1240,27 @@
         move((key === 2) !== arabic ? 1 : -1, event);
       }
     });
+
+    if (!historyEntry && window.matchMedia('(max-width: 1020px)').matches) {
+      var entry = {
+        id: Date.now() + ':' + Math.random(),
+        url: window.location.href,
+        originScroll: originScroll,
+        returnFocus: returnFocus
+      };
+      try {
+        window.history.pushState({ ...window.history.state, caseStudyLightbox: entry.id }, '');
+        galleryHistory = historyEntry = entry;
+      } catch {
+        // Keep the viewer usable if the browser refuses a history write.
+      }
+    }
+    if (historyEntry) {
+      historyEntry.dismiss = dismiss;
+      historyEntry.reopen = function () {
+        openCaseStudyLightbox(items, index, language, galleryLabel, syncCarousel, pointerType, historyEntry);
+      };
+    }
 
     document.body.appendChild(dialog);
     document.documentElement.classList.add('case-study-lightbox-open');
@@ -2314,7 +2359,19 @@
     if (document.fonts) document.fonts.ready.then(alignInitialSection);
     else alignInitialSection();
   }, { once: true });
-  window.addEventListener('popstate', syncSectionFromLocation);
+  window.addEventListener('popstate', function (event) {
+    if (isGalleryHistoryEntry(galleryHistory, event.state)) {
+      galleryHistory.reopen();
+      return;
+    }
+    if (galleryHistory?.dismiss) {
+      var samePage = window.location.href === galleryHistory.url;
+      galleryHistory.dismiss(samePage);
+      // The URL and reading mode are unchanged. Keep the gallery's scroll position.
+      if (samePage) return;
+    }
+    syncSectionFromLocation();
+  });
   window.addEventListener('hashchange', syncSectionFromLocation);
 
   if ('IntersectionObserver' in window) {
