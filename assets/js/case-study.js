@@ -956,7 +956,7 @@
     return '<span class="case-study-lightbox__zoom-hint"><span class="case-study-lightbox__zoom-hint-content">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + hand +
         '<g transform="translate(24 0) scale(-1 1)">' + hand + '</g></svg>' +
-      '<span>' + (arabic ? 'باعد بين إصبعين للتكبير' : 'Pinch to zoom') + '</span></span></span>';
+      '<span>' + (arabic ? 'استخدم إصبعين للتكبير' : 'Pinch to zoom') + '</span></span></span>';
   }
 
   function isGalleryHistoryEntry(entry, state = window.history.state) {

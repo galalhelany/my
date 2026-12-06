@@ -1214,40 +1214,49 @@ body.case-study-lightbox-open {
   padding-block: max(var(--space-3), env(safe-area-inset-top)) var(--space-3);
   border-block-end: 1px solid var(--color--foreground--10);
 }
-.case-study-lightbox[data-viewer="touch"] .case-study-lightbox__figure { grid-area: 2 / 1 / 3 / -1; }
+.case-study-lightbox[data-viewer="touch"] .case-study-lightbox__figure {
+  --pinch-hint-size: clamp(var(--space-6), 10dvh, calc(var(--space-8) + var(--space-1)));
+  --pinch-hint-gap: clamp(var(--space-4), 9dvh, var(--space-8));
+  grid-area: 2 / 1 / 3 / -1;
+  grid-template-rows: minmax(0, auto) auto;
+  max-block-size: 100%;
+}
 .case-study-lightbox[data-viewer="touch"] .case-study-lightbox__media-button {
   block-size: min(max(145px, calc(100dvh - 230px)), var(--viewer-image-height, 75dvh));
+  max-block-size: 100%;
   cursor: auto;
 }
 .case-study-lightbox[data-viewer="touch"] :is(.case-study-lightbox__name, .case-study-lightbox__exit) { display: none; }
 .case-study-lightbox[data-viewer="touch"] .case-study-lightbox__arrow--previous { grid-area: 3 / 1; justify-self: end; }
 .case-study-lightbox[data-viewer="touch"] .case-study-lightbox__arrow--next { grid-area: 3 / 2; justify-self: start; }
 
-.case-study-lightbox[data-viewer="touch"] .case-study-lightbox__caption { position: relative; }
+.case-study-lightbox[data-viewer="touch"] .case-study-lightbox__caption {
+  position: relative;
+  margin-block-start: calc(var(--pinch-hint-size) + var(--pinch-hint-gap) + var(--space-1));
+}
 
-/* Use the caption's existing top margin without adding a grid row. */
+/* Reserve space independently of the hint's visibility. */
 .case-study-lightbox__zoom-hint {
   position: absolute;
-  inset-block-end: 100%;
+  inset-block-end: calc(100% + var(--pinch-hint-gap));
   left: 50%;
   transform: translateX(-50%);
   inline-size: max-content;
-  block-size: var(--space-3);
-  overflow: clip;
   pointer-events: none;
 }
 .case-study-lightbox__zoom-hint-content {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
-  font-size: min(var(--text-caption), var(--space-3));
+  gap: var(--space-3);
+  font-size: min(var(--text-body), var(--space-4));
+  font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   transition: opacity 240ms ease-out, transform 240ms ease-out;
 }
 .case-study-lightbox__zoom-hint svg {
-  inline-size: var(--space-4);
-  block-size: var(--space-3);
+  inline-size: var(--pinch-hint-size);
+  block-size: var(--pinch-hint-size);
 }
 .case-study-lightbox__pinch-finger {
   animation: case-study-pinch-out 2400ms ease-in-out infinite;
