@@ -27,7 +27,9 @@
     '#principles': 'about',
     '#contact': 'contact'
   };
-  let desktopTheme;
+  const themeColor = document.createElement('meta');
+  themeColor.name = 'theme-color';
+  let paintedTheme;
   let chosen = 'system';
   let themeTimer;
 
@@ -37,46 +39,43 @@
   function readTheme() {
     try {
       const stored = localStorage.getItem(themeKey);
-      chosen = isPaletteValue(stored) ? stored : 'system';
+      chosen = normalizeTheme(stored) ?? 'system';
     } catch {
       // Theme selection still works in memory.
     }
   }
 
-  function isPaletteValue(value) {
-    return typeof value === 'string' && /^(?:[0-9]|1[0-6])$/.test(value);
+  function normalizeTheme(value) {
+    if (typeof value !== 'string' && typeof value !== 'number') return;
+    if (/^(?:0?[0-9]|1[0-6])$/.test(String(value))) return String(Number(value));
   }
 
   function currentTheme() { return chosen === 'system' ? systemTheme() : chosen; }
 
-  function getTheme() {
-    return document.body?.className.match(/\btheme--(\d{2})\b/)?.[1];
-  }
-
-  function setBodyTheme(value) {
-    const theme = String(value).padStart(2, '0');
-    const oldTheme = getTheme();
-    if (oldTheme && theme !== oldTheme) document.body.classList.replace('theme--' + oldTheme, 'theme--' + theme);
-    const slider = document.querySelector('.app-aside .option.theme input');
-    if (slider) slider.value = String(Number(theme));
-  }
-
-  // The boot script runs on desktop too, but the mobile preference owns the body
-  // theme only at compact sizes. Keep the previous desktop selection on resize.
   function syncTheme() {
     const theme = currentTheme();
-    if (root.dataset.mobileTheme !== theme) root.dataset.mobileTheme = theme;
+    const className = value => 'theme--' + value.padStart(2, '0');
+    const previous = root.dataset.mobileTheme;
+    if (previous !== theme) {
+      if (previous !== undefined) root.classList.remove(className(previous));
+      root.classList.add(className(theme));
+      root.dataset.mobileTheme = theme;
+    }
+
     const body = document.body;
     if (!body) return;
-    if (compact.matches) {
-      if (!body.hasAttribute('data-mobile-theme-ready')) {
-        desktopTheme = document.readyState === 'loading' ? systemTheme() : getTheme();
-        body.setAttribute('data-mobile-theme-ready', '');
-      }
-      setBodyTheme(theme);
-    } else if (body.hasAttribute('data-mobile-theme-ready')) {
-      body.removeAttribute('data-mobile-theme-ready');
-      setBodyTheme(desktopTheme ?? systemTheme());
+    const bodyTheme = [...body.classList].find(name => /^theme--\d{2}$/.test(name));
+    if (bodyTheme !== className(theme)) {
+      if (bodyTheme) body.classList.remove(bodyTheme);
+      body.classList.add(className(theme));
+    }
+
+    const slider = document.querySelector('aside.app-aside .option.theme input');
+    if (slider) slider.value = theme;
+    if (paintedTheme !== theme) {
+      themeColor.content = getComputedStyle(root).getPropertyValue('--color--background--100').trim();
+      if (!themeColor.isConnected) document.head.append(themeColor);
+      paintedTheme = theme;
     }
   }
 
@@ -147,7 +146,8 @@
   syncRoute();
   window.addEventListener('mobile-portfolio-body', syncTheme, { once: true });
   window.addEventListener('mobile-portfolio-theme', event => {
-    if (compact.matches && isPaletteValue(event.detail)) selectTheme(event.detail, true);
+    const theme = normalizeTheme(event.detail);
+    if (theme !== undefined) selectTheme(theme, true);
   });
   window.addEventListener('mobile-portfolio-navigate', syncRoute);
   window.addEventListener('hashchange', () => {
@@ -158,13 +158,6 @@
   window.addEventListener('DOMContentLoaded', () => {
     syncTheme();
     loadApp();
-    new MutationObserver(() => {
-      if (!compact.matches) return;
-      const theme = getTheme();
-      if (!theme || Number(theme) === Number(currentTheme())) return;
-      const value = String(Number(theme));
-      if (isPaletteValue(value)) selectTheme(value);
-    }).observe(document.body, { attributeFilter: ['class'] });
   }, { once: true });
 
   compact.addEventListener('change', () => {

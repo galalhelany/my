@@ -941,6 +941,23 @@
   }
 
   var galleryHistory;
+  var zoomHintDismissed = false;
+  var zoomHintKey = 'portfolio-gallery-zoom-hint-dismissed';
+
+  function shouldShowZoomHint() {
+    if (zoomHintDismissed) return false;
+    try { return window.sessionStorage.getItem(zoomHintKey) !== 'true'; }
+    catch { return true; }
+  }
+
+  function galleryZoomHint(arabic) {
+    var finger = '<path d="M11 20l-4.8-4.8a1.4 1.4 0 0 1 2-2l.8.8L5.2 9a1.4 1.4 0 0 1 2.2-1.7L11 12M6 3H3v3"/>';
+    var hand = '<g class="case-study-lightbox__pinch-finger">' + finger + '</g>';
+    return '<span class="case-study-lightbox__zoom-hint"><span class="case-study-lightbox__zoom-hint-content">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + hand +
+        '<g transform="translate(24 0) scale(-1 1)">' + hand + '</g></svg>' +
+      '<span>' + (arabic ? 'باعد بين إصبعين للتكبير' : 'Pinch to zoom') + '</span></span></span>';
+  }
 
   function isGalleryHistoryEntry(entry, state = window.history.state) {
     return entry && window.location.href === entry.url && state?.caseStudyLightbox === entry.id;
@@ -974,6 +991,7 @@
       '<figure class="case-study-lightbox__figure"><button type="button" class="case-study-lightbox__media-button" data-case-lightbox-media aria-pressed="false">' +
         '<img class="case-study-lightbox__image" decoding="async" draggable="false"></button>' +
         '<figcaption class="case-study-lightbox__caption"><span class="case-study-lightbox__name"></span>' +
+        (touchViewer && shouldShowZoomHint() ? galleryZoomHint(arabic) : '') +
         '<span class="case-study-lightbox__counter" aria-hidden="true"><span><span data-case-lightbox-current></span></span><span>/</span><span data-case-lightbox-total></span></span>' +
         '<button type="button" class="case-study-lightbox__exit"></button></figcaption></figure>' +
       '<button type="button" class="case-study-lightbox__arrow case-study-lightbox__arrow--next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>' +
@@ -1131,6 +1149,17 @@
         center: { x: (points[0].x + points[1].x) / 2, y: (points[0].y + points[1].y) / 2 },
         distance: Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y)
       };
+    }
+
+    var zoomHint = dialog.querySelector('.case-study-lightbox__zoom-hint');
+    if (zoomHint) {
+      media.addEventListener('case-study:zoom-change', function dismissZoomHint() {
+        if (!media.classList.contains('is-zoomed')) return;
+        media.removeEventListener('case-study:zoom-change', dismissZoomHint);
+        zoomHintDismissed = true;
+        try { window.sessionStorage.setItem(zoomHintKey, 'true'); } catch { /* Keep the in-page dismissal. */ }
+        zoomHint.setAttribute('aria-hidden', 'true');
+      });
     }
 
     media.addEventListener('pointerdown', function (event) {
@@ -1867,26 +1896,8 @@
     window.addEventListener('mobile-reading-line-height', event => apply(event.detail, true));
   }
 
-  function removeThemeClasses() {
-    Array.from(body.classList).forEach(function (className) {
-      if (className.indexOf('theme--') === 0) {
-        body.classList.remove(className);
-      }
-    });
-  }
-
   function applyTheme(value) {
-    var themeValue = String(value).padStart(2, '0');
-    removeThemeClasses();
-    body.classList.add('theme--' + themeValue);
-    if (themeSlider) {
-      themeSlider.value = Number(value);
-    }
-  }
-
-  // Match the homepage's automatic dark-mode choice on first load.
-  if (!body.hasAttribute('data-mobile-theme-ready')) {
-    applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 0 : 16);
+    window.dispatchEvent(new CustomEvent('mobile-portfolio-theme', { detail: value }));
   }
 
   if (themeSlider) {

@@ -1223,7 +1223,50 @@ body.case-study-lightbox-open {
 .case-study-lightbox[data-viewer="touch"] .case-study-lightbox__arrow--previous { grid-area: 3 / 1; justify-self: end; }
 .case-study-lightbox[data-viewer="touch"] .case-study-lightbox__arrow--next { grid-area: 3 / 2; justify-self: start; }
 
+.case-study-lightbox[data-viewer="touch"] .case-study-lightbox__caption { position: relative; }
+
+/* Use the caption's existing top margin without adding a grid row. */
+.case-study-lightbox__zoom-hint {
+  position: absolute;
+  inset-block-end: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  inline-size: max-content;
+  block-size: var(--space-3);
+  overflow: clip;
+  pointer-events: none;
+}
+.case-study-lightbox__zoom-hint-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: min(var(--text-caption), var(--space-3));
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity 240ms ease-out, transform 240ms ease-out;
+}
+.case-study-lightbox__zoom-hint svg {
+  inline-size: var(--space-4);
+  block-size: var(--space-3);
+}
+.case-study-lightbox__pinch-finger {
+  animation: case-study-pinch-out 2400ms ease-in-out infinite;
+}
+.case-study-lightbox__zoom-hint[aria-hidden="true"] .case-study-lightbox__zoom-hint-content {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--space-1)));
+}
+.case-study-lightbox__zoom-hint[aria-hidden="true"] .case-study-lightbox__pinch-finger {
+  animation-play-state: paused;
+}
+@keyframes case-study-pinch-out {
+  0%, 85%, 100% { transform: translate(0, 0); }
+  40%, 55% { transform: translate(-1.5px, -1.5px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .case-study-lightbox__pinch-finger { animation: none; }
+  .case-study-lightbox__zoom-hint-content { transition: none; }
   .case-study-lightbox,
   .case-study-lightbox__image,
   .case-study-lightbox button { transition: none; }

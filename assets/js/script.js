@@ -59,7 +59,7 @@ var mobileNavCloseTimer;
   }, { once: true });
 }());
 
-function setLanguage(lang) {
+function setLanguage() {
 
 const currentPage = window.location.pathname.split("/").pop();
 
@@ -72,11 +72,8 @@ if (currentPage === "index.html" || currentPage === "") {
   // ... (rest of code above)
 }
 
-// Load saved language on page load
-window.onload = function() {
-  const savedLang = localStorage.getItem('language') || 'en';
-  setLanguage(savedLang);
-};
+// Mark the language for the current page.
+window.addEventListener('load', setLanguage);
 
 $(document).ready(function() {
   // console.log('ready!');
@@ -450,15 +447,6 @@ $(document).ready(function() {
     });
   });
 
-  // Detect if user prefers dark mode and make it dark
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    if ( !$('body').is('[data-mobile-theme-ready]') && $('body').hasClass('theme--16') ){
-         appThemeRemoveAll();
-         $('body').addClass('theme--00');
-         $('.app-aside .slider').val(0);
-    }
-  }
-
   // Auto hide the cover on load, skipping the splash in reduced motion.
   function hideAppCover() {
     $('body').removeClass('cover--is--visible');
@@ -638,20 +626,8 @@ $(document).ready(function() {
   });
 
   // Theme slider
-  $('.app-aside .slider').on('input', function() {
-    var sliderValue = $(this).val();
-
-    // put in a leading zero
-    if ( sliderValue < 10 ){
-      sliderValue = 0 + sliderValue;
-    }
-    // console.log(sliderValue);
-
-    // detect and remove class names that start with 'theme--'
-    appThemeRemoveAll();
-
-    // add new class name
-    $('body').addClass('theme--' + sliderValue);
+  $('.app-aside .option.theme .slider').on('input', function() {
+    selectPortfolioTheme(this.value);
   });
 
   // Grid overlay
@@ -1142,114 +1118,17 @@ function closeMobileNav() {
   removeTransitioningClassDelay();
 }
 
-// detect and remove class names that start with 'theme--'
-function appThemeRemoveAll() {
-  $('body').removeClass(function (index, themeClassName) {
-    return (themeClassName.match (/(^|\s)theme--\S+/g) || []).join(' ');
-  });
+function selectPortfolioTheme(value) {
+  window.dispatchEvent(new CustomEvent('mobile-portfolio-theme', { detail: value }));
 }
 
-// Toggle between black and white themes
 function appTheme() {
-  if ( $('body').hasClass('theme--00') ){
-    appThemeRemoveAll();
-    $('body').addClass('theme--16');
-    $('.app-aside .slider').val(16);
-  }
-  else {
-       appThemeRemoveAll();
-       $('body').addClass('theme--00');
-       $('.app-aside .slider').val(0);
-  }
+  selectPortfolioTheme(document.documentElement.dataset.mobileTheme === '0' ? 16 : 0);
 }
 
-// Cycle through all themes
 function appThemeSpectrum() {
-  if ( $('body').hasClass('theme--16') ){
-       appThemeRemoveAll();
-       $('body').addClass('theme--15');
-       $('.app-aside .slider').val(15);
-  }
-  else if ( $('body').hasClass('theme--15') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--14');
-            $('.app-aside .slider').val(14);
-  }
-  else if ( $('body').hasClass('theme--14') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--13');
-            $('.app-aside .slider').val(13);
-  }
-  else if ( $('body').hasClass('theme--13') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--12');
-            $('.app-aside .slider').val(12);
-  }
-  else if ( $('body').hasClass('theme--12') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--11');
-            $('.app-aside .slider').val(11);
-  }
-  else if ( $('body').hasClass('theme--11') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--10');
-            $('.app-aside .slider').val(10);
-  }
-  else if ( $('body').hasClass('theme--10') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--09');
-            $('.app-aside .slider').val(9);
-  }
-  else if ( $('body').hasClass('theme--09') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--08');
-            $('.app-aside .slider').val(8);
-  }
-  else if ( $('body').hasClass('theme--08') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--07');
-            $('.app-aside .slider').val(7);
-  }
-  else if ( $('body').hasClass('theme--07') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--06');
-            $('.app-aside .slider').val(6);
-  }
-  else if ( $('body').hasClass('theme--06') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--05');
-            $('.app-aside .slider').val(5);
-  }
-  else if ( $('body').hasClass('theme--05') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--04');
-            $('.app-aside .slider').val(4);
-  }
-  else if ( $('body').hasClass('theme--04') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--03');
-            $('.app-aside .slider').val(3);
-  }
-  else if ( $('body').hasClass('theme--03') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--02');
-            $('.app-aside .slider').val(2);
-  }
-  else if ( $('body').hasClass('theme--02') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--01');
-            $('.app-aside .slider').val(1);
-  }
-  else if ( $('body').hasClass('theme--01') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--00');
-            $('.app-aside .slider').val(0);
-  }
-  else if ( $('body').hasClass('theme--00') ){
-            appThemeRemoveAll();
-            $('body').addClass('theme--16');
-            $('.app-aside .slider').val(16);
-  }
+  var current = Number(document.documentElement.dataset.mobileTheme);
+  selectPortfolioTheme(current > 0 ? current - 1 : 16);
 }
 
 // Grid overlay

@@ -13,6 +13,10 @@
   --mono-dark-muted: #a3a3a3;
 }
 
+html[data-mobile-page] {
+  background-color: var(--color--background--100);
+}
+
 body {
   /* Opaque text roles target normal text on the solid theme background.
    * Image/tinted component surfaces and legacy opacity consumers need Stage B.
@@ -23,7 +27,7 @@ body {
   --color-graphic-primary: var(--color-text-primary);
   --color-text-strong: var(--color--foreground--100);
 }
-body.theme--16 {
+:is(html, body).theme--16 {
   --color-text-primary: var(--mono-light-ink);
   --color-text-strong: var(--mono-light-ink);
   /* Keep graphics and focus rings at their existing black. */
@@ -43,7 +47,7 @@ body.theme--16 {
   --color--background--100: var(--mono-light-paper);
   --color--background--0:   rgb(255 255 255 / 0);
 }
-body.theme--15 {
+:is(html, body).theme--15 {
   --color-text-primary: #12191a;
   --color-text-secondary: #465152;
   --color-text-muted: #596465;
@@ -59,7 +63,7 @@ body.theme--15 {
   --color--background--100: rgb(242 251 253 / 1);
   --color--background--0:   rgb(242 251 253 / 0);
 }
-body.theme--14 {
+:is(html, body).theme--14 {
   --color-text-primary: #1e282a;
   --color-text-secondary: #414e51;
   --color-text-muted: #515e61;
@@ -75,7 +79,7 @@ body.theme--14 {
   --color--background--100: rgb(222 235 238 / 1);
   --color--background--0:   rgb(222 235 238 / 0);
 }
-body.theme--13 {
+:is(html, body).theme--13 {
   --color-text-primary: #263631;
   --color-text-secondary: #3d5049;
   --color-text-muted: #4b5c55;
@@ -91,7 +95,7 @@ body.theme--13 {
   --color--background--100: rgb(213 227 222 / 1);
   --color--background--0:   rgb(213 227 222 / 0);
 }
-body.theme--12 {
+:is(html, body).theme--12 {
   --color-text-primary: #3b4236;
   --color-text-secondary: #454e3f;
   --color-text-muted: #4d5546;
@@ -107,7 +111,7 @@ body.theme--12 {
   --color--background--100: rgb(209 218 203 / 1);
   --color--background--0:   rgb(209 218 203 / 0);
 }
-body.theme--11 {
+:is(html, body).theme--11 {
   --color-text-primary: #514e38;
   --color-text-secondary: #54513a;
   --color-text-muted: #57543c;
@@ -123,7 +127,7 @@ body.theme--11 {
   --color--background--100: rgb(213 209 183 / 1);
   --color--background--0:   rgb(213 209 183 / 0);
 }
-body.theme--10 {
+:is(html, body).theme--10 {
   --color-text-primary: #774e34;
   --color-text-secondary: #7c5035;
   --color-text-muted: #815338;
@@ -139,7 +143,7 @@ body.theme--10 {
   --color--background--100: rgb(243 230 207 / 1);
   --color--background--0:   rgb(243 230 207 / 0);
 }
-body.theme--09 {
+:is(html, body).theme--09 {
   /* Keep the orange foreground for artwork; readable text uses burnt orange. */
   --color-text-primary: #7f2c09;
   --color-text-secondary: #8a320d;
@@ -157,7 +161,7 @@ body.theme--09 {
   --color--background--0:   rgb(255 210 180 / 0);
 }
 /* Mid point is theme--08 */
-body.theme--08 {
+:is(html, body).theme--08 {
   /* Cream cannot meet normal-text contrast on this saturated orange surface. */
   --color-text-primary: #140900;
   --color-text-secondary: #1c0c02;
@@ -174,7 +178,7 @@ body.theme--08 {
   --color--background--100: rgb(233 79 14 / 1);
   --color--background--0:   rgb(233 79 14 / 0);
 }
-body.theme--07 {
+:is(html, body).theme--07 {
   /* The original cream is close to the contrast floor: do not dim text roles. */
   --color-text-primary: #f3d8b8;
   --color-text-secondary: #f3d8b8;
@@ -191,7 +195,7 @@ body.theme--07 {
   --color--background--100: rgb(157 68 51 / 1);
   --color--background--0:   rgb(157 68 51 / 0);
 }
-body.theme--06 {
+:is(html, body).theme--06 {
   --color-text-primary: #f2c3a4;
   --color-text-secondary: #efc0a1;
   --color-text-muted: #ecbd9e;
@@ -207,7 +211,7 @@ body.theme--06 {
   --color--background--100: rgb(119 58 53 / 1);
   --color--background--0:   rgb(119 58 53 / 0);
 }
-body.theme--05 {
+:is(html, body).theme--05 {
   --color-text-primary: #ffb1b1;
   --color-text-secondary: #fcaeae;
   --color-text-muted: #f9abab;
@@ -223,7 +227,7 @@ body.theme--05 {
   --color--background--100: rgb(84 60 89 / 1);
   --color--background--0:   rgb(84 60 89 / 0);
 }
-body.theme--04 {
+:is(html, body).theme--04 {
   --color-text-primary: #f8a6d3;
   --color-text-secondary: #f0a2cc;
   --color-text-muted: #e99ec6;
@@ -239,7 +243,7 @@ body.theme--04 {
   --color--background--100: rgb(64 54 79 / 1);
   --color--background--0:   rgb(64 54 79 / 0);
 }
-body.theme--03 {
+:is(html, body).theme--03 {
   --color-text-primary: #cfbcec;
   --color-text-secondary: #c2b0dd;
   --color-text-muted: #b7a5d2;
@@ -255,7 +259,7 @@ body.theme--03 {
   --color--background--100: rgb(46 50 72 / 1);
   --color--background--0:   rgb(46 50 72 / 0);
 }
-body.theme--02 {
+:is(html, body).theme--02 {
   --color-text-primary: #b7d4f5;
   --color-text-secondary: #a4bedc;
   --color-text-muted: #96afcb;
@@ -271,7 +275,7 @@ body.theme--02 {
   --color--background--100: rgb(24 41 56 / 1);
   --color--background--0:   rgb(24 41 56 / 0);
 }
-body.theme--01 {
+:is(html, body).theme--01 {
   --color-text-primary: #c3ebf1;
   --color-text-secondary: #abcfd4;
   --color-text-muted: #97b8bd;
@@ -287,7 +291,7 @@ body.theme--01 {
   --color--background--100: rgb(5 26 28 / 1);
   --color--background--0:   rgb(5 26 28 / 0);
 }
-body.theme--00 {
+:is(html, body).theme--00 {
   --color-text-primary: var(--mono-light-paper);
   --color-text-secondary: var(--mono-dark-secondary);
   --color-text-muted: var(--mono-dark-muted);
