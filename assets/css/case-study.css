@@ -1478,28 +1478,86 @@ body.case-study-lightbox-open {
   max-width: none;
 }
 
-.section.contact.case-study-closing-cta .case-study-footer .actions {
-  grid-column: 1 / 3;
-  grid-row: 1;
-  width: 100%;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas:
-    "email linkedin"
-    "behance colophon";
-  gap: 18px clamp(36px, 8vw, 132px);
-  align-items: baseline;
+@media (width > 1020px) {
+  .case-study-footer {
+    container-type: inline-size;
+  }
+  .section.contact.case-study-closing-cta .case-study-footer .text {
+    /* Equal outer tracks center the credit until a side needs more room. */
+    --model-size: 42px;
+    --model-gap: 8px;
+    --group-gap: 12px;
+    --models-width: calc(5 * var(--model-size) + 4 * var(--model-gap));
+    grid-template-columns: minmax(max-content, 1fr) max-content minmax(max-content, 1fr);
+    column-gap: var(--group-gap);
+  }
+  .section.contact.case-study-closing-cta .case-study-footer .actions {
+    display: contents;
+  }
+  .section.contact.case-study-closing-cta .case-study-footer :is(.case-study-footer__email, .colophon) {
+    align-content: center;
+    min-block-size: var(--model-size);
+    grid-row: 1;
+    font-size: min(var(--text-body), calc((100cqi - var(--models-width) - 2 * var(--group-gap)) / 32));
+  }
+  .section.contact.case-study-closing-cta .case-study-footer .actions a {
+    font-size: inherit;
+  }
+  .section.contact.case-study-closing-cta .case-study-footer .case-study-footer__email {
+    line-height: var(--leading-body);
+    grid-column: 1;
+    justify-self: start;
+  }
+  .case-study-footer__colophon {
+    grid-column: 2;
+  }
+  /* The open Reading Settings panel can leave less than 700px for the footer. */
+  @container (width < 700px) {
+    .section.contact.case-study-closing-cta .case-study-footer .text {
+      --model-size: clamp(24px, 6cqi, 42px);
+      --model-gap: 2px;
+      --group-gap: 6px;
+    }
+    .case-study-footer .ai-summary__models { gap: var(--model-gap); }
+    .case-study-footer .ai-summary__models .ai-summary__link {
+      width: var(--model-size);
+      height: var(--model-size);
+      flex-basis: var(--model-size);
+    }
+  }
+  .section.contact.case-study-closing-cta .case-study-footer .ai-summary :is(.ai-summary__hint, .ai-summary__feedback) {
+    inset-inline: auto 0;
+  }
 }
 
-.case-study-footer__email { grid-area: email; }
-.case-study-footer__linkedin { grid-area: linkedin; }
-.case-study-footer__behance { grid-area: behance; }
-.case-study-footer__colophon { grid-area: colophon; }
+@media (max-width: 1020px) {
+  .section.contact.case-study-closing-cta .case-study-footer .actions {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    width: 100%;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "email linkedin"
+      "behance colophon";
+    gap: 18px clamp(36px, 8vw, 132px);
+    align-items: baseline;
+  }
+
+  .section.contact.case-study-closing-cta .case-study-footer .actions a,
+  .section.contact.case-study-closing-cta .case-study-footer .colophon {
+    font-size: var(--text-body);
+  }
+  .case-study-footer__desktop-summary { display: none; }
+  .case-study-footer__email { grid-area: email; }
+  .case-study-footer__linkedin { grid-area: linkedin; }
+  .case-study-footer__behance { grid-area: behance; }
+  .case-study-footer__colophon { grid-area: colophon; }
+}
 
 .section.contact.case-study-closing-cta .case-study-footer .actions a,
 .section.contact.case-study-closing-cta .case-study-footer .colophon {
-  font-size: var(--text-body);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
 }
@@ -1560,140 +1618,6 @@ body.case-study-lightbox-open {
 .case-study-page [tabindex="0"]:focus-visible {
   outline: 2px solid var(--color--foreground--100);
   outline-offset: 4px;
-}
-
-.case-study-page .app-aside .option.grid {
-  align-items: center;
-  color: inherit;
-  border: 0;
-  text-decoration: none;
-}
-
-.case-study-language-label {
-  font-size: var(--text-label);
-  font-weight: 500;
-  letter-spacing: var(--tracking-body);
-  text-transform: uppercase;
-  line-height: var(--leading-label);
-}
-
-/* The five-step text-size control mirrors the existing theme slider. */
-.case-study-page .app-aside .option.text-size {
-  position: relative;
-  transition: height 0.3s ease 0.3s;
-}
-
-.case-study-page .app-aside .option.text-size .icon-container {
-  position: absolute;
-  bottom: 0;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: bottom 0.3s ease-in-out;
-}
-
-.case-study-page .app-aside .option.text-size .slider-container {
-  width: 48px;
-  height: 48px;
-  border-radius: 24px;
-  transform: rotate(-90deg);
-  transform-origin: top left;
-  position: absolute;
-  bottom: -48px;
-  pointer-events: none;
-  transition: width 0.3s ease 0.3s;
-}
-
-.case-study-page .app-aside .option.text-size .dots {
-  position: absolute;
-  width: 100%;
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-}
-
-.case-study-page .app-aside .option.text-size .dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 2px;
-  background-color: var(--color--foreground--25);
-  transform: translateX(-16px);
-  opacity: 0;
-  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
-}
-
-.case-study-page .app-aside .option.text-size .slider {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  position: absolute;
-  width: 100%;
-  height: 48px;
-  outline: none;
-  background-color: var(--color--background--0);
-  cursor: pointer;
-}
-
-.case-study-page .app-aside .option.text-size .slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: 24px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.case-study-page .app-aside .option.text-size .slider::-moz-range-thumb {
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: 24px;
-  background: transparent;
-  box-shadow: none;
-  cursor: pointer;
-}
-
-body.text-size-slider--is--visible .app-aside .option.text-size {
-  height: 128px;
-  transition: height 0.3s ease;
-}
-
-body.text-size-slider--is--visible .app-aside .option.text-size .slider-container {
-  width: 128px;
-  pointer-events: auto;
-  transition: width 0.3s ease;
-}
-
-body.text-size-slider--is--visible .app-aside .option.text-size .dot {
-  opacity: 1;
-  transform: none;
-}
-
-body.text-size-slider--is--visible.text-size--00 .app-aside .option.text-size .icon-container { bottom: 0; }
-body.text-size-slider--is--visible.text-size--01 .app-aside .option.text-size .icon-container { bottom: 20px; }
-body.text-size-slider--is--visible.text-size--02 .app-aside .option.text-size .icon-container { bottom: 40px; }
-body.text-size-slider--is--visible.text-size--03 .app-aside .option.text-size .icon-container { bottom: 60px; }
-body.text-size-slider--is--visible.text-size--04 .app-aside .option.text-size .icon-container { bottom: 80px; }
-
-body.text-size--00 .app-aside .option.text-size .icon-container { transition-delay: 0.08s; }
-body.text-size--01 .app-aside .option.text-size .icon-container { transition-delay: 0.06s; }
-body.text-size--02 .app-aside .option.text-size .icon-container { transition-delay: 0.04s; }
-body.text-size--03 .app-aside .option.text-size .icon-container { transition-delay: 0.02s; }
-body.text-size--04 .app-aside .option.text-size .icon-container { transition-delay: 0s; }
-
-[dir="rtl"] .case-study-page .app-aside .option.text-size .slider-container {
-  right: 0;
-  left: auto;
-  transform: rotate(90deg);
-  transform-origin: top right;
-}
-
-[dir="rtl"] .case-study-language-label {
-  font-family: sans-serif;
 }
 
 @media (max-width: 1020px) {

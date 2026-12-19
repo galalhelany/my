@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamdan Awards · Product Motion V3</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#a2aaa8;--gold:#e5c28c;--line:#353c3b}
+body{margin:0;background:#111515;color:#f5f6f2;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:min(92vw,1170px,calc(101vh + 200px));margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:26px 0}
+header,.transport,.switch,.choices,.body{display:flex;align-items:center}
+header{justify-content:space-between;gap:15px;flex-wrap:wrap}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.043em;margin:0;font-weight:580}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 7px}
+.eyebrow:before{content:"";height:1px;width:24px;background:currentColor}
+button,input{cursor:pointer;accent-color:var(--gold);font:inherit}
+button{color:inherit;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.choices{gap:12px;flex-wrap:wrap}.switch{border:1px solid var(--line);padding:3px;border-radius:10px}
+.switch button{border-radius:7px;min-height:32px;padding:0 14px;font-size:13px;font-weight:500;color:var(--muted)}
+.switch [aria-pressed=true]{color:white;background:#323938}
+.body{gap:clamp(20px,3vw,46px)}
+.frame{flex:1;min-width:0;display:grid;place-items:center;aspect-ratio:1487/1108;background:#0b0e0e;border-radius:8px;overflow:hidden}
+#art{width:100%;aspect-ratio:1487/1108;position:relative;overflow:hidden}
+#art.compact{width:79.4%;aspect-ratio:427/400}
+#art>span{display:block;width:100%;height:100%;position:absolute;inset:0}
+.transport{gap:12px}
+#toggle{width:98px;background:#f1f3ef;color:#171c1b;font-weight:600;border-radius:25px;padding:0 12px;font-size:14px}
+.round{width:42px;border-radius:99px;color:#cfdbd9;flex:none}
+.round:hover{background:#374143}
+#loop[aria-pressed=true]{color:var(--gold);background:#33312b}
+output{color:#d8e0de;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+#time{width:100%;min-width:45px;margin:0;height:36px;appearance:none;background:linear-gradient(to right,var(--gold) var(--p,0%),#3a4241 var(--p,0%)) 0 center/100% 4px no-repeat}
+#time::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:100%;background:#ffdfab}
+.beats{width:clamp(208px,22vw,265px)}
+.beats button{position:relative;display:grid;width:100%;gap:3px;justify-content:stretch;color:var(--muted);font-size:clamp(15px,1.42vw,19px);text-align:start;font-weight:520;letter-spacing:-.015em;padding:clamp(12px,1.7vh,24px) 2px;border-top:1px solid var(--line)}
+.beats small{font-size:13px;font-weight:400;letter-spacing:0;color:#9da7a4}
+.beats span{color:#929d99;font-size:11px;letter-spacing:.07em;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.beats [aria-current=true],.beats button:hover,.beats [aria-current=true] span{color:var(--gold)}
+.beats [aria-current=true]{border-color:var(--gold)}
+.beats[lang=ar] button{letter-spacing:0}
+@media(max-width:800px){
+ .choices{gap:6px}.switch button{padding:0 10px}main{gap:16px;width:92vw;padding:20px 0}
+ header{gap:14px}.body{display:contents}.frame{width:100%;flex:none;aspect-ratio:auto}
+ #art.compact{width:min(100%,52vh)}
+ .transport{gap:5px}#toggle{width:76px;font-size:13px}.round{width:34px}
+ .beats{order:5;display:grid;grid-template-columns:1fr 1fr;width:100%;column-gap:18px}
+ .beats button{font-size:14px;padding-block:10px}.beats small{font-size:12px}
+ output{font-size:11px}
+}
+</style>
+<main>
+<header>
+ <div><p class="eyebrow">Product motion　 /　 V3</p><h1>Hamdan Awards</h1></div>
+ <div class="choices"><div class="switch" aria-label="Chapter language" role="group">
+ <button id="en" aria-label="English chapters" aria-pressed="true">EN</button>
+ <button id="ar" aria-label="Arabic chapters" aria-pressed="false" lang="ar">عربي</button>
+ </div><div class="switch" aria-label="Composition" role="group">
+ <button id="desktop" aria-pressed="true">Desktop</button><button id="phone" aria-pressed="false">Mobile</button>
+ </div></div>
+</header>
+<div class="body">
+ <div class="frame"><div id="art" role="img" aria-label="A MacBook displaying Hamdan award discovery, applicant submission, committee scoring and central administration"></div></div>
+ <nav class="beats" aria-label="Chapters">
+ <button data-t="0"><span>01　 00.00</span>Public website<small>Discover the student award</small></button>
+ <button data-t="4770"><span>02　 04.77</span>Applicant portal<small>Attach evidence and submit</small></button>
+ <button data-t="9670"><span>03　 09.67</span>Committee evaluation<small>Inspect the scoring criteria</small></button>
+ <button data-t="14570"><span>04　 14.57</span>Administration<small>Find and review a request</small></button>
+ </nav>
+</div>
+<div class="transport">
+ <button id="toggle" disabled>Play</button>
+ <button class="round" id="restart" title="Replay from start" aria-label="Replay from start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></svg></button>
+ <input id="time" type="range" min="0" max="20000" step="1" value="0" aria-label="Animation time">
+ <output aria-live="off" for="time" id="stamp">0.00 / 20.00</output>
+ <button class="round" id="loop" aria-label="Loop playback" title="Loop playback" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 12v-2a4 4 0 014-4h14M7 22l-4-4 4-4m14-2v2a4 4 0 01-4 4H3"/></svg></button>
+</div>
+</main>
+<script type="module">
+__LIB__
+const files=__FILES__;
+__MODULES__
+const $=id=>document.getElementById(id);
+const art=$('art'), toggle=$('toggle'), scrub=$('time'), buttons=[...document.querySelectorAll('[data-t]')];
+const clock=new AbortController();
+let scene,current=0,playing=false,raf=0,start=0,key=0,looping=false;
+function paint(t) {
+ current=Math.min(duration,Math.max(0,t));
+ scene?.seek(current);
+ scrub.value=String(current);
+ scrub.style.setProperty('--p',current/duration*100+'%');
+ $('stamp').textContent=(current/1000).toFixed(2)+' / 20.00';
+ scrub.setAttribute('aria-valuetext',(current/1000).toFixed(2)+' seconds');
+ for (let i=0;i<buttons.length;i++){
+  const button=buttons[i];
+  const active=current>=19440?i===0:+button.dataset.t<=current&&(!buttons[i+1]||+buttons[i+1].dataset.t>current);
+  if(button.getAttribute('aria-current')!==String(active))button.setAttribute('aria-current',String(active));
+ }
+ if(!playing)toggle.textContent=current>=duration?'Replay':current?'Resume':'Play';
+}
+function pause(){playing=false;cancelAnimationFrame(raf);paint(current)}
+function tick(t){
+ if(!playing)return;
+ if(looping&&t-start>=duration)start+=duration;
+ paint(t-start);
+ if(current>=duration)pause();else raf=requestAnimationFrame(tick)
+}
+function play(){
+ if(!scene||playing)return;
+ if(current>=duration)paint(0);
+ start=performance.now()-current;playing=true;toggle.textContent='Pause';raf=requestAnimationFrame(tick)
+}
+async function compose(compact){
+ const id=++key,resume=playing;
+ pause();toggle.disabled=true;
+ const parent=document.createElement('span');
+ const next=await create(parent.attachShadow({mode:'open'}),{signal:clock.signal,compact});
+ if(id!==key){next.destroy();return}
+ scene?.destroy();scene=next;
+ art.classList.toggle('compact',compact);art.replaceChildren(parent);
+ $('desktop').setAttribute('aria-pressed',String(!compact));$('phone').setAttribute('aria-pressed',String(compact));
+ paint(current);toggle.disabled=false;
+ if(resume)play()
+}
+const labels={
+ en:buttons.map(b=>[b.childNodes[1].data,b.lastChild.textContent]),
+ ar:[['الموقع الإلكتروني','اكتشاف جائزة الطالب المتميز'],['منصة التقديم','إرفاق الأدلة وتقديم الطلب'],['تقييم اللجان','مراجعة معايير التقييم'],['الإدارة المركزية','البحث عن طلب وعرض تفاصيله']]
+};
+function captions(lang){
+ const nav=buttons[0].parentNode;
+ nav.lang=lang;nav.dir=lang==='ar'?'rtl':'ltr';
+ for(const id of ['en','ar']) $(id).setAttribute('aria-pressed',String(id===lang));
+ buttons.forEach((b,i)=>{b.firstChild.dir='ltr';b.childNodes[1].data=labels[lang][i][0];b.lastChild.textContent=labels[lang][i][1]});
+}
+$('en').onclick=()=>captions('en');$('ar').onclick=()=>captions('ar');
+$('phone').onclick=()=>compose(true);$('desktop').onclick=()=>compose(false);
+toggle.onclick=()=>playing?pause():play();
+$('restart').onclick=()=>{pause();paint(0);play()};
+$('loop').onclick=()=>{$('loop').setAttribute('aria-pressed',String(looping=!looping))};
+scrub.oninput=()=>{const t=+scrub.value;pause();paint(t)};
+scrub.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();pause();paint(current+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?1000:250));
+};
+for(const button of buttons)button.onclick=()=>{pause();paint(+button.dataset.t)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pause();if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle.click()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const visible=new IntersectionObserver(([e])=>{if(!e.isIntersecting)pause()});visible.observe(art);
+window.addEventListener('pagehide',e=>{pause();if(!e.persisted){visible.disconnect();clock.abort();scene?.destroy()}});
+await compose(matchMedia('(max-width:690px)').matches);
+</script>
+</html>

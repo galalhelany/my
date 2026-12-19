@@ -39,23 +39,27 @@
     const hints = new Map();
     if (!hintTemplate) return { hints };
 
-    const statuses = new Map();
-    for (const card of document.querySelectorAll('#projects .project-card')) {
-      const status = card.querySelector('span.project-card__action');
-      if (!status || card.querySelector('a.project-card__action--case[href]')) continue;
-      statuses.set(card.querySelector('.project-card__name').textContent.trim(), status.textContent.trim());
-    }
+    const sourceCards = new Map([...document.querySelectorAll('#projects .project-card')].map(card => [
+      card.querySelector('.project-card__name').textContent.trim(), card
+    ]));
 
-    workProjects.forEach((project, index) => {
-      const status = statuses.get(project.querySelector('h3').textContent.trim());
+    const cards = workProjects.map(project => ({
+      project,
+      source: sourceCards.get(project.querySelector('h3').textContent.trim()),
+      copy: project.querySelector('.mp-card-copy')
+    }));
 
-      if (status) {
+    cards.forEach(({ project, source, copy }, index) => {
+      const status = source?.querySelector('span.project-card__action');
+
+      if (status && !source.querySelector('a.project-card__action--case[href]')) {
+        const label = status.textContent.trim();
         const text = document.createElement('p');
         text.className = 'mp-work-status';
         const type = document.createElement('span');
         type.className = 'mp-work-status-type';
-        const ending = /(?:coming soon|قريبًا)$/u.exec(status);
-        type.textContent = ending ? status.slice(0, ending.index) : status;
+        const ending = /(?:coming soon|قريبًا)$/u.exec(label);
+        type.textContent = ending ? label.slice(0, ending.index) : label;
         if (ending) {
           const soft = document.createElement('span');
           soft.className = 'mp-work-status-soft';
@@ -63,7 +67,7 @@
           type.append(soft);
         }
         text.append(type);
-        project.querySelector('.mp-card-copy').append(text);
+        copy.append(text);
       }
 
       if (index === workProjects.length - 1) return;
@@ -71,6 +75,38 @@
       project.firstElementChild.append(hint);
       hints.set(project, hint);
     });
+
+    const tablet = matchMedia('(min-width: 650px)');
+    const tabletDetails = [];
+    function syncTabletDetails() {
+      if (!tablet.matches) {
+        for (const detail of tabletDetails) detail.remove();
+        tabletDetails.length = 0;
+        return;
+      }
+      if (tabletDetails.length) return;
+
+      for (const { project, source, copy } of cards) {
+        if (!source) continue;
+        const date = source.querySelector('.project-card__date bdi');
+        const meta = project.querySelector('.mp-card-meta');
+        if (date && !meta.querySelector(':scope > bdi')) {
+          const dateCopy = date.cloneNode(true);
+          meta.append(dateCopy);
+          tabletDetails.push(dateCopy);
+        }
+        const status = copy.querySelector('.mp-work-status');
+        for (const detail of source.querySelectorAll('figcaption :is(.project-card__description, .project-card__tags, .project-card__metrics)')) {
+          const detailCopy = detail.cloneNode(true);
+          copy.insertBefore(detailCopy, status);
+          tabletDetails.push(detailCopy);
+        }
+      }
+    }
+
+    tablet.addEventListener('change', syncTabletDetails);
+    syncTabletDetails();
+
     if (!hints.size) return { hints };
     const dock = hintTemplate.content.firstElementChild.cloneNode(true);
     dock.classList.add('mp-work-scroll-dock');

@@ -36,7 +36,13 @@ const baseline=process.argv[2];
      if(!before){
        const sample=async()=>{await cd.send('HeapProfiler.collectGarbage');return cd.send('Memory.getDOMCounters');};
        const initial=await sample();
-       await p.evaluate(()=>{for(let i=0;i<30;i++){dispatchEvent(new PageTransitionEvent('pagehide'));dispatchEvent(new PageTransitionEvent('pageshow'));}});
+       // Only a cached page reconnects its controls on the same document.
+       await p.evaluate(()=>{
+         for(let i=0;i<30;i++){
+           dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+           dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+         }
+       });
        await p.locator('.section.values .title :is(.principle-word, h2)').first().hover();await p.waitForTimeout(200);
        const final=await sample();assert.equal(final.jsEventListeners,initial.jsEventListeners);
        assert.equal(await p.locator('.site-cursor').count(),1);
@@ -47,15 +53,11 @@ const baseline=process.argv[2];
      }
    }
    if(!before){
-     // Follow the actual language links, then return to English.
-     // Existing markup uses the named target "__self", opening a new window.
-     const popupPromise=c.waitForEvent('page');
-     await p.locator('#btn-en a').click();const languagePage=await popupPromise;
-     await languagePage.waitForURL('**/index.html');
-     await languagePage.waitForFunction(()=>!document.body.classList.contains('is--loading'));
-     await languagePage.locator('#btn-ar a').click();await languagePage.waitForURL('**/index-ar.html');
-     await languagePage.close();
-     result.languageLinks='pass; existing named-window target preserved';
+     await p.locator('a#btn-en').click();
+     await p.waitForURL('**/index.html');
+     await p.locator('a#btn-ar').click();
+     await p.waitForURL('**/index-ar.html');
+     result.languageLinks='pass';
      await p.goto(origin+'/hamdan-awards-case-study.html');
      const zoom=p.locator('[data-case-carousel-zoom]').first();await zoom.scrollIntoViewIfNeeded();
      const lightboxCycles=Number(process.env.PERF_LIGHTBOX_CYCLES || 100);

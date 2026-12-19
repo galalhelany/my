@@ -917,8 +917,6 @@ body:not([data-reading-view='tldr']) .mp-case-toc [data-mobile-reading='tldr'] {
 }
 
 @media (width > 1020px) and (prefers-reduced-motion: no-preference) {
-  body.homepage-page.is--loading .mp-header { transition: opacity 1s cubic-bezier(0.33, 0, 0.2, 1) 0.75s; }
-  body.homepage-page.cover--is--visible .mp-header { opacity: 0; }
   .home-wordmark__surname { transition: margin-left 0.3s ease-in 0.1s, opacity 0.3s ease-in 0.1s; }
   .home-wordmark:hover .home-wordmark__surname { transition: margin-left 0.3s ease-out 0.01s, opacity 0.3s ease-out 0.01s; }
 }

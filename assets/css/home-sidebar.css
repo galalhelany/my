@@ -1,0 +1,187 @@
+/* Desktop homepage only. Hello and the sticky links share the same origin. */
+.homepage-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  --sidebar-gap: clamp(24px, 4vh, 32px);
+  --sidebar-top: var(--brand-height, calc(64px + var(--font--size-medium)));
+  --sidebar-away: calc(-1 * var(--sidebar-width));
+  --sidebar-tools: calc(var(--sidebar-edge) + var(--utility-height, 74px) + var(--sidebar-gap));
+  --sidebar-height: var(--rows-height, calc(9 * (var(--text-nav) * var(--leading-nav) + 2px)));
+  --sidebar-start: clamp(var(--sidebar-top),
+    100vh - var(--sidebar-tools) - var(--sidebar-height), var(--hero-edge, 100vh));
+  /* Reserve three rows where possible, and at least 32px of thumb travel. */
+  --spectrum-height: clamp(80px, 100vh - var(--sidebar-top) - var(--sidebar-tools)
+    - var(--spectrum-gap) - 3 * (var(--text-nav) * var(--leading-nav) + 2px), 368px);
+}
+
+/* The cover never adds a scroll spacer or changes the document height. */
+.signature-scroll { grid-area: 1 / 1; block-size: 0; }
+.app-main, .app-nav { grid-area: 1 / 1; }
+html:has(.homepage-page > .signature-scroll) { overscroll-behavior-y: none; }
+
+.homepage-page:dir(rtl) { --sidebar-away: var(--sidebar-width); }
+
+/* The homepage is already isolated. Keep one sheet of sidebar paper below
+   the main grid, the controls and both stages of the signature. */
+.homepage-page > .sidebar-surface { z-index: 0; }
+.homepage-page > .app-main { z-index: 1; }
+.signature--desktop { --paper: var(--sidebar-paper); }
+.homepage-page:is(:has(> .signature--desktop), [data-signature-cover]) > .sidebar-surface {
+  inline-size: 100%;
+}
+.homepage-page:is(:has(> .signature--desktop), [data-signature-cover]) > .mp-header-region {
+  visibility: hidden;
+}
+.homepage-page:is(:has(> .signature--desktop), [data-signature-cover]) > :is(.app-nav, .app-aside) {
+  opacity: 0;
+  transform: translateX(var(--sidebar-away));
+}
+.homepage-page:is(:has(> .signature--desktop), [data-signature-cover]) > .app-main { opacity: 0; }
+.homepage-page .signature-scroll .signature__name { transform-origin: 0 0; }
+
+/* The existing home link covers the wordmark on both pointer and keyboard. */
+.homepage-page .mp-header-inner { padding-inline-start: var(--sidebar-inset); }
+.home-wordmark { position: relative; }
+.homepage-page .home-wordmark .mp-brand { display: block; position: absolute; inset: 0; }
+.home-wordmark .mp-brand img { display: none; }
+.home-wordmark .home-wordmark__surname {
+  display: inline-block;
+  margin: 0;
+  max-inline-size: 0;
+  white-space: pre;
+  /* Reveal along the writing line without trimming Arabic descenders. */
+  overflow: clip visible;
+  vertical-align: bottom;
+}
+.home-wordmark:is(:hover, :focus-within) .home-wordmark__surname {
+  max-inline-size: 4em;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .homepage-page .home-wordmark .home-wordmark__surname {
+    transition: max-inline-size 300ms ease, opacity 250ms ease;
+  }
+}
+
+/* Mirror the existing spectrum's opening and delayed collapse. The bottom
+   sticky inset only lifts links that would otherwise overlap the picker. */
+@property --sidebar-picker-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Link typography, spacing and active states come from style.css. Include
+   the original indicator gutter inside the scrollable area. */
+.homepage-page .app-nav {
+  --sidebar-bottom: calc(var(--sidebar-tools) + var(--sidebar-picker-height, 0px));
+  position: sticky;
+  inset: auto;
+  inset-block: var(--sidebar-top) var(--sidebar-bottom);
+  align-self: start;
+  justify-self: start;
+  margin-inline-start: calc(var(--sidebar-inset) - 0.75rem);
+  padding-inline-start: 0.75rem;
+  margin-block-start: clamp(var(--sidebar-top),
+    100vh - var(--sidebar-bottom) - var(--sidebar-height), var(--sidebar-start));
+  max-block-size: max(0px, 100vh - var(--sidebar-top) - var(--sidebar-bottom));
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color--foreground--25) transparent;
+  overflow-anchor: none;
+}
+.theme-slider--is--visible .app-nav { --sidebar-picker-height: calc(var(--spectrum-height) + var(--spectrum-gap)); }
+@media (height < 360px) {
+  .theme-slider--is--visible .app-nav {
+    --sidebar-bottom: calc(var(--sidebar-edge) + var(--utility-height, 74px) + 8px + var(--sidebar-picker-height));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-nav { transition: --sidebar-picker-height 300ms ease 620ms; }
+  .theme-slider--is--visible .app-nav { transition-delay: 0s; }
+}
+
+.app-nav > .content { position: relative; }
+.app-nav .item:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+.app-nav:has(.sidebar-marker) .item::before { content: none; }
+
+/* Same geometry as .app-nav .item::before, shared for motion between rows. */
+.sidebar-marker {
+  position: absolute;
+  font-size: var(--text-nav);
+  inset-block-start: -0.5em;
+  inset-inline-start: -0.75rem;
+  inline-size: 2px;
+  block-size: 1em;
+  background: var(--color-graphic-primary);
+  pointer-events: none;
+}
+
+/* One owner per visible gap. The next section supplies its own lead-in. */
+.homepage-page .app-main {
+  --home-major: clamp(120px, 9vw, 160px);
+  --home-standard: clamp(104px, 8vw, 144px);
+  --home-compact: clamp(80px, 7vw, 128px);
+  --home-heading: clamp(48px, 4vw, var(--section-heading-gap));
+  --home-description: clamp(48px, 4vw, 56px);
+}
+.homepage-page .app-main > .section > .content { padding-block: var(--home-major) 0; }
+.homepage-page .app-main > :is(.work, .background, .faq, .about) > .content {
+  padding-block-start: var(--home-standard);
+}
+.homepage-page .app-main > :is(.markets, .contact) > .content {
+  padding-block-start: var(--home-compact);
+}
+
+/* The grid row supplies exactly the links' travel. The sticky item keeps
+   its intrinsic height, including the tallest headline and the marquee. */
+#hello {
+  /* Without a fitting composition, leave the grid at its intrinsic size. */
+  min-block-size: calc(var(--hello-size) + var(--sidebar-start) - var(--sidebar-top));
+}
+#hello > .content {
+  align-self: start;
+  position: sticky;
+  inset-block-start: 0;
+  padding-block-start: min(var(--home-major), 16.25svh, max(var(--space-20), var(--hello-room, 100svh)));
+}
+#hello .options[data-audience-label] { margin-inline-start: -8px; }
+#hello:dir(rtl) .options[data-audience-label] { margin-inline-start: -6px; }
+
+.app-main .project-showcase__intro { margin-block-end: var(--home-heading); }
+#things-ive-built .project-showcase__intro > p { margin-block-start: var(--home-description); }
+#principles .title { padding-block-end: 0; }
+#principles > .content, #experience > .content { row-gap: var(--home-description); }
+#markets .markets-marquee { margin-block-start: var(--home-heading); padding-block: 0; }
+#experience .item { padding-block-start: 0; }
+.app-main :is(.product-strengths__header, .faq__header, .about-heading) {
+  padding-block-end: var(--home-heading);
+}
+.app-main .faq__item summary {
+  box-sizing: border-box;
+  min-block-size: 88px;
+  padding-block: var(--space-6);
+}
+.app-main .pre-contact-cta > .content { min-block-size: 0; }
+#contact > .content { padding-block-end: var(--grid--app-margin); }
+
+/* Keep the dot's center 16px before the shared text edge. */
+#contact .text > .content { position: relative; }
+#contact .contact-interest { margin-inline-start: 0; }
+#contact .look {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -20px;
+  margin: 0;
+  inline-size: 8px;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  block-size: 1lh;
+  pointer-events: none;
+}
+/* The existing pulse expands to four times its base diameter. */
+#contact .look .radius {
+  --pulse-size: min(8px, (var(--sidebar-gutter) - 16px) / 2);
+  inline-size: var(--pulse-size);
+  block-size: var(--pulse-size);
+}

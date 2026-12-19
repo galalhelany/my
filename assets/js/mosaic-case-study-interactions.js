@@ -130,7 +130,7 @@
     }
 
     function canAutoPlay() {
-      return slides.length > 1 && !reducedMotion && !isHovered && !hasFocus && isVisible &&
+      return slides.length > 1 && !reducedMotion && !document.body.matches('[data-reading-reduced],[data-reading-focus]') && !isHovered && !hasFocus && isVisible &&
         !document.hidden && !document.querySelector('[data-case-lightbox]');
     }
 
@@ -141,6 +141,7 @@
         return;
       }
       autoTimer = window.setTimeout(function () {
+        if (!canAutoPlay()) return;
         render(activeIndex + 1);
         scheduleAutoPlay();
       }, 4500);
@@ -240,6 +241,7 @@
       }
     });
     document.addEventListener('visibilitychange', scheduleAutoPlay);
+    window.addEventListener('reading:preferences', scheduleAutoPlay);
 
     if ('IntersectionObserver' in window) {
       var carouselObserver = new IntersectionObserver(function (entries) {
@@ -463,7 +465,7 @@
       }
 
       function openAnswer() {
-        if (reducedMotion) {
+        if (reducedMotion || document.body.hasAttribute('data-reading-reduced')) {
           details.open = true;
           return;
         }
@@ -487,7 +489,7 @@
         if (!details.open) {
           return;
         }
-        if (reducedMotion) {
+        if (reducedMotion || document.body.hasAttribute('data-reading-reduced')) {
           details.open = false;
           return;
         }

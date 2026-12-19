@@ -21,11 +21,6 @@
     display: none;
   }
 
-  html[data-mobile-page='home']:not([data-mobile-screen='full']) body.is--loading {
-    pointer-events: auto;
-    overflow: clip visible;
-  }
-
   html[data-mobile-page='home']:not([data-mobile-screen='full']) body,
   html:is([data-mobile-page='hamdan'], [data-mobile-page='mosaic']) body {
     padding-block-end: var(--mp-bottom);
@@ -291,8 +286,18 @@
       --mp-work-content-side: max(0px, (100% - var(--mp-width)) / 2);
     }
 
-    /* Inset the copy and dividers as before inside the full-width snap wrapper. */
-    .mp-work-card :is(.mp-card-meta, .mp-card-copy, .mp-work-scroll-hint),
+    .mp-work-card {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto minmax(min-content, 1fr) auto;
+      column-gap: var(--mp-gutter);
+      padding-inline: calc(var(--mp-work-content-side) + max(var(--mp-gutter), env(safe-area-inset-left, 0px)))
+        calc(var(--mp-work-content-side) + max(var(--mp-gutter), env(safe-area-inset-right, 0px)));
+    }
+
+    .mp-work-card :is(.mp-card-meta, .mp-work-scroll-hint) { grid-column: 1 / -1; }
+    .mp-work-card > .mp-card-meta { padding-inline: 0; }
+
     .mp-work-project + .mp-work-project::before {
       margin-left: calc(var(--mp-work-content-side) + max(var(--mp-gutter), env(safe-area-inset-left, 0px)));
       margin-right: calc(var(--mp-work-content-side) + max(var(--mp-gutter), env(safe-area-inset-right, 0px)));
@@ -325,6 +330,24 @@
   }
 
   .mp-work-image-pair { position: relative; }
+
+  /* The full homepage has a separate Selected Projects card on mobile. */
+  #projects .project-card__media:has(> [data-product-motion="hamdan"]) {
+    aspect-ratio: 427 / 400;
+    background: none;
+  }
+  #projects [data-product-motion="hamdan"] .pm-window { display: none; }
+  #projects [data-product-motion="hamdan"] .mp-work-image-pair {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  #projects [data-product-motion="hamdan"] .mp-work-image-pair img {
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+  }
 
   .mp-work-card .mp-work-image-pair {
     margin-inline: 0;
@@ -371,28 +394,68 @@
     overflow-wrap: anywhere;
   }
 
-  .mp-work-card .project-card__case-content {
-    display: grid;
-    gap: inherit;
+  @media (min-width: 650px) {
+    .mp-work-card .mp-card-meta h3 {
+      font-size: var(--text-body);
+      font-weight: var(--weight-text);
+    }
+
+    .mp-work-card .mp-card-meta > bdi {
+      font-weight: var(--weight-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mp-work-card > :is(.mp-work-artwork, .mp-card-copy) {
+      align-self: start;
+      margin-block: 0;
+      padding: var(--space-3) 0;
+    }
+
+    .mp-work-card .mp-card-copy { gap: var(--space-2); }
+
+    .mp-work-card .mp-project-summary {
+      color: var(--mp-ink);
+      font-size: var(--text-body);
+      font-weight: var(--weight-text);
+      line-height: var(--leading-h4);
+    }
+
+    .mp-work-card .mp-card-copy .project-card__description {
+      margin: 0;
+      font-size: var(--text-body-sm);
+      line-height: var(--leading-body-sm);
+    }
+
+    .mp-work-card .mp-work-status { padding-block: var(--space-2); }
+
+    .mp-work-status-type {
+      color: var(--mp-ink);
+      font-size: var(--text-body-sm);
+      font-weight: var(--weight-text);
+      line-height: var(--leading-body-sm);
+    }
   }
 
-  .mp-card-copy .mp-work-status {
-    display: grid;
-    place-items: center;
-    padding-block: clamp(10px, 2.5vw, 18px);
-    text-align: center;
+  @media (width < 650px) {
+    .mp-card-copy .mp-work-status {
+      display: grid;
+      place-items: center;
+      padding-block: clamp(10px, 2.5vw, 18px);
+      text-align: center;
+    }
+
+    .mp-work-status-type {
+      color: var(--mp-ink);
+      font-size: clamp(1.65rem, min(10.5vw, calc(var(--mp-work-stage, 100dvh) * 0.075)), 4rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    .mp-work-status-type:dir(rtl) { letter-spacing: normal; line-height: 1.25; }
   }
 
-  .mp-work-status-type {
-    color: var(--mp-ink);
-    font-size: clamp(1.65rem, min(10.5vw, calc(var(--mp-work-stage, 100dvh) * 0.075)), 4rem);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 1.05;
-    text-wrap: balance;
-  }
-
-  .mp-work-status-type:dir(rtl) { letter-spacing: normal; line-height: 1.25; }
   .mp-work-status-soft { color: var(--mp-secondary); }
 
   .mp-work-scroll-hint {
@@ -425,47 +488,76 @@
 
   .mp-work-scroll-dock[data-work-final] { visibility: hidden; }
 
-  .mp-work-card-actions {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  body.theme--00 .mp-work-card-actions {
-    --mp-work-cta-primary-surface: #e8e8e8;
-    --mp-work-cta-primary-ink: #141414;
-    --mp-work-cta-secondary-surface: #242424;
-    --mp-work-cta-secondary-border: #484848;
-    --mp-work-cta-secondary-ink: #f1f1f1;
-  }
-
-  body:is(.theme--08, .theme--09) .mp-work-card-actions {
-    /* Deep brown keeps the primary label readable on the cream and orange fills. */
-    --mp-work-cta-primary-ink: #140900;
-  }
-
   #mobile-portfolio .mp-work-card-actions .mp-button {
-    text-align: center;
     scroll-margin-block: 12px;
     overflow-wrap: anywhere;
   }
 
-  [data-mobile-screen='work'] #mobile-portfolio .mp-work-card-actions .mp-button {
-    transition: transform var(--mp-duration) ease, background-color 200ms ease,
-      border-color 200ms ease, color 200ms ease;
+  @media (width < 650px) {
+    .mp-work-card-actions {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    body.theme--00 .mp-work-card-actions {
+      --mp-work-cta-primary-surface: #e8e8e8;
+      --mp-work-cta-primary-ink: #141414;
+      --mp-work-cta-secondary-surface: #242424;
+      --mp-work-cta-secondary-border: #484848;
+      --mp-work-cta-secondary-ink: #f1f1f1;
+    }
+
+    body:is(.theme--08, .theme--09) .mp-work-card-actions {
+      /* Deep brown keeps the primary label readable on the cream and orange fills. */
+      --mp-work-cta-primary-ink: #140900;
+    }
+
+    #mobile-portfolio .mp-work-card-actions .mp-button { text-align: center; }
+
+    [data-mobile-screen='work'] #mobile-portfolio .mp-work-card-actions .mp-button {
+      transition: transform var(--mp-duration) ease, background-color 200ms ease,
+        border-color 200ms ease, color 200ms ease;
+    }
+
+    #mobile-portfolio .mp-work-card-actions .mp-button:not(.mp-work-primary) {
+      color: var(--mp-work-cta-secondary-ink, inherit);
+      background-color: var(--mp-work-cta-secondary-surface, var(--mp-paper));
+      border-color: var(--mp-work-cta-secondary-border, var(--mp-line));
+    }
+
+    #mobile-portfolio .mp-work-card-actions .mp-work-primary {
+      color: var(--mp-work-cta-primary-ink, var(--mp-paper));
+      background-color: var(--mp-work-cta-primary-surface, var(--color--foreground--100));
+      border-color: transparent;
+    }
   }
 
-  #mobile-portfolio .mp-work-card-actions .mp-button:not(.mp-work-primary) {
-    color: var(--mp-work-cta-secondary-ink, inherit);
-    background-color: var(--mp-work-cta-secondary-surface, var(--mp-paper));
-    border-color: var(--mp-work-cta-secondary-border, var(--mp-line));
-  }
+  @media (min-width: 650px) {
+    .mp-work-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-5);
+    }
 
-  #mobile-portfolio .mp-work-card-actions .mp-work-primary {
-    color: var(--mp-work-cta-primary-ink, var(--mp-paper));
-    background-color: var(--mp-work-cta-primary-surface, var(--color--foreground--100));
-    border-color: transparent;
+    #mobile-portfolio .mp-work-card-actions .mp-button {
+      justify-content: flex-start;
+      min-block-size: 44px;
+      padding: var(--space-1) 0;
+      color: var(--mp-secondary);
+      background: none;
+      border: 0;
+      border-radius: 0;
+      font-size: var(--text-body-sm);
+      font-weight: var(--weight-text);
+    }
+
+    #mobile-portfolio .mp-work-card-actions .mp-button:is(:hover, :focus-visible) {
+      color: var(--mp-ink);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

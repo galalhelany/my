@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laffah Restaurants · Motion study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#321b16;--gold:#ca2434;--hair:#e7d7c9}
+body{margin:0;background:#fffbf4;color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:min(92vw,1200px,calc(105vh + 205px));min-height:100svh;margin:auto;padding:32px 0;display:flex;flex-direction:column;gap:22px;justify-content:center}
+header,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:24px}
+h1{font:600 clamp(28px,3.55vw,52px)/1.04 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;margin:0}
+header p{font-size:clamp(16px,1.6vw,22px);margin:0}
+.row{gap:clamp(28px,4vw,64px)}
+section{flex:1;min-width:0}
+#stage{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:10px;background:#ffe3bc}
+.controls{gap:12px;padding-top:14px}
+button,input{cursor:pointer;font:inherit;color:inherit}
+button{background:none;border:none;display:flex;align-items:center;justify-content:center;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid #cd202f;outline-offset:3px}
+.controls button{min-height:40px;min-width:40px;border-radius:50%}
+.controls button:hover,.controls [aria-pressed=true]{background:#f7e5d7}
+.controls #toggle{background:#c52922;color:white;font-weight:500;min-width:90px;padding:0 17px;border-radius:30px}
+input{appearance:none;margin:0;min-width:30px;flex:1;height:38px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--hair) var(--p,0%)) center/100% 3px no-repeat}
+input::-webkit-slider-thumb{appearance:none;background:var(--ink);border-radius:50%;width:13px;height:13px}
+output{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{width:clamp(212px,22vw,264px)}
+nav button{display:flex;justify-content:space-between;width:100%;gap:12px;border-top:1px solid var(--hair);min-height:clamp(44px,5.8vh,63px);text-align:left;color:#695450}
+nav button span{font:normal clamp(16px,1.48vw,22px) "Helvetica Neue",Arial,sans-serif}
+nav button small{font-variant-numeric:tabular-nums;font-size:12px}
+nav button[aria-current=true],nav button:hover{color:#bc1729;border-color:#cd2031}
+nav button[aria-current=true] span{font-weight:600}
+@media(max-width:800px){header{align-items:start;flex-direction:column;gap:5px}.row{display:block}nav{display:grid;width:100%;grid-template-columns:1fr 1fr;column-gap:6%;margin-top:22px}nav button{gap:6px}nav button span{font-size:16px}nav button small{font-size:10px}.controls{gap:5px}.controls button{min-width:30px}.controls #toggle{min-width:68px;padding:0 9px;font-size:13px}output{font-size:11px}}
+</style>
+<main>
+<header><h1><span style="color:#cc2829">Laffah</span> Restaurants</h1><p dir="rtl" lang="ar">مطاعم لفاح</p></header>
+<div class="row">
+<section>
+<div id="stage" role="img" aria-label="Laffah Arabic menu, food photography, mobile navigation and restaurant news"></div>
+<div class="controls">
+<button id="toggle" disabled>Play</button>
+<button id="replay" title="Replay from the beginning" aria-label="Replay"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></svg></button>
+<input id="time" min="0" max="25000" type="range" step="1" value="0" aria-label="Animation time">
+<output aria-live="off" id="stamp">0.00 / 25.00</output>
+<button id="loop" title="Loop playback" aria-label="Loop playback" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 12v-2a4 4 0 014-4h14M7 22l-4-4 4-4m14-2v2a4 4 0 01-4 4H3"/></svg></button>
+</div>
+</section>
+<nav aria-label="Jump to a scene">
+<button data-at="0"><span>Laffah</span><small>00.00</small></button>
+<button data-at="4570"><span>Homepage</span><small>04.57</small></button>
+<button data-at="8130"><span>Offers</span><small>08.13</small></button>
+<button data-at="10300"><span>Chicken combos</span><small>10.30</small></button>
+<button data-at="12420"><span>Menu discovery</span><small>12.42</small></button>
+<button data-at="17310"><span>Navigation</span><small>17.31</small></button>
+<button data-at="19120"><span>Mobile menu</span><small>19.12</small></button>
+<button data-at="20900"><span>Shared menu</span><small>20.90</small></button>
+<button data-at="22650"><span>Quality & news</span><small>22.65</small></button>
+</nav>
+</div>
+</main>
+<script>/*__SOURCE__*/</script>
+</html>

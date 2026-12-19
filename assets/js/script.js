@@ -59,27 +59,637 @@ var mobileNavCloseTimer;
   }, { once: true });
 }());
 
-function setLanguage() {
+// The localized template is inert until the theme bootstrap has styled the body.
+// All tracks use the document timeline, including the two measurement cues.
+(function () {
+  const key = 'galal-portfolio-intro-v1';
+  // Keep the transitions quick. Each hold starts after the last line settles.
+  const timing = {
+    hook: { lead: 120, first: 650, next: 920, second: 840, caretFade: 130, hold: 1500,
+      select: 130, selected: 400, replace: 100 },
+    drag: { approach: 520, pause: 150, press: 90, move: 660, hold: 400, release: 120, fade: 180 },
+    thought: { emphasis: 620, interval: 410, hold: 1300 },
+    journey: { interval: 750, strikeAfter: 540, strike: 240, engineerPause: 350, hold: 1150 },
+    identity: { tagline: 240, since: 420, hold: 2600 },
+    home: { duration: 850, flight: 650, paper: 540, stagger: 75, blend: 120 },
+    reveal: 330, mute: 280, exit: 220, overlap: 140, stagger: 75
+  };
+  const { hook: opening, drag, thought: idea, journey: roles, identity: signature, home } = timing;
+  const easeOut = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const easeInOut = 'cubic-bezier(0.65, 0, 0.25, 1)';
+  const settle = 'cubic-bezier(0.42, 0, 0.18, 1)';
+  const root = document.documentElement;
+  const rtl = root.dir === 'rtl';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const desktop = matchMedia('(width > 1020px)');
+  const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload' && desktop.matches;
+  const tracks = [];
+  let layer, listeners, start;
 
-const currentPage = window.location.pathname.split("/").pop();
+  function shouldPlay() {
+    if (reduced.matches || document.hidden || location.hash || (!reload && window.scrollY) ||
+        !Element.prototype.animate || !window.AbortController ||
+        new URLSearchParams(location.search).get('view') === 'full') return false;
 
-if (currentPage === "index.html" || currentPage === "") {
-  document.getElementById("btn-en").classList.add("active");
-} else if (currentPage === "index-ar.html") {
-  document.getElementById("btn-ar").classList.add("active");
-}
+    const url = new URL(location.href);
+    const replay = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) &&
+      url.searchParams.get('intro') === 'replay';
+    if (!reload && !replay && (performance.getEntriesByType('navigation')[0]?.type !== 'navigate' ||
+        history.state?.mobileScroll || document.referrer.startsWith(location.origin + '/'))) return false;
 
-  // ... (rest of code above)
-}
+    try {
+      // Only the compact experience is limited to one play per session.
+      if (!desktop.matches && !replay && sessionStorage.getItem(key)) return false;
+      if (replay) {
+        // The mobile language switch copies the query string. Consume this flag once.
+        url.searchParams.delete('intro');
+        history.replaceState(history.state, '', url);
+      }
+      sessionStorage.setItem(key, '1');
+      return true;
+    } catch {
+      return desktop.matches;
+    }
+  }
 
-// Mark the language for the current page.
-window.addEventListener('load', setLanguage);
+  function animate(element, frames, at, duration, easing = easeOut, fill = 'both') {
+    const track = element.animate(frames, { duration, easing, fill });
+    track.startTime = start + at;
+    tracks.push(track);
+    return track;
+  }
+
+  function cue(at, callback) {
+    animate(layer, [], 0, at).onfinish = () => {
+      if (!layer) return;
+      try { callback(); } catch (error) {
+        destroy();
+        console.error(error);
+      }
+    };
+  }
+
+  function rise(element, at, duration = timing.reveal) {
+    animate(element, { opacity: [0, 1], transform: ['translateY(12px)', 'none'] }, at, duration);
+  }
+
+  function exit(element, next) {
+    animate(element, { opacity: [1, 0], transform: ['none', 'translateY(-10px)'] },
+      next - timing.overlap, timing.exit, easeInOut, 'forwards');
+  }
+
+  function resolveType() {
+    if (document.fonts.status === 'loaded') return;
+
+    // Keep an already visible line in its measured face. Later scenes may
+    // pick up the site fonts as they arrive, without holding the timeline.
+    const scenes = Array.from(layer.querySelector('.signature__stage').children);
+    scenes.forEach(scene => scene.classList.add('signature--fallback'));
+    document.fonts.ready.then(() => {
+      if (!layer) return;
+      const elapsed = performance.now() - start;
+      [timing.thought, timing.journey, timing.identity].forEach((scene, i) => {
+        if (elapsed < scene.start) scenes[i + 1].classList.remove('signature--fallback');
+      });
+    });
+  }
+
+  // Read advances from the fully shaped line in one batch. Only the paper mask
+  // moves. Arabic keeps one continuous run, including vowel marks and ligatures.
+  function typingFrames(line) {
+    if (rtl) {
+      return [0, 0.36, 0.52, 0.9, 1].map(progress => ({
+        transform: 'translateX(' + (-100 * progress) + '%)'
+      }));
+    }
+    const text = line.firstChild;
+    const range = document.createRange();
+    range.setStart(text, 0);
+    const width = line.getBoundingClientRect().width;
+    const frames = [{ transform: 'translateX(0)', offset: 0 }];
+    let beat = 0;
+    for (let i = 0; i < text.length; i++) {
+      range.setEnd(text, i + 1);
+      const advance = range.getBoundingClientRect().width / width;
+      beat += text.data[i] === ' ' ? 1.65 : [1, 0.7, 1.2, 0.85, 0.95][i % 5];
+      frames.push({ transform: 'translateX(' + (100 * advance) + '%)', offset: beat });
+    }
+    frames.forEach(frame => { frame.offset /= beat; frame.easing = 'steps(1, end)'; });
+    return frames;
+  }
+
+  function hook(scene, muted) {
+    const t = timing.hook;
+    const [first, second] = scene.children;
+    const masks = scene.querySelectorAll('.signature__wipe');
+    const caret = (mask, at) => animate(mask, { opacity: [1, 0] }, at, t.caretFade, easeInOut, 'forwards');
+    animate(second, { opacity: [0, 1] }, t.next, timing.stagger);
+    cue(t.lead, () => {
+      resolveType();
+      const frames = [typingFrames(first), typingFrames(second)];
+      const easing = rtl ? 'cubic-bezier(0.32, 0.08, 0.24, 1)' : 'linear';
+      animate(masks[0], frames[0], t.lead, t.first, easing);
+      animate(masks[1], frames[1], t.next, t.second, easing);
+    });
+    caret(masks[0], t.lead + t.first);
+    if (!desktop.matches) caret(masks[1], t.next + t.second);
+    animate(first, { color: muted, opacity: 0.8 }, t.next + t.second, timing.mute, easeOut, 'forwards');
+    if (!desktop.matches) return exit(scene, idea.start);
+
+    // The lines already shrink to their shaped text. Paint behind the glyphs
+    // without changing the selection, focus, or any of the typing measurements.
+    for (const line of [first, second]) {
+      animate(line, { backgroundColor: ['transparent', 'var(--color--foreground--20)'] },
+        t.selectionAt, t.select);
+    }
+    animate(first, { opacity: [0.8, 1], color: [muted, 'var(--color-text-primary)'] },
+      t.selectionAt, t.select, easeOut, 'forwards');
+    caret(masks[1], idea.start - t.replace - t.caretFade);
+    animate(scene, { opacity: [1, 0] }, idea.start - t.replace, t.replace / 2, easeInOut);
+  }
+
+  function thought(scene, muted) {
+    const t = timing.thought;
+    Array.from(scene.children).forEach((line, i) => {
+      if (desktop.matches) animate(line, { opacity: [0, 1] }, t.start - opening.replace / 2, opening.replace / 2);
+      else rise(line, t.start + i * timing.stagger);
+      animate(line.firstElementChild, { color: muted, opacity: 0.8 },
+        t.start + t.emphasis + i * t.interval, t.mute, easeOut, 'forwards');
+    });
+    if (desktop.matches) {
+      cue(t.start, () => {
+        window.dispatchEvent(new CustomEvent('signature-guide', {
+          detail: { scene, start: start + t.start, drag, emphasis: t.emphasis, interval: t.interval,
+            duration: timing.journey.start - t.start - timing.overlap }
+        }));
+      });
+    }
+    exit(scene, timing.journey.start);
+  }
+
+  function journey(scene) {
+    const t = timing.journey;
+    const levels = desktop.matches ? [1, 0.6, 0.4, 0.25, 0.15] : [1, 0.67, 0.5, 0.36, 0.25];
+    Array.from(scene.children).forEach((role, i) => {
+      const active = role === scene.lastElementChild;
+      const engineer = desktop.matches && role.nextElementSibling === scene.lastElementChild;
+      const at = active ? t.activeAt : t.start + i * t.interval;
+      rise(role, at);
+      const strike = role.querySelector('.signature__strike');
+      if (!strike) return;
+      const strikeAt = at + t.strikeAfter + (engineer ? t.engineerPause : 0);
+      animate(strike, { transform: ['scaleX(0)', 'scaleX(1)'] }, strikeAt, t.strike, easeInOut);
+      const opacity = levels.slice(0, levels.length - i);
+      animate(role, { opacity }, engineer ? t.activeAt : at + t.interval,
+        (opacity.length - 1) * t.interval, 'linear', 'forwards');
+    });
+    if (!desktop.matches) exit(scene, timing.identity.start);
+  }
+
+  function identity(name, tagline, since) {
+    const t = timing.identity;
+    Array.from(name.children).forEach((part, i) => {
+      animate(part, {
+        clipPath: ['inset(100% -0.1em 0)', 'inset(-0.2em -0.1em -0.2em)'],
+        transform: ['translateY(14px)', 'none']
+      }, t.start + Math.min(i, 1) * timing.stagger, timing.reveal);
+    });
+    rise(tagline, t.start + t.tagline);
+    rise(since, t.start + t.since);
+    if (!desktop.matches) {
+      exit(tagline, timing.home.start);
+      exit(since, timing.home.start);
+    }
+  }
+
+  // The document always starts at Hello. Only the final signature covers it,
+  // so the entrance never has to offset or correct a native scroll position.
+  let destination = 'content';
+
+  function prepareDesktop(scene) {
+    scene.classList.add('signature--desktop');
+    // Both desktop scenes use the same copy. Keep the compact template intact.
+    const rows = scene.querySelector('.signature__roles').children;
+    rows[1].firstChild.data = rtl ? 'مصمّم واجهات وتجربة مستخدم.' : 'UI/UX Designer.';
+    rows[2].firstChild.data = rows[3].firstChild.data;
+    rows[3].firstChild.data = rtl ? 'مهندس تصميم.' : 'Design Engineer.';
+    // The fixed sidebar surface supplies the paper for every desktop scene.
+    scene.querySelector('.signature__paper').remove();
+    const caption = document.createElement('div');
+    caption.className = 'signature__caption';
+    const identity = scene.querySelector('.signature__identity');
+    caption.append(identity.querySelector('.signature__tagline'), identity.querySelector('.signature__since'));
+    identity.append(caption);
+  }
+
+  function createReturnScene(template) {
+    const section = document.createElement('section');
+    section.className = 'signature-scroll';
+    section.setAttribute('aria-hidden', 'true');
+    const scene = template.cloneNode(true);
+    prepareDesktop(scene);
+    scene.querySelectorAll('.signature__hook, .signature__thought').forEach(node => node.remove());
+    scene.hidden = true;
+    section.append(scene);
+
+    const surface = document.querySelector('.sidebar-surface');
+    const nav = document.getElementById('portfolio-sections');
+    const brand = document.querySelector('.mp-header-region');
+    const tools = document.querySelector('body > .app-aside');
+    const main = document.querySelector('.app-main');
+    const name = scene.querySelector('.signature__name');
+    const title = document.querySelector('#site-title > span');
+    const motionStyles = getComputedStyle(root);
+    const duration = parseFloat(motionStyles.getPropertyValue('--sidebar-duration')) || 1050;
+    const elementsDuration = parseFloat(motionStyles.getPropertyValue('--sidebar-elements-duration')) || 570;
+    const surfaceEase = motionStyles.getPropertyValue('--sidebar-ease').trim() || easeInOut;
+    const elementsEase = motionStyles.getPropertyValue('--sidebar-elements-ease').trim() || easeOut;
+    let controls, motion;
+    let atTop = false;
+    let lastWheel = -Infinity;
+    let tail = 0;
+    let recoil = false;
+
+    function cover(visible) {
+      if (visible === !scene.hidden) return;
+      scene.hidden = !visible;
+      document.body.toggleAttribute('data-signature-cover', visible);
+      for (const node of [brand, nav, tools, main]) node.inert = visible;
+      window.dispatchEvent(new CustomEvent('signature-visibility', { detail: visible }));
+    }
+
+    function clearMotion() {
+      if (!motion) return;
+      for (const effect of motion.effects) {
+        effect.onfinish = null;
+        effect.cancel();
+      }
+      motion = null;
+    }
+
+    function finish(content) {
+      clearMotion();
+      cover(!content);
+    }
+
+    // Match the actual first word in both writing directions. Text ranges
+    // exclude the different leading of the display and navigation type.
+    function landingTransform() {
+      const range = document.createRange();
+      range.selectNodeContents(name.firstElementChild);
+      const from = range.getBoundingClientRect();
+      range.selectNodeContents(title);
+      const to = range.getBoundingClientRect();
+      const origin = name.getBoundingClientRect();
+      const sx = to.width / from.width;
+      const sy = parseFloat(getComputedStyle(title).fontSize) / parseFloat(getComputedStyle(name).fontSize);
+      const dx = to.left - origin.left - (from.left - origin.left) * sx;
+      const dy = to.top + to.height / 2 - origin.top - (from.top + from.height / 2 - origin.top) * sy;
+      return `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+    }
+
+    function playEntrance(direction, position = direction > 0 ? 0 : duration) {
+      cover(true);
+      const landing = landingTransform();
+      const effects = [];
+      // Equal end times let every track reverse from the same instant,
+      // including tracks still in their initial or final hold.
+      function track(element, frames, delay, length, easing = easeOut) {
+        const effect = new KeyframeEffect(element, frames, {
+          delay, duration: length, endDelay: duration - delay - length, fill: 'both', easing
+        });
+        effects.push(new Animation(effect, document.timeline));
+      }
+
+      const resting = rtl ? 'translateX(calc(100% - var(--sidebar-width)))' :
+        'translateX(calc(var(--sidebar-width) - 100%))';
+      track(surface, { transform: ['translateX(0)', resting] }, 0, duration, surfaceEase);
+      track(main, { opacity: [0, 1] }, 400, 530);
+      for (const group of scene.querySelectorAll('.signature__roles, .signature__caption')) {
+        track(group, { opacity: [1, 0], transform: ['none', 'translateY(-10px)'] }, 0, timing.exit);
+      }
+      track(name, { transform: ['none', landing] }, 50, 900, settle);
+      for (const part of [name.children[1], name.lastElementChild]) {
+        track(part, { opacity: [1, 0] }, 90, 380, easeInOut);
+      }
+      for (const part of [nav, tools]) {
+        track(part, { transform: ['translateX(var(--sidebar-away))', 'none'], opacity: [0, 1] },
+          duration - elementsDuration, elementsDuration, elementsEase);
+      }
+
+      const group = { effects, direction };
+      motion = group;
+      effects[0].onfinish = () => {
+        if (motion === group) finish(group.direction > 0);
+      };
+      for (const effect of effects) {
+        effect.playbackRate = direction;
+        effect.currentTime = position;
+        effect.play();
+      }
+    }
+
+    function travel(direction) {
+      if (!motion) {
+        const entering = direction > 0;
+        if (entering !== scene.hidden) playEntrance(direction);
+      } else if (direction !== motion.direction) {
+        // Reversing at the very first frame would otherwise restart a Web
+        // Animation from the opposite end of its range.
+        const time = motion.effects[0].currentTime;
+        if (direction < 0 && time <= 0) return finish(false);
+        if (direction > 0 && time >= duration) return finish(true);
+        motion.direction = direction;
+        for (const effect of motion.effects) effect.reverse();
+      }
+    }
+
+    function remeasure() {
+      if (!motion) return;
+      const { effects, direction } = motion;
+      const position = effects[0].currentTime;
+      clearMotion();
+      playEntrance(direction, position);
+    }
+
+    function wheel(event) {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || window.scrollY > 0 ||
+          !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      if (scene.hidden && (event.target.closest?.('input, textarea, select, dialog') ||
+          (nav.contains(event.target) && nav.scrollHeight > nav.clientHeight))) return;
+
+      const direction = Math.sign(event.deltaY);
+      // A trackpad can end a gesture with a single opposite pixel. Accept a
+      // second sample, a larger reversal or a fresh gesture immediately.
+      const adjacent = event.timeStamp - lastWheel < 100;
+      const continuing = direction === tail && adjacent;
+      lastWheel = event.timeStamp;
+      if (adjacent && direction === -tail && !recoil && event.deltaMode === 0 && Math.abs(event.deltaY) <= 1) {
+        recoil = true;
+        event.preventDefault();
+        return;
+      }
+      recoil = false;
+      if (!continuing && scene.hidden && direction > 0) {
+        tail = 0;
+        return;
+      }
+      event.preventDefault();
+      if (!continuing) travel(direction);
+      tail = direction;
+    }
+
+    function keydown(event) {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+          event.target.closest?.('input, textarea, select, dialog, [contenteditable]')) return;
+      if (!scene.hidden && ['Tab', 'Escape', 'Enter'].includes(event.key)) {
+        finish(true);
+        return;
+      }
+      const down = ['ArrowDown', 'PageDown', ' '].includes(event.key) && !event.shiftKey;
+      const up = ['ArrowUp', 'PageUp'].includes(event.key) || (event.shiftKey && event.key === ' ');
+      if ((!scene.hidden && down) || (up && !window.scrollY && !nav.contains(event.target))) {
+        event.preventDefault();
+        travel(down ? 1 : -1);
+      }
+    }
+
+    function boundary(event) {
+      const top = window.scrollY <= 0;
+      if (!scene.hidden && (!top || (event?.type === 'hashchange' && location.hash))) finish(true);
+      if (top === atTop) return;
+      atTop = top;
+      if (top) {
+        // Arriving at Hello from below isn't a request to rewind the intro.
+        tail = event?.type === 'scroll' ? -1 : 0;
+        recoil = false;
+        lastWheel = event?.timeStamp ?? -Infinity;
+        window.addEventListener('wheel', wheel, { passive: false, signal: controls.signal });
+      } else {
+        window.removeEventListener('wheel', wheel);
+      }
+    }
+
+    function sync() {
+      if (desktop.matches && !reduced.matches) {
+        if (controls) return;
+        controls = new AbortController();
+        const options = { signal: controls.signal };
+        document.body.prepend(section);
+        boundary();
+        if (atTop && destination !== 'content' && !location.hash) {
+          cover(true);
+          if (destination === 'enter') travel(1);
+        }
+        destination = 'content';
+        window.addEventListener('scroll', boundary, { ...options, passive: true });
+        window.addEventListener('pageshow', boundary, options);
+        window.addEventListener('hashchange', boundary, options);
+        window.addEventListener('resize', remeasure, options);
+        document.fonts.addEventListener('loadingdone', remeasure, options);
+        window.addEventListener('keydown', keydown, options);
+        scene.addEventListener('click', () => finish(true), options);
+      } else if (controls) {
+        controls.abort();
+        controls = null;
+        atTop = false;
+        finish(true);
+        section.remove();
+      }
+    }
+    desktop.addEventListener('change', sync);
+    reduced.addEventListener('change', sync);
+    sync();
+  }
+
+  function handoff(name) {
+    const t = timing.home;
+    const title = document.getElementById('site-title');
+    if (!title) return skip();
+    const source = name.getBoundingClientRect();
+    // Match the visible wordmark, excluding the signature's closing period.
+    const target = title.getBoundingClientRect();
+    const visibleWidth = source.width - name.lastElementChild.getBoundingClientRect().width;
+    const scaleX = target.width / visibleWidth;
+    const scaleY = parseFloat(getComputedStyle(title).fontSize) / parseFloat(getComputedStyle(name).fontSize);
+    const dx = rtl ? target.right - source.right : target.left - source.left;
+    const dy = target.top + target.height / 2 - source.top - source.height / 2;
+    const blendAt = t.start + t.flight - t.blend;
+
+    // Finish travelling before the crossfade so the two names stay registered.
+    const landing = `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`;
+    animate(name, { transform: ['none', landing] }, t.start, t.flight - t.blend, settle);
+    animate(name, { opacity: [1, 0] }, blendAt, t.blend, easeInOut);
+    animate(title, { opacity: [0, 1] }, blendAt, t.blend, easeInOut);
+    animate(name.lastElementChild, { opacity: [1, 0] }, t.start, timing.reveal);
+    animate(layer.querySelector('.signature__paper'), { opacity: [1, 0] }, t.start, t.paper, easeInOut);
+    const groups = ['.mp-nav', '.mp-brand, .mp-header-switch', '#mobile-main', '.mp-hero-links', '.mp-intro'];
+    groups.forEach((selector, i) => {
+      document.querySelectorAll(selector).forEach(element => {
+        const at = t.start + (i + 1) * t.stagger;
+        // Moving the snap container's children shifts native mobile scroll targets.
+        if (element.id === 'mobile-main') animate(element, { opacity: [0, 1] }, at, timing.reveal);
+        else rise(element, at);
+      });
+    });
+  }
+
+  function destroy() {
+    listeners.abort();
+    for (const track of tracks) {
+      track.onfinish = null;
+      track.cancel();
+    }
+    tracks.length = 0;
+    layer.remove();
+    layer = null;
+    window.dispatchEvent(new Event('signature-end'));
+  }
+
+  function complete() {
+    if (layer) destroy();
+  }
+
+  function skip(event) {
+    if (layer && desktop.matches) {
+      if (event?.type === 'wheel') {
+        if (event.ctrlKey || event.metaKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        destination = event.deltaY > 0 ? 'enter' : 'intro';
+      } else if (event?.type === 'keydown' && ['ArrowDown', 'PageDown', ' '].includes(event.key)) {
+        event.preventDefault();
+        destination = 'enter';
+      } else {
+        destination = 'content';
+      }
+    }
+    complete();
+  }
+
+  function bindInterruptions() {
+    const options = { signal: listeners.signal, capture: true, passive: true };
+    const input = { ...options, passive: !desktop.matches };
+    window.addEventListener('wheel', skip, input);
+    window.addEventListener('keydown', skip, input);
+    for (const type of ['click', 'focusin',
+      'hashchange', 'popstate', 'pagehide', 'mobile-portfolio-theme']) {
+      window.addEventListener(type, skip, options);
+    }
+    layer.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !('ontouchstart' in window)) skip(event);
+    }, options);
+    layer.addEventListener('touchstart', event => {
+      // Touchend still goes to the original (now detached) node. Suppress only
+      // this tap's synthetic click. Touchstart and touchmove stay scrollable.
+      event.target.addEventListener('touchend', end => end.preventDefault(), { once: true, passive: false });
+      skip();
+    }, options);
+    const initialY = window.scrollY;
+    window.addEventListener('scroll', () => { if (window.scrollY !== initialY) skip(); }, { signal: listeners.signal, passive: true });
+    document.addEventListener('visibilitychange', skip, options);
+    reduced.addEventListener('change', skip, options);
+    desktop.addEventListener('change', skip, options);
+    const width = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== width || performance.now() - start >= timing.home.start) skip();
+    }, options);
+  }
+
+  function play() {
+    opening.selectionAt = opening.next + opening.second + timing.mute + opening.hold;
+    idea.start = opening.selectionAt + timing.overlap;
+    idea.mute = timing.mute;
+    if (desktop.matches) {
+      prepareDesktop(layer);
+      idea.start = opening.selectionAt + opening.select + opening.selected + opening.replace;
+      drag.begin = drag.approach + drag.pause + drag.press;
+      drag.end = drag.begin + drag.move;
+      drag.releaseAt = drag.end + drag.hold;
+      drag.fadeAt = drag.releaseAt + drag.release;
+      idea.emphasis = drag.fadeAt + drag.fade + 260;
+      idea.interval = 650;
+      idea.mute = 360;
+      idea.hold = 1550;
+    }
+    roles.start = idea.start + idea.emphasis + idea.interval + idea.mute + idea.hold + timing.overlap;
+    document.body.prepend(layer);
+    if (getComputedStyle(layer).position !== 'fixed') return skip();
+    bindInterruptions();
+    start = performance.now();
+    const muted = getComputedStyle(layer).getPropertyValue('--color-text-muted').trim();
+    const name = layer.querySelector('.signature__name');
+    const roleList = layer.querySelector('.signature__roles');
+    // Let the last strike finish before revealing Product Designer.
+    const lastInterval = desktop.matches
+      ? roles.strikeAfter + roles.engineerPause + roles.strike
+      : roles.interval;
+    roles.activeAt = roles.start + (roleList.childElementCount - 2) * roles.interval + lastInterval;
+    signature.start = roles.activeAt + timing.reveal + roles.hold + timing.overlap;
+    home.start = signature.start + signature.since + timing.reveal + signature.hold + timing.overlap;
+    hook(layer.querySelector('.signature__hook'), muted);
+    thought(layer.querySelector('.signature__thought'), muted);
+    journey(roleList);
+    identity(name, layer.querySelector('.signature__tagline'), layer.querySelector('.signature__since'));
+    if (desktop.matches) {
+      // Only the initial story owns this cue. A manual skip cancels it with
+      // the rest of the story, and a return to the signature never arms it.
+      cue(timing.home.start, () => {
+        destination = 'enter';
+        complete();
+      });
+      return;
+    }
+    cue(timing.home.start, () => handoff(name));
+    cue(timing.home.start + timing.home.duration, complete);
+  }
+
+  function initialize() {
+    const template = document.getElementById('signature-intro');
+    if (!template || layer) return;
+    template.remove();
+    const original = template.content.firstElementChild;
+    const eligible = shouldPlay();
+    // A replay starts at the signature. Subsequent history traversal stays native.
+    if (eligible && reload && history.scrollRestoration === 'auto') {
+      history.scrollRestoration = 'manual';
+      function restore() {
+        window.removeEventListener('pagehide', restore);
+        window.removeEventListener('pageshow', afterShow);
+        if (desktop.matches) history.scrollRestoration = 'auto';
+      }
+      function afterShow() {
+        // Chrome may apply the previous entry's position just after pageshow.
+        setTimeout(restore, 0);
+      }
+      window.addEventListener('pagehide', restore);
+      window.addEventListener('pageshow', afterShow);
+    }
+    if (window.KeyframeEffect && window.Animation && window.AbortController) {
+      document.addEventListener('DOMContentLoaded', () => {
+        // Never paint the return scene over the original timed sequence.
+        const mount = () => createReturnScene(original);
+        if (layer) window.addEventListener('signature-end', mount, { once: true });
+        else mount();
+      }, { once: true });
+    }
+    if (!eligible) return;
+    listeners = new AbortController();
+    layer = original.cloneNode(true);
+    try { play(); } catch (error) {
+      complete();
+      console.error(error);
+    }
+  }
+
+  window.addEventListener('mobile-portfolio-body', initialize, { once: true });
+}());
+
 
 $(document).ready(function() {
   // console.log('ready!');
 
-  // Reset the window scroll position to top on every page load and re-load
-  if (history.scrollRestoration) {
+  // The compact controller restores its own per-route scroll positions.
+  if (history.scrollRestoration && window.matchMedia('(max-width: 1020px)').matches) {
     history.scrollRestoration = 'manual';
   }
 
@@ -269,87 +879,91 @@ $(document).ready(function() {
     startAmbientMotion();
   }
 
-  // Featured project cards can have two intentional destinations. A lightweight,
-  // transform-only cursor follows the active text or image region while the
-  // native links preserve keyboard access and expected browser behavior.
-  document.querySelectorAll('[data-project-dual-card]').forEach(function(card) {
+  var motionLinks = document.querySelectorAll('#projects [data-product-motion]');
+  // Keep the inline opening frame in place until the matching desktop WebP is ready.
+  motionLinks.forEach(function (link) {
+    var surface = link.querySelector('.pm-window');
+    var poster = surface.querySelector('img');
+    var desktopPoster = surface.querySelector('[data-desktop-poster]');
+    if (!desktopPoster) return;
+    var openingUrl = new URL(desktopPoster.srcset, document.baseURI).href;
+
+    function syncPoster() {
+      surface.classList.toggle('is-opening-poster-ready',
+        poster.currentSrc === openingUrl && poster.complete && poster.naturalWidth > 0);
+    }
+    poster.addEventListener('load', syncPoster);
+    poster.addEventListener('error', syncPoster);
+    syncPoster();
+  });
+  // Load one classic bundle when a desktop artwork comes into view.
+  if (motionLinks.length && window.IntersectionObserver && window.ResizeObserver) {
+    var motionDesktop = window.matchMedia('(width > 1020px) and ((pointer: none) or (any-pointer: fine))');
+    var reduceArtworkMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var loadingArtwork = false;
+    var artworkObserver = new IntersectionObserver(function (entries) {
+      if (loadingArtwork || !motionDesktop.matches || reduceArtworkMotion.matches ||
+          !entries.some(function (entry) { return entry.isIntersecting; })) return;
+
+      loadingArtwork = true;
+      var script = document.createElement('script');
+      script.src = 'assets/js/product-motion/hamdan-desktop.bundle.js?v=6';
+      script.addEventListener('load', function () {
+        artworkObserver.disconnect();
+        motionDesktop.removeEventListener('change', observeArtwork);
+        reduceArtworkMotion.removeEventListener('change', observeArtwork);
+      }, { once: true });
+      script.addEventListener('error', function () {
+        loadingArtwork = false;
+        script.remove();
+        console.warn('Could not load project artwork.');
+      }, { once: true });
+      document.head.append(script);
+    }, { threshold: .01 });
+
+    function observeArtwork() {
+      artworkObserver.disconnect();
+      if (motionDesktop.matches && !reduceArtworkMotion.matches) {
+        motionLinks.forEach(function (link) { artworkObserver.observe(link); });
+      }
+    }
+
+    motionDesktop.addEventListener('change', observeArtwork);
+    reduceArtworkMotion.addEventListener('change', observeArtwork);
+    observeArtwork();
+  }
+
+  // Share the project heading between the compact layout and the desktop copy.
+  var desktopProjectLayout = window.matchMedia('(width > 1020px) and ((pointer: none) or (any-pointer: fine))');
+  document.querySelectorAll('#projects .project-card').forEach(function (card) {
     var figure = card.querySelector('figure');
-    var cursor = card.querySelector('.project-card__cursor');
-    var cursorLabel = card.querySelector('[data-project-cursor-label]');
-    var isArabic = document.documentElement.lang === 'ar';
-    var cursorSize = 160;
-    var pendingX = -cursorSize;
-    var pendingY = -cursorSize;
-    var cursorFrame = null;
-    var pendingZone = null;
-    var activeMode = null;
-    var cursorMedia = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    var header = card.querySelector('.project-card__header');
+    var caseContent = card.querySelector('.project-card__case-content[href]');
+    var copy = caseContent || figure.querySelector('figcaption');
+    var liveAction = card.querySelector('.project-card__action--live[href]');
+    var caseHref = caseContent?.getAttribute('href');
+    var caseLabel = caseContent?.getAttribute('aria-label');
 
-    if (!figure || !cursor || !cursorLabel) {
-      return;
-    }
+    function syncProjectLayout() {
+      var desktop = desktopProjectLayout.matches;
+      if (desktop) copy.prepend(header);
+      else card.insertBefore(header, figure);
 
-    function renderProjectCursor() {
-      cursorFrame = null;
-      if (!pendingZone || !cursorMedia.matches || document.hidden) { return; }
-      // Read geometry once per paint, before any cursor DOM writes. Keeping
-      // this read live also handles scrolling/resizing during the interaction.
-      var bounds = figure.getBoundingClientRect();
-      var x = Math.max(8, Math.min(bounds.width - cursorSize - 8, pendingX - bounds.left - cursorSize / 2));
-      var y = Math.max(8, Math.min(bounds.height - cursorSize - 8, pendingY - bounds.top - cursorSize / 2));
-      var mode = pendingZone.getAttribute('data-project-cursor-zone');
-      if (mode !== activeMode) {
-        cursorLabel.textContent = mode === 'live'
-          ? (card.getAttribute('data-project-live-label') || (isArabic ? 'عرض مباشر' : 'View live'))
-          : (isArabic ? 'عرض الحالة' : 'View case');
-        card.classList.toggle('is-project-cursor-live', mode === 'live');
-        activeMode = mode;
-      }
-      cursor.style.setProperty('--project-cursor-x', x + 'px');
-      cursor.style.setProperty('--project-cursor-y', y + 'px');
-      if (!card.classList.contains('is-project-cursor-visible')) {
-        card.classList.add('is-project-cursor-visible');
+      if (!caseContent || !liveAction) return;
+      caseContent.dataset.projectCursorZone = desktop ? 'live' : 'case';
+      caseContent.setAttribute('href', desktop ? liveAction.getAttribute('href') : caseHref);
+      caseContent.setAttribute('aria-label', desktop ? caseContent.dataset.projectDesktopLiveLabel : caseLabel);
+      if (desktop) {
+        caseContent.target = liveAction.target;
+        caseContent.rel = liveAction.rel;
+      } else {
+        caseContent.removeAttribute('target');
+        caseContent.removeAttribute('rel');
       }
     }
 
-    function hideProjectCursor() {
-      window.cancelAnimationFrame(cursorFrame);
-      cursorFrame = null;
-      pendingZone = null;
-      activeMode = null;
-      if (card.classList.contains('is-project-cursor-visible') || card.classList.contains('is-project-cursor-live')) {
-        card.classList.remove('is-project-cursor-visible', 'is-project-cursor-live');
-      }
-    }
-
-    figure.addEventListener('pointermove', function(event) {
-      if (!cursorMedia.matches || (event.pointerType && event.pointerType !== 'mouse')) {
-        hideProjectCursor();
-        return;
-      }
-
-      var zone = event.target.closest('[data-project-cursor-zone]');
-      if (!zone || !card.contains(zone) || zone.closest('.project-card__actions')) {
-        hideProjectCursor();
-        return;
-      }
-
-      pendingZone = zone;
-      pendingX = event.clientX;
-      pendingY = event.clientY;
-
-      if (!cursorFrame) {
-        cursorFrame = window.requestAnimationFrame(renderProjectCursor);
-      }
-    }, { passive: true });
-
-    figure.addEventListener('pointerleave', hideProjectCursor, { passive: true });
-    cursorMedia.addEventListener('change', hideProjectCursor);
-    window.addEventListener('blur', hideProjectCursor);
-    window.addEventListener('pagehide', hideProjectCursor);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { hideProjectCursor(); }
-    });
+    desktopProjectLayout.addEventListener('change', syncProjectLayout);
+    syncProjectLayout();
   });
 
   // Build the AI Summary deep links at runtime so the prompt stays readable and maintainable.
@@ -447,138 +1061,11 @@ $(document).ready(function() {
     });
   });
 
-  // Auto hide the cover on load, skipping the splash in reduced motion.
-  function hideAppCover() {
-    $('body').removeClass('cover--is--visible');
-  }
-  function removeLoadingClass() {
-    $('body').removeClass('is--loading');
-    window.dispatchEvent(new Event('homepage-ready'));
-  }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    hideAppCover();
-    removeLoadingClass();
-  } else {
-    window.setTimeout(hideAppCover, 1750);
-    window.setTimeout(removeLoadingClass, 3250);
-  }
+  window.dispatchEvent(new Event('homepage-ready'));
 
   // Scroll to Contact from app header
   $('.app-header .contact').click(function() {
     scrollToContact();
-  });
-
-  // Scroll to Intro from app nav
-  $('.app-nav .item.intro').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      function scrollDelay() {
-        window.setTimeout(scrollToIntro, 300);
-      }
-      scrollDelay();
-    }
-    else {
-      scrollToIntro();
-    }
-  });
-
-  // Scroll to Values from app nav
-  $('.app-nav .item.values').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      function scrollDelay() {
-        window.setTimeout(scrollToValues, 300);
-      }
-      scrollDelay();
-    }
-    else {
-      scrollToValues();
-    }
-  });
-
-  // Scroll to Background from app nav
-  $('.app-nav .item.background').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      function scrollDelay() {
-        window.setTimeout(scrollToBackground, 300);
-      }
-      scrollDelay();
-    }
-    else {
-      scrollToBackground();
-    }
-  });
-
-  // Scroll to References from app nav
-  $('.app-nav .item.references').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      function scrollDelay() {
-        window.setTimeout(scrollToReferences, 300);
-      }
-      scrollDelay();
-    }
-    else {
-      scrollToReferences();
-    }
-  });
-
-  // Scroll to Before We Work Together from app nav
-  $('.app-nav .item.faq').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      function scrollDelay() {
-        window.setTimeout(scrollToFaq, 300);
-      }
-      scrollDelay();
-    }
-    else {
-      scrollToFaq();
-    }
-  });
-
-  // Scroll to Work from app nav
-  $('.app-nav .item.work').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      function scrollDelay() {
-        window.setTimeout(scrollToWork, 300);
-      }
-      scrollDelay();
-    }
-    else {
-      scrollToWork();
-    }
-  });
-
-  // Independent products share the existing navigation timing and easing.
-  $('.app-nav .item.independent-products').click(function() {
-    if ($('body').hasClass('mobile-nav--is--visible')) {
-      window.setTimeout(scrollToIndependentProducts, 300);
-    } else {
-      scrollToIndependentProducts();
-    }
-  });
-
-  // Scroll to About from app nav
-  $('.app-nav .item.about').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      function scrollDelay() {
-        window.setTimeout(scrollToAbout, 300);
-      }
-      scrollDelay();
-    }
-    else {
-      scrollToAbout();
-    }
-  });
-
-  // Scroll to Contact from app nav
-  $('.app-nav .item.contact').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      function scrollDelay() {
-        window.setTimeout(scrollToContact, 300);
-      }
-      scrollDelay();
-    }
-    else {
-      scrollToContact();
-    }
   });
 
   // Mobile nav trigger
@@ -591,48 +1078,11 @@ $(document).ready(function() {
     }
   });
 
-  // Close mobile nav from app nav item
-  $('.app-nav .item').click(function() {
-    if ( $('body').hasClass('mobile-nav--is--visible') ){
-      closeMobileNav();
-    }
-  });
-
   // Auto hide app nav on window resize to prevent visibility bugs
   $(window).on( 'resize', function() {
     if ( $('body').hasClass('mobile-nav--is--visible') ){
       closeMobileNav();
     }
-  });
-
-  // Make theme slider visible on hover on no touch devices
-  $('html.no-touchevents .option.theme').mouseenter(function() {
-    $('body').addClass('theme-slider--is--visible');
-  });
-  $('html.no-touchevents .option.theme').mouseleave(function() {
-    $('body').removeClass('theme-slider--is--visible');
-  });
-
-  // Make theme slider visible on tap on touch devices
-  $('html.touchevents .option.theme').click(function() {
-    $('body').addClass('theme-slider--is--visible');
-    // alert('option tapped');
-  });
-  // Make theme slider invisible if anything besides the slider is tapped
-  $('html.touchevents').click(function(event) {
-    if (!$(event.target).closest('.option.theme').length) {
-      $('body').removeClass('theme-slider--is--visible');
-    }
-  });
-
-  // Theme slider
-  $('.app-aside .option.theme .slider').on('input', function() {
-    selectPortfolioTheme(this.value);
-  });
-
-  // Grid overlay
-  $('.option.grid').click(function() {
-    appGridOverlay();
   });
 
   // Intro section options
@@ -679,6 +1129,7 @@ function initAudienceTabs() {
   let headlineMotion = [];
   let observer;
   let inView = false;
+  let introducing = Boolean(document.querySelector('body > .signature, .signature-scroll .signature:not([hidden])'));
   let hasFocus = false;
   const underline = document.createElement('span');
   const underlineResize = new ResizeObserver(() => positionUnderline());
@@ -763,6 +1214,7 @@ function initAudienceTabs() {
     });
     if (desktop.matches) panel.setAttribute('aria-labelledby', tabs[index].id);
     positionUnderline(animate);
+    if (desktop.matches && outgoing !== incoming) hero.dispatchEvent(new Event('audience-change'));
 
     if (!animate || outgoing === incoming || reducedMotion.matches || !incoming.animate) return;
 
@@ -809,7 +1261,7 @@ function initAudienceTabs() {
   function syncRotation() {
     if (!reading) return;
 
-    if (!inView || document.hidden || hasFocus) {
+    if (introducing || !inView || document.hidden || hasFocus) {
       [reading, ...headlineMotion].forEach(animation => {
         if (animation.playState === 'running') animation.pause();
       });
@@ -933,6 +1385,16 @@ function initAudienceTabs() {
     const listeners = new AbortController();
     const { signal } = listeners;
 
+    window.addEventListener('signature-visibility', event => {
+      introducing = event.detail;
+      syncRotation();
+    }, { signal });
+    if (introducing) {
+      window.addEventListener('signature-end', () => {
+        introducing = Boolean(document.querySelector('.signature-scroll .signature:not([hidden])'));
+        syncRotation();
+      }, { signal, once: true });
+    }
     list.addEventListener('click', event => {
       const index = tabs.indexOf(event.target.closest('.option'));
       if (index !== -1) selectTab(index);
@@ -1016,7 +1478,7 @@ $(document).keydown(function(key) {
 // Keep the existing duration/easing, but a new destination replaces old work.
 function animatePageScroll(top) {
   var duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 750;
-  $('html, body').stop(true).animate({ scrollTop: top }, duration, 'easeOutCubic');
+  return $('html, body').stop(true).animate({ scrollTop: top }, duration, 'easeOutCubic').promise();
 }
 
 // Native scrolling should also interrupt a pending programmatic journey.
@@ -1029,45 +1491,13 @@ document.addEventListener('keydown', function (event) {
   }
 });
 
-// Scroll to Intro
+// Keep the entry points used by the homepage performance checks.
 function scrollToIntro() {
-  // $('html, body').animate({ scrollTop: $('.section.intro').offset().top }, 750, 'easeOutCubic');
   animatePageScroll(0);
 }
 
-// Scroll to Values
-function scrollToValues() {
-  // $('html, body').animate({ scrollTop: $('.section.values').offset().top - 90 }, 750, 'easeOutCubic');
-  animatePageScroll($('.section.values').offset().top);
-}
-
-// Scroll to Background
-function scrollToBackground() {
-  animatePageScroll($('.section.background').offset().top);
-}
-
-// Scroll to References
-function scrollToReferences() {
-  animatePageScroll($('.section.references').offset().top);
-}
-
-// Scroll to Before We Work Together
-function scrollToFaq() {
-  animatePageScroll($('.section.faq').offset().top);
-}
-
-// Scroll to Work
 function scrollToWork() {
-  animatePageScroll($('.section.work').offset().top);
-}
-
-function scrollToIndependentProducts() {
-  animatePageScroll($('#things-ive-built').offset().top);
-}
-
-// Scroll to About
-function scrollToAbout() {
-  animatePageScroll($('.section.about').offset().top);
+  animatePageScroll(document.getElementById('projects').offsetTop);
 }
 
 // Scroll to Contact
@@ -1118,10 +1548,6 @@ function closeMobileNav() {
   removeTransitioningClassDelay();
 }
 
-function selectPortfolioTheme(value) {
-  window.dispatchEvent(new CustomEvent('mobile-portfolio-theme', { detail: value }));
-}
-
 function appTheme() {
   selectPortfolioTheme(document.documentElement.dataset.mobileTheme === '0' ? 16 : 0);
 }
@@ -1136,156 +1562,277 @@ function appGridOverlay() {
   $('.app-grid-overlay').toggleClass('is--visible');
 }
 
-// Sidebar section tracking: existing click handlers still own smooth scrolling.
-$(function () {
-  // Select by document order at one reading line, never observer callback order.
-  // Keep the preceding destination active through unlinked editorial interludes.
-  function trackSidebarNavigation(items, options) {
-    items = items.filter(function (item) { return item.section; }).sort(function (a, b) {
-      if (a.section === b.section) { return 0; }
-      return a.section.compareDocumentPosition(b.section) & 2 ? 1 : -1;
-    });
-    var observer;
-    var frame;
-    var readingLine;
-    var pendingLink;
-    var pendingTimer;
+// Measure the sticky row as soon as the homepage markup is ready.
+document.addEventListener('DOMContentLoaded', function () {
+  const nav = document.getElementById('portfolio-sections');
+  if (!nav) return;
+  const rows = nav.querySelector('.content');
+  const brand = document.querySelector('.mp-header-region');
+  const clients = document.getElementById('clients');
+  const hello = document.getElementById('hello');
+  const composition = hello.querySelector(':scope > .content');
+  const audience = hello.querySelector('.options');
+  const panel = hello.querySelector('#audience-panel');
+  const projectHeading = document.querySelector('#projects h2');
+  const tools = document.querySelector('aside.app-aside');
+  const desktop = matchMedia('(width > 1020px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const items = Array.from(rows.querySelectorAll('a.item[href^="#"]'), link => ({
+    link, section: document.getElementById(link.hash.slice(1))
+  })).filter(item => item.section);
+  const marker = document.createElement('span');
+  marker.className = 'sidebar-marker';
+  marker.setAttribute('aria-hidden', 'true');
+  rows.append(marker);
 
-    function select(link) {
-      var changed = link && link.getAttribute('aria-current') !== 'location';
-      items.forEach(function (item) {
-        var active = item.link === link && !item.link.hidden;
-        item.link.classList.toggle('is--active', active);
-        if (active) {
-          item.link.setAttribute('aria-current', 'location');
-        } else {
-          item.link.removeAttribute('aria-current');
-        }
-      });
-      if (changed && options.onActiveChange) { options.onActiveChange(link); }
-    }
-
-    function clearPending() {
-      window.clearTimeout(pendingTimer);
-      pendingLink = null;
-    }
-
-    function update() {
-      frame = null;
-      var visible = items.filter(function (item) {
-        return !item.link.hidden && !item.section.hidden && item.section.getClientRects().length;
-      });
-      if (!visible.length) { return; }
-      var current = visible[0];
-      visible.forEach(function (item) {
-        if (item.section.getBoundingClientRect().top <= readingLine + 2) { current = item; }
-      });
-      if (window.scrollY > 2 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        current = visible[visible.length - 1];
-      }
-      if (pendingLink && visible.some(function (item) { return item.link === pendingLink; })) {
-        if (current.link !== pendingLink) { return; }
-      }
-      clearPending();
-      select(current.link);
-    }
-
-    function schedule() {
-      if (!frame) { frame = window.requestAnimationFrame(update); }
-    }
-
-    function rebuild() {
-      var height = Math.max(4, window.innerHeight);
-      var clearance = 0;
-      if (options.anchorClearance && items.length) {
-        clearance = (parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0) +
-          (parseFloat(window.getComputedStyle(items[0].section).scrollMarginTop) || 0);
-      }
-      readingLine = Math.floor(Math.min(height - 2, Math.max(height * 0.3, clearance + 2)));
-      if ('IntersectionObserver' in window) {
-        if (observer) { observer.disconnect(); }
-        observer = new IntersectionObserver(schedule, {
-          rootMargin: '-' + readingLine + 'px 0px -' + (height - readingLine - 2) + 'px 0px',
-          threshold: 0
-        });
-        items.forEach(function (item) { observer.observe(item.section); });
-      }
-      schedule();
-    }
-
-    function activate(link) {
-      clearPending();
-      pendingLink = link;
-      select(link);
-      // Hold the clicked destination during smooth travel, including the mobile delay.
-      pendingTimer = window.setTimeout(function () { clearPending(); schedule(); }, 1500);
-    }
-
-    function cancelPending() {
-      if (pendingLink) { clearPending(); schedule(); }
-    }
-    window.addEventListener('wheel', cancelPending, { passive: true });
-    window.addEventListener('touchstart', cancelPending, { passive: true });
-    document.addEventListener('keydown', function (event) {
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(event.key) !== -1) {
-        cancelPending();
-      }
-    });
-    window.addEventListener('resize', rebuild, { passive: true });
-    window.addEventListener('load', schedule, { once: true });
-    if ('IntersectionObserver' in window && items.length) {
-      // A short final section may never reach the reading line before page end.
-      var endObserver = new IntersectionObserver(schedule, { threshold: [0, 1] });
-      endObserver.observe(options.footer || items[items.length - 1].section);
-    } else {
-      // Only browsers without IntersectionObserver need a scroll listener.
-      window.addEventListener('scroll', schedule, { passive: true });
-    }
-    rebuild();
-    return { activate: activate, refresh: schedule };
-  }
-  var items = Array.from(document.querySelectorAll('.app-nav .item[href^="#"]')).map(function (link) {
-    return {
-      link: link,
-      section: document.getElementById(link.getAttribute('href').slice(1))
-    };
-  });
   homepageCompactNavigation = window.createCompactNavigationViewport({
-    nav: document.querySelector('.app-nav'),
-    propertyTarget: document.body,
-    propertyPrefix: '--home-compact',
-    prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  });
-  var tracking = trackSidebarNavigation(items, {
-    onActiveChange: function(link) { homepageCompactNavigation.reveal(link, false); }
-  });
-  items.forEach(function (item) {
-    item.link.addEventListener('click', function (event) {
-      if (!item.section) { return; }
-      // Avoid a native hash jump competing with the existing jQuery smooth scroll.
-      event.preventDefault();
-      var destination = item.link.getAttribute('href');
-      if (window.history.pushState && window.location.hash !== destination) {
-        window.history.pushState(null, '', destination);
-      }
-      tracking.activate(item.link);
-    });
+    nav, propertyTarget: document.body, propertyPrefix: '--home-compact',
+    prefersReducedMotion: reduced.matches
   });
 
-  // Restore this new destination on deep links and Back/Forward navigation.
-  // Existing destinations keep their current page-load and scrolling behavior.
-  function restoreIndependentProducts() {
-    if (window.location.hash === '#things-ive-built' && !document.body.classList.contains('is--loading')) {
-      var section = document.getElementById('things-ive-built');
-      if (section && section.getClientRects().length) {
-        window.scrollTo(0, section.offsetTop);
-        tracking.refresh();
+  let active = items[0];
+  let covered = document.body.hasAttribute('data-signature-cover');
+  let visible = [];
+  let pageEnd, viewportHeight, overflowing, motion, pending;
+  let helloHold = 0;
+  let mobileDelay;
+
+  function placeMarker(item, previous) {
+    const interrupted = motion?.playState === 'running';
+    motion?.cancel();
+    marker.style.translate = '0 ' + item.center + 'px';
+    if (previous && !interrupted && !reduced.matches && marker.animate) {
+      const distance = previous.center - item.center;
+      motion = marker.animate({ transform: ['translateY(' + distance + 'px)', 'none'] },
+        { duration: 270, easing: 'cubic-bezier(.35, 0, .2, 1)' });
+    }
+    revealActive(item);
+  }
+
+  function revealActive(item) {
+    if (overflowing && !(nav.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) {
+      const top = nav.scrollTop;
+      if (item.y < top) nav.scrollTop = item.y;
+      else if (item.y + item.height > top + viewportHeight) {
+        nav.scrollTop = item.y + item.height - viewportHeight;
       }
     }
   }
-  window.addEventListener('pageshow', restoreIndependentProducts);
-  window.addEventListener('homepage-ready', restoreIndependentProducts);
-  window.addEventListener('popstate', restoreIndependentProducts);
-  window.addEventListener('hashchange', restoreIndependentProducts);
-  if (document.fonts) { document.fonts.ready.then(restoreIndependentProducts); }
+
+  function select(item) {
+    if (!item || item === active) return;
+    const previous = active;
+    active = item;
+    previous.link.classList.remove('is--active');
+    previous.link.removeAttribute('aria-current');
+    item.link.classList.add('is--active');
+    item.link.setAttribute('aria-current', 'location');
+    if (desktop.matches) placeMarker(item, previous);
+    else homepageCompactNavigation.reveal(item.link, false);
+  }
+
+  // Only compare cached numbers during scrolling. Unlinked interludes keep
+  // their preceding section. A short Contact becomes active at page end.
+  function update() {
+    if (covered || pending || !visible.length) return;
+    const y = window.scrollY;
+    let index = visible.length - 1;
+    if (y < pageEnd - 2 || y <= 2) {
+      while (index > 0 && visible[index].start > y) index--;
+    }
+    select(visible[index]);
+  }
+
+  function measureSections() {
+    visible = items.filter(({ link, section }) => !link.hidden && section.offsetHeight);
+    const readingLine = Math.floor(window.innerHeight * 0.3) + 2;
+    pageEnd = document.documentElement.scrollHeight - window.innerHeight;
+    for (const item of visible) {
+      item.start = item.section.offsetTop - readingLine;
+      if (desktop.matches && item.section.id === 'projects') {
+        // The text box reserves the tallest variant. Track the visible
+        // headline itself and the lower edge of the Projects heading.
+        const headline = panel.querySelector('.text.is--visible');
+        const textEnd = hello.offsetTop + helloHold + panel.getBoundingClientRect().top -
+          composition.getBoundingClientRect().top + headline.getBoundingClientRect().height;
+        const headingEnd = projectHeading.getBoundingClientRect().bottom + window.scrollY;
+        item.start = Math.max(textEnd, headingEnd - window.innerHeight);
+      }
+    }
+  }
+
+  function measureSidebar() {
+    if (!desktop.matches) return;
+    // Keep fractional line heights, especially for the Arabic typeface.
+    let height = 0;
+    for (const item of items) {
+      item.y = height;
+      item.height = item.link.getBoundingClientRect().height;
+      item.center = item.y + item.height / 2;
+      height += item.height;
+    }
+    const header = brand.offsetHeight;
+    const utilityHeight = tools.offsetHeight;
+    // Let the top inset give up space before dropping the hold on short
+    // screens. Measure relative to the tabs so this is independent of scroll
+    // position and of the previous inset.
+    const lead = audience.getBoundingClientRect().top;
+    const room = window.innerHeight - (clients.getBoundingClientRect().bottom - lead);
+    hello.style.setProperty('--hello-room', room + 'px');
+    const edge = clients.offsetTop;
+    const size = composition.getBoundingClientRect().height;
+    viewportHeight = nav.clientHeight;
+    overflowing = viewportHeight < Math.round(height);
+    document.body.style.setProperty('--brand-height', header + 'px');
+    document.body.style.setProperty('--utility-height', utilityHeight + 'px');
+    document.body.style.setProperty('--rows-height', height + 'px');
+    document.body.style.setProperty('--hero-edge', edge + 'px');
+    // Use the closed sidebar's travel even while its color picker is open.
+    // The grid adds that distance only when the entire group can stay visible.
+    if (!reduced.matches && size <= window.innerHeight) {
+      hello.style.setProperty('--hello-size', size + 'px');
+    } else {
+      hello.style.removeProperty('--hello-size');
+    }
+    helloHold = Math.max(0, hello.getBoundingClientRect().height - size);
+    placeMarker(active);
+  }
+
+  function measure() {
+    measureSidebar();
+    measureSections();
+    update();
+  }
+
+  function navigate(event, item) {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    clearTimeout(mobileDelay);
+    if (location.hash !== item.link.hash) history.pushState(null, '', item.link.hash);
+    pending = scroll;
+    select(item);
+    function scroll() {
+      // Let the existing animation settle or be interrupted instead of guessing
+      // when to release the destination with a timeout.
+      animatePageScroll(item.section.offsetTop).done(() => {
+        if (pending !== scroll) return;
+        pending = null;
+        update();
+      });
+    }
+    if (document.body.classList.contains('mobile-nav--is--visible')) {
+      closeMobileNav();
+      mobileDelay = setTimeout(scroll, 300);
+    } else scroll();
+  }
+
+  items.forEach(item => item.link.addEventListener('click', event => navigate(event, item)));
+  brand.querySelector('.mp-brand').addEventListener('click', event => {
+    if (desktop.matches) navigate(event, items[0]);
+  });
+
+  function restore() {
+    clearTimeout(mobileDelay);
+    pending = null;
+    $('html, body').stop(true);
+    measure();
+  }
+
+  // Resolve the sticky Hello geometry before the incoming Projects snapshot.
+  // A restored document can still be scrolled to the card that opened the study.
+  function showProjects() {
+    if (!desktop.matches) return;
+    const projects = items.find(item => item.section.id === 'projects');
+    restore();
+    window.scrollTo({ top: projects.section.offsetTop, behavior: 'instant' });
+    select(projects);
+    placeMarker(projects);
+  }
+  window.addEventListener('project-return', showProjects);
+
+  window.addEventListener('signature-visibility', event => {
+    covered = event.detail;
+    if (covered) {
+      select(items[0]);
+      placeMarker(active);
+    } else {
+      update();
+    }
+  });
+
+  // Native hash navigation and session history own the actual scroll offset.
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('popstate', restore);
+  window.addEventListener('hashchange', restore);
+  // A fragment can resolve against the unpinned grid or the fallback font.
+  // Check that initial destination once after native restoration and font
+  // layout. User input and session history always take precedence.
+  const initial = items.find(item => item.link.hash === location.hash);
+  if (desktop.matches && initial && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    const intent = new AbortController();
+    const { signal } = intent;
+    for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown', 'popstate', 'pagehide']) {
+      window.addEventListener(type, () => intent.abort(), { signal, passive: true });
+    }
+    window.addEventListener('pageshow', async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => {
+        if (signal.aborted) return;
+        intent.abort();
+        if (!desktop.matches || initial.link.hash !== location.hash) return;
+        measure();
+        const top = Math.min(initial.section.offsetTop, pageEnd);
+        if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: 'instant' });
+        update();
+      });
+    }, { once: true, signal });
+  }
+  window.addEventListener('resize', measure);
+  hello.addEventListener('audience-change', () => {
+    measureSections();
+    update();
+  });
+  function syncTracking() {
+    if (!desktop.matches) {
+      helloHold = 0;
+      hello.style.removeProperty('--hello-size');
+      hello.style.removeProperty('--hello-room');
+      document.body.style.removeProperty('--hero-edge');
+      document.body.style.removeProperty('--rows-height');
+      document.body.style.removeProperty('--brand-height');
+      document.body.style.removeProperty('--utility-height');
+    }
+    window.removeEventListener('scroll', update);
+    if (desktop.matches || document.documentElement.dataset.mobileScreen === 'full') {
+      window.addEventListener('scroll', update, { passive: true });
+    }
+    measure();
+  }
+  desktop.addEventListener('change', syncTracking);
+  reduced.addEventListener('change', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+
+  if (window.ResizeObserver) {
+    // When the picker takes space, reveal the current row without remeasuring
+    // the whole document on each frame of the height transition.
+    new ResizeObserver(([entry]) => {
+      if (!desktop.matches) return;
+      viewportHeight = entry.contentRect.height;
+      overflowing = viewportHeight < rows.offsetHeight;
+      revealActive(active);
+    }).observe(nav);
+    const sizes = new ResizeObserver(entries => {
+      // FAQ and lazy media resizes only invalidate section offsets.
+      if (entries.some(({ target }) => target === rows ||
+          target === brand || target === tools || target === composition)) measureSidebar();
+      measureSections();
+      update();
+    });
+    document.querySelectorAll('.app-main > .section').forEach(section => sizes.observe(section));
+    [brand, rows, tools, composition].forEach(element => sizes.observe(element));
+  }
+  syncTracking();
+  if (location.hash === '#projects' && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    showProjects();
+  }
 });

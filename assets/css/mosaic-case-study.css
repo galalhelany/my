@@ -268,7 +268,6 @@ body[data-case-study-project="mosaic-erp"] .mosaic-supporting-entities span {
 
 body[data-case-study-project="mosaic-erp"] .mosaic-question-grid,
 body[data-case-study-project="mosaic-erp"] .mosaic-flow-cards,
-body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list,
 body[data-case-study-project="mosaic-erp"] .mosaic-insight-grid {
   margin-top: 36px;
   display: grid;
@@ -279,7 +278,6 @@ body[data-case-study-project="mosaic-erp"] .mosaic-insight-grid {
 
 body[data-case-study-project="mosaic-erp"] .mosaic-question-grid article,
 body[data-case-study-project="mosaic-erp"] .mosaic-flow-cards article,
-body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list article,
 body[data-case-study-project="mosaic-erp"] .mosaic-insight-grid article {
   min-width: 0;
   padding: 22px;
@@ -296,8 +294,7 @@ body[data-case-study-project="mosaic-erp"] .mosaic-flow-cards h3 {
 }
 
 body[data-case-study-project="mosaic-erp"] .mosaic-question-grid p,
-body[data-case-study-project="mosaic-erp"] .mosaic-flow-cards p,
-body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list p {
+body[data-case-study-project="mosaic-erp"] .mosaic-flow-cards p {
   margin-top: 10px;
   font-size: var(--text-body-sm);
   line-height: var(--leading-body-sm);
@@ -305,7 +302,6 @@ body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list p {
 }
 
 body[data-case-study-project="mosaic-erp"] .mosaic-flow-cards > article > span,
-body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list > article > span,
 body[data-case-study-project="mosaic-erp"] .mosaic-insight-grid > article > span,
 body[data-case-study-project="mosaic-erp"] .mosaic-context-split > article > span,
 body[data-case-study-project="mosaic-erp"] .mosaic-before-after > article > span {
@@ -861,17 +857,6 @@ body[data-case-study-project="mosaic-erp"] .mosaic-ia-flow__detail strong {
   }
 }
 
-body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list article {
-  display: grid;
-  grid-template-columns: minmax(110px, 0.28fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 18px;
-}
-
-body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list p {
-  margin-top: 0;
-}
-
 body[data-case-study-project="mosaic-erp"] .mosaic-outcomes strong {
   font-size: var(--text-stat);
   line-height: var(--leading-stat);
@@ -955,7 +940,6 @@ body[data-case-study-project="mosaic-erp"] .mosaic-insight-grid article:last-chi
 @media (max-width: 760px) {
   body[data-case-study-project="mosaic-erp"] .mosaic-question-grid,
   body[data-case-study-project="mosaic-erp"] .mosaic-flow-cards,
-  body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list,
   body[data-case-study-project="mosaic-erp"] .mosaic-insight-grid,
   body[data-case-study-project="mosaic-erp"] .mosaic-context-split,
   body[data-case-study-project="mosaic-erp"] .mosaic-before-after,
@@ -979,11 +963,6 @@ body[data-case-study-project="mosaic-erp"] .mosaic-insight-grid article:last-chi
   body[data-case-study-project="mosaic-erp"] .mosaic-hierarchy li {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
-  }
-
-  body[data-case-study-project="mosaic-erp"] .mosaic-annotation-list article {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
   }
 
   body[data-case-study-project="mosaic-erp"] .mosaic-evidence-chain {

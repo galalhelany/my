@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arab Tourism Organization · Motion study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153d32;--gold:#967632;--hair:#c5c9bf}
+body{margin:0;background:#f7f6f0;color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{width:min(92vw,1200px,calc(105vh + 205px));min-height:100svh;margin:auto;padding:32px 0;display:flex;flex-direction:column;gap:22px;justify-content:center}
+header,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:24px}
+h1{font:normal clamp(28px,3.55vw,52px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:0}
+header p{font-size:clamp(16px,1.6vw,22px);margin:0}
+.row{gap:clamp(28px,4vw,64px)}
+section{flex:1;min-width:0}
+#stage{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:6px;background:#d6ded2}
+.controls{gap:12px;padding-top:14px}
+button,input{cursor:pointer;font:inherit;color:inherit}
+button{background:none;border:none;display:flex;align-items:center;justify-content:center;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid #876825;outline-offset:3px}
+.controls button{min-height:40px;min-width:40px;border-radius:50%}
+.controls button:hover,.controls [aria-pressed=true]{background:#dde7de}
+.controls #toggle{background:var(--ink);color:white;font-weight:500;min-width:90px;padding:0 17px;border-radius:30px}
+input{appearance:none;margin:0;min-width:30px;flex:1;height:38px;background:linear-gradient(to right,var(--ink) var(--p,0%),var(--hair) var(--p,0%)) center/100% 3px no-repeat}
+input::-webkit-slider-thumb{appearance:none;background:var(--ink);border-radius:50%;width:13px;height:13px}
+output{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{width:clamp(212px,22vw,264px)}
+nav button{display:flex;justify-content:space-between;width:100%;gap:12px;border-top:1px solid var(--hair);min-height:clamp(44px,6.3vh,68px);text-align:left;color:#53675f}
+nav button span{font:normal clamp(16px,1.48vw,22px) Georgia,serif}
+nav button small{font-variant-numeric:tabular-nums;font-size:12px}
+nav button[aria-current=true],nav button:hover{color:#846420;border-color:#a98644}
+nav button[aria-current=true] span{font-style:italic}
+@media(max-width:800px){header{align-items:start;flex-direction:column;gap:5px}.row{display:block}nav{display:grid;width:100%;grid-template-columns:1fr 1fr;column-gap:6%;margin-top:22px}nav button{gap:6px}nav button span{font-size:16px}nav button small{font-size:10px}.controls{gap:5px}.controls button{min-width:30px}.controls #toggle{min-width:68px;padding:0 9px;font-size:13px}output{font-size:11px}}
+</style>
+<main>
+<header><h1>Arab Tourism Organization</h1><p lang="ar" dir="rtl">المنظمة العربية للسياحة</p></header>
+<div class="row">
+<section>
+<div id="stage" role="img" aria-label="Explore the Arabic ATO website from its homepage through research, publications and member destinations"></div>
+<div class="controls">
+<button id="toggle" disabled>Play</button>
+<button id="replay" title="Replay from the beginning" aria-label="Replay"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7.3M3 4v7h7"/></svg></button>
+<input id="time" min="0" max="21000" type="range" step="1" value="0" aria-label="Animation time">
+<output aria-live="off" id="stamp">0.00 / 21.00</output>
+<button id="loop" title="Loop playback" aria-label="Loop playback" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 12v-2a4 4 0 014-4h14M7 22l-4-4 4-4m14-2v2a4 4 0 01-4 4H3"/></svg></button>
+</div>
+</section>
+<nav aria-label="Jump to a scene">
+<button data-at="0"><span>Homepage</span><small>00.00</small></button>
+<button data-at="3300"><span>Navigation</span><small>03.30</small></button>
+<button data-at="6250"><span>Research</span><small>06.25</small></button>
+<button data-at="8020"><span>Publication</span><small>08.02</small></button>
+<button data-at="11900"><span>Training</span><small>11.90</small></button>
+<button data-at="14200"><span>News</span><small>14.20</small></button>
+<button data-at="16100"><span>Awards</span><small>16.10</small></button>
+<button data-at="18220"><span>Member countries</span><small>18.22</small></button>
+</nav>
+</div>
+</main>
+<script>/*__SOURCE__*/</script>
+</html>

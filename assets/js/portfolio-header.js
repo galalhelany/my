@@ -13,11 +13,8 @@
   const brand = region.querySelector('.mp-brand');
   const skip = region.querySelector('.mp-skip');
   const disclosures = region.querySelectorAll('.mp-details');
-  const caseToc = region.querySelector('.mp-details:has(.mp-case-toc)');
-  const caseBottomNav = caseToc && document.querySelector('.mp-nav');
-  const readingSettings = region.querySelector('[data-reading-settings]');
-  const legacyTextSize = document.querySelector('.app-aside .option.text-size input');
-  const article = document.querySelector('.case-study-article');
+  const reader = document.querySelector('[data-reader]')?.reader;
+  const readingSettings = document.querySelector('[data-reading-settings]');
   const mobile = matchMedia('(max-width: 1020px)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let workExpanded = false;
@@ -25,7 +22,7 @@
   let readingPicker;
 
   function setCompact(compact, animate = true) {
-    compact = compact && !workExpanded;
+    compact = compact && !workExpanded && !reader;
     if (!animate) expanded.parentElement.removeAttribute('data-header-motion');
     if (expanded.inert === compact) return;
     const outgoing = compact ? expanded : compactActions;
@@ -40,6 +37,7 @@
   }
 
   function syncLocale() {
+    if (reader) return;
     locale.setAttribute('href', localePath + location.search + location.hash);
   }
 
@@ -103,45 +101,43 @@
     }
   }
 
-  function createPickerSlider(dialog, { source, label, read, apply, describe, lineHeight }, activeDrags, labels) {
-    // Both reading controls reuse the original five-stop text-size rail.
+  function createPickerSlider(dialog, { source, label, read, apply, describe, key }, activeDrags, labels) {
+    // Both pickers share the real theme track, ticks and 48px icon thumb.
     const rail = document.createElement('div');
     rail.className = 'app-aside';
-    if (dialog.id === 'mp-reading-settings') rail.classList.add('mp-picker-surface');
+    if (labels) rail.classList.add('reading-rail');
     const option = source.closest('.option').cloneNode(true);
     option.removeAttribute('tabindex');
     option.removeAttribute('aria-label');
+    option.removeAttribute('aria-expanded');
     option.querySelector('.dots').setAttribute('aria-hidden', 'true');
     const icon = option.querySelector('svg');
     icon.setAttribute('aria-hidden', 'true');
-    if (lineHeight) {
-      // Lucide-style arrows with three text lines.
-      icon.setAttribute('viewBox', '0 0 24 24');
-      icon.setAttribute('fill', 'none');
-      icon.setAttribute('stroke', 'currentColor');
-      icon.setAttribute('stroke-width', '2');
-      icon.setAttribute('stroke-linecap', 'round');
-      icon.setAttribute('stroke-linejoin', 'round');
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', 'M5 4v16m-3-3 3 3 3-3M2 7l3-3 3 3m4-3h9m-9 8h9m-9 8h9');
-      path.style.fill = 'none';
-      path.style.stroke = 'var(--color--foreground--100)';
-      icon.replaceChildren(path);
-    }
-
     const slider = option.querySelector('input');
+    if (labels) {
+      slider.min = '0';
+      slider.max = '4';
+      slider.id = 'reading-' + key;
+      const paths = ['M5 18l6-13h2l6 13M7 14h10','M5 4v16m-3-3 3 3 3-3M2 7l3-3 3 3m4-3h9m-9 8h9m-9 8h9','M4 5h16M4 9h10M4 15h16M4 19h10','M3 4v16m18-16v16M6 12h12m-3-3 3 3-3 3M9 9l-3 3 3 3'];
+      icon.setAttribute('viewBox','0 0 24 24');
+      icon.innerHTML = '<path d="' + paths[['size','leading','gap','width'].indexOf(key)] + '" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"/>';
+    }
+    if (!labels) slider.removeAttribute('id');
     slider.setAttribute('aria-label', label);
-    slider.setAttribute('aria-orientation', 'vertical');
+    slider.setAttribute('aria-orientation', labels ? 'horizontal' : 'vertical');
     rail.append(option);
     dialog.append(rail);
 
     let caption;
     if (labels) {
-      caption = document.createElement('span');
+      const title = document.createElement('label');
+      title.htmlFor = slider.id;
+      title.textContent = label;
+      caption = document.createElement('bdi');
+      caption.dir = 'ltr';
       caption.className = 'mp-reading-slider-label';
-      caption.textContent = label;
-      caption.setAttribute('aria-hidden', 'true');
-      rail.append(caption);
+      caption.setAttribute('aria-hidden','true');
+      rail.prepend(title, caption);
       const rangeKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End']);
       slider.addEventListener('keydown', event => {
         if (rangeKeys.has(event.key)) labels.show(caption);
@@ -161,7 +157,15 @@
 
     function sync() {
       slider.value = read();
-      if (describe) slider.setAttribute('aria-valuetext', describe());
+      if (describe) {
+        const current = dots[slider.valueAsNumber * ((dots.length - 1) / max)];
+        if (current && !current.hasAttribute('data-current')) {
+          option.querySelector('[data-current]')?.removeAttribute('data-current');
+          current.setAttribute('data-current','');
+        }
+        caption.textContent = describe();
+        slider.setAttribute('aria-valuetext',caption.textContent);
+      }
       option.style.setProperty('--mp-theme-position', (slider.valueAsNumber - min) / (max - min));
     }
 
@@ -185,6 +189,24 @@
     }
 
     slider.addEventListener('input', preview);
+    if (labels) {
+      // Keep native range dragging, keyboard steps and RTL mirroring.
+      slider.addEventListener('pointerdown', event => {
+        if (event.button || !event.isPrimary) return;
+        dragging = event.pointerId;
+        slider.setPointerCapture(dragging);
+        activeDrags.add(dragging);
+        labels.show(caption);
+      });
+      slider.addEventListener('lostpointercapture', event => {
+        activeDrags.delete(event.pointerId);
+        if (dragging === event.pointerId) {
+          dragging = undefined;
+          labels.release(caption);
+        }
+      });
+      return {rail, slider, sync};
+    }
     slider.addEventListener('pointerdown', event => {
       if ((!event.isPrimary && dialog.id === 'mp-theme-picker') || event.button !== 0 || dragging !== undefined) return;
       event.preventDefault();
@@ -213,43 +235,106 @@
 
   function createPicker(trigger, controls, reading = false) {
     const dialog = document.createElement('dialog');
-    dialog.className = reading ? 'mp-theme-picker' : 'mp-theme-picker mp-picker-surface';
+    dialog.className = reading ? 'reading-settings-panel' : 'mp-theme-picker mp-picker-surface';
     dialog.id = reading ? 'mp-reading-settings' : 'mp-theme-picker';
     dialog.setAttribute('aria-label', trigger.getAttribute('aria-label'));
 
     const activeDrags = new Set();
     const labels = reading ? createReadingLabels(dialog) : null;
+    if (reading) reader.desktopSettings.setAttribute('aria-controls',dialog.id);
     const sliders = controls.map(control => createPickerSlider(dialog, control, activeDrags, labels));
     document.body.append(dialog);
     trigger.setAttribute('aria-controls', dialog.id);
     let backdropPress;
     let closeTimer;
-    let returnScroll;
+    let opener = trigger;
+    const syncPanel = reading ? reader.setupPanel(dialog, sliders, () => close()) : null;
 
     function sync() {
       for (const entry of sliders) entry.sync();
+      syncPanel?.();
     }
 
-    function close(animate = true) {
+    function close(animate = true, restore = true) {
       if (!dialog.open) return;
       clearTimeout(closeTimer);
+      const side = reading && !dialog.matches(':modal');
       dialog.removeAttribute('data-visible');
+      opener.setAttribute('aria-expanded','false');
       labels?.clear();
+      if (side) {
+        dialog.inert = true;
+        reader.setPanel(false,animate);
+      }
       const finish = () => {
         dialog.close();
-        trigger.setAttribute('aria-expanded', 'false');
-        if (mobile.matches) {
-          if (reading) window.scrollTo({ top: returnScroll, behavior: 'instant' });
-          (trigger === theme && expanded.inert ? brand : trigger).focus({ preventScroll: true });
+        if (reading) reader.refreshTools();
+        dialog.inert = false;
+        if (!restore) return;
+        if (reading) {
+          (mobile.matches ? trigger : reader.desktopSettings).focus({preventScroll:true});
+        } else if (mobile.matches) {
+          (trigger === theme && expanded.inert ? brand : trigger).focus({preventScroll:true});
         }
       };
-      if (animate && !reducedMotion.matches) closeTimer = setTimeout(finish, 270);
-      else finish();
+      if (animate && !reducedMotion.matches) {
+        const duration = side ? parseFloat(getComputedStyle(dialog).getPropertyValue('--motion-layout')) : 270;
+        closeTimer = setTimeout(finish,duration);
+      } else finish();
     }
+    function open(source = trigger, animate = true) {
+      if (dialog.hasAttribute('data-visible')) {
+        if (reading) close();
+        return;
+      }
+      clearTimeout(closeTimer);
+      sync();
+      opener = source;
+      opener.setAttribute('aria-controls',dialog.id);
+      const side = reading && !mobile.matches;
+      dialog.inert = false;
+      if (!dialog.open) {
+        if (side) dialog.show();
+        else dialog.showModal();
+        dialog.getBoundingClientRect();
+      }
+      if (side) reader.setPanel(true,animate);
+      if (reading) reader.refreshTools();
+      dialog.setAttribute('data-visible','');
+      opener.setAttribute('aria-expanded','true');
+      if (reading) dialog.querySelector('.reading-options').scrollTop = 0;
+      const selected = dialog.querySelector('input[type=radio]:checked') || dialog.querySelector('.reading-panel-header button');
+      (selected || sliders[0].slider).focus({preventScroll:true});
+      if (reading && selected?.matches('input')) {
+        const scroller = dialog.querySelector('.reading-options');
+        const card = selected.closest('label');
+        if (card.offsetTop + card.offsetHeight > scroller.clientHeight) {
+          scroller.scrollTop = card.offsetTop - 12;
+        }
+      }
+      dialog.scrollTop = 0;
+    }
+    function adapt() {
+      if (!dialog.open) return;
+      const visible = dialog.hasAttribute('data-visible');
+      const focus = document.activeElement;
+      const pos = dialog.querySelector('.reading-options').scrollTop;
+      close(false,false);
+      if (visible) {
+        open(mobile.matches ? trigger : reader.desktopSettings,false);
+        dialog.querySelector('.reading-options').scrollTop = pos;
+        if (dialog.contains(focus)) focus.focus({preventScroll:true});
+      }
+    }
+    if (reading) document.addEventListener('keydown',event=>{
+      if (event.key !== 'Escape' || !dialog.open || dialog.matches(':modal') ||
+          document.querySelector('dialog:modal,[data-case-lightbox]')) return;
+      event.preventDefault();
+      close();
+    },true);
 
     const onBackdrop = event => {
       if (event.target !== dialog) return false;
-      if (reading) return true;
       const { left, right, top, bottom } = dialog.getBoundingClientRect();
       return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
     };
@@ -263,20 +348,7 @@
       event.preventDefault();
       close();
     });
-    return {
-      sync,
-      close,
-      open() {
-        if (dialog.open) return;
-        sync();
-        returnScroll = window.scrollY;
-        dialog.showModal();
-        dialog.getBoundingClientRect();
-        dialog.setAttribute('data-visible', '');
-        trigger.setAttribute('aria-expanded', 'true');
-        sliders[0].slider.focus({ preventScroll: true });
-      }
-    };
+    return {sync,close,open,adapt};
   }
 
   theme.addEventListener('click', () => {
@@ -299,30 +371,14 @@
   locale.addEventListener('focus', syncLocale);
   locale.addEventListener('pointerdown', syncLocale);
 
-  if (readingSettings && legacyTextSize && article) {
-    readingSettings.addEventListener('click', () => {
-      readingPicker ??= createPicker(readingSettings, [
-        {
-          source: legacyTextSize,
-          label: readingSettings.dataset.sizeLabel,
-          read: () => legacyTextSize.value,
-          describe: () => legacyTextSize.getAttribute('aria-valuetext'),
-          apply(value) {
-            legacyTextSize.value = value;
-            legacyTextSize.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-        },
-        {
-          source: legacyTextSize,
-          label: root.lang === 'ar' ? 'تباعد الأسطر' : 'Line Height',
-          lineHeight: true,
-          read: () => article.dataset.caseLineHeight,
-          describe: () => article.dataset.caseLineHeightLabel,
-          apply: value => window.dispatchEvent(new CustomEvent('mobile-reading-line-height', { detail: value }))
-        }
-      ], true);
-      readingPicker.open();
-    });
+  if (reader) {
+    const openReading = event => {
+      readingPicker ??= createPicker(readingSettings, reader.controls, true);
+      readingPicker.open(event.currentTarget);
+    };
+    readingSettings.addEventListener('click', openReading);
+    reader.desktopSettings.addEventListener('click', openReading);
+    window.addEventListener('reading:preferences', () => readingPicker?.sync());
   }
 
   document.addEventListener('pointerdown', event => {
@@ -357,39 +413,20 @@
   function measureHeader() {
     root.style.setProperty('--mp-header-height', headerBox.offsetHeight + 'px');
     if (toolbar?.offsetHeight) root.style.setProperty('--mp-tools-height', toolbar.offsetHeight + 'px');
-    if (caseToc?.open) fitCaseToc();
   }
-
-  function fitCaseToc() {
-    const bottom = caseBottomNav?.getBoundingClientRect().top ?? window.innerHeight;
-    const height = Math.max(44, Math.floor(bottom - toolbar.getBoundingClientRect().bottom - 16)) + 'px';
-    if (caseToc.style.getPropertyValue('--mp-toc-room') !== height) caseToc.style.setProperty('--mp-toc-room', height);
-  }
-
-  caseToc?.addEventListener('toggle', () => {
-    if (caseToc.open && mobile.matches) {
-      fitCaseToc();
-      window.addEventListener('scroll', fitCaseToc, { passive: true });
-      window.addEventListener('resize', fitCaseToc, { passive: true });
-    } else {
-      window.removeEventListener('scroll', fitCaseToc);
-      window.removeEventListener('resize', fitCaseToc);
-    }
-  });
 
   const headerSize = new ResizeObserver(measureHeader);
 
   function syncViewport() {
     theme.disabled = !mobile.matches;
-    if (readingSettings && legacyTextSize && article) {
+    if (reader) {
       readingSettings.disabled = !mobile.matches;
+      readingPicker?.adapt();
       root.toggleAttribute('data-reading-settings-ready', mobile.matches);
     }
     root.toggleAttribute('data-portfolio-header-ready', mobile.matches);
     if (!mobile.matches) {
-      if (caseToc) caseToc.open = false;
       themePicker?.close(false);
-      readingPicker?.close(false);
       headerObserver.disconnect();
       headerSize.disconnect();
       root.style.removeProperty('--mp-header-height');
@@ -404,10 +441,6 @@
     headerSize.observe(headerBox);
     if (toolbar) headerSize.observe(toolbar);
     preferences.observe(root, { attributeFilter: ['data-mobile-theme'] });
-    if (readingSettings && article) {
-      preferences.observe(document.body, { attributeFilter: ['data-case-text-size'] });
-      preferences.observe(article, { attributeFilter: ['data-case-line-height'] });
-    }
   }
 
   mobile.addEventListener('change', syncViewport);

@@ -1,0 +1,96 @@
+/* Keep the first frame of a fragment navigation off the hero while the
+   sticky homepage and its web fonts are being measured. */
+@media (width > 1020px) {
+  /* Shared with playEntrance() in script.js. */
+  :root {
+    --sidebar-duration: 1050ms;
+    --sidebar-ease: cubic-bezier(0.65, 0, 0.25, 1);
+    --sidebar-elements-duration: 570ms;
+    --sidebar-elements-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :root[data-project-pending] body { opacity: 0; }
+}
+
+/* Only the desktop documents opt in. Mobile has its own transition. */
+@media (width > 1020px) and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  :root[data-project-leaving] :is(.project-card__cursor, .site-cursor) {
+    visibility: hidden;
+  }
+
+  /* Give each document its own transparent snapshot. Distinct names keep
+     the browser from interpolating between different page heights/offsets. */
+  :root:is([data-project-leaving], [data-project-slide]) body {
+    background: transparent;
+  }
+  :root:is([data-project-leaving], [data-project-slide]) .homepage-page {
+    view-transition-name: project-list;
+  }
+  :root:is([data-project-leaving], [data-project-slide]) .case-study-page {
+    view-transition-name: project-study;
+  }
+  :root:is([data-project-leaving], [data-project-slide]) .case-study-page .app-header {
+    background-image: none;
+  }
+  :root:is([data-project-leaving], [data-project-slide]) .case-study-page > .app-aside::before,
+  :root:is([data-project-leaving], [data-project-slide]) .sidebar-surface {
+    visibility: hidden;
+  }
+
+  :root[data-project-slide]::view-transition {
+    --resting: calc(var(--project-rail) - 100%);
+    /* A short crossfade bridges the turn without an empty frame. */
+    --crossfade: 30ms;
+    background: var(--color--background--100);
+  }
+  :root[data-project-slide]:dir(rtl)::view-transition {
+    --resting: calc(100% - var(--project-rail));
+  }
+
+  /* Only the sidebar paper moves horizontally. The group carries the
+     expansion and its image pair carries the return to the rail. */
+  :root[data-project-slide]::view-transition-group(root) {
+    z-index: 0;
+    animation: project-sheet var(--sidebar-duration) var(--sidebar-ease) reverse both;
+  }
+  :root[data-project-slide]::view-transition-image-pair(root) {
+    background: var(--project-paper);
+    animation: project-sheet var(--sidebar-duration) var(--sidebar-ease) var(--sidebar-duration) both;
+  }
+  :root[data-project-slide]::view-transition-old(root),
+  :root[data-project-slide]::view-transition-new(root) {
+    animation: none;
+    opacity: 0;
+  }
+  @keyframes project-sheet {
+    from { transform: translateX(0); }
+    to { transform: translateX(var(--resting)); }
+  }
+
+  :root[data-project-slide]::view-transition-group(project-list),
+  :root[data-project-slide]::view-transition-group(project-study) {
+    z-index: 1;
+    animation: none;
+  }
+  :root[data-project-slide]::view-transition-old(project-list),
+  :root[data-project-slide]::view-transition-old(project-study) {
+    mix-blend-mode: normal;
+    animation: project-out var(--sidebar-elements-duration) var(--sidebar-elements-ease)
+      calc(var(--sidebar-duration) - var(--sidebar-elements-duration) + var(--crossfade)) reverse both;
+  }
+  :root[data-project-slide]::view-transition-new(project-list),
+  :root[data-project-slide]::view-transition-new(project-study) {
+    mix-blend-mode: normal;
+    animation: project-in var(--sidebar-elements-duration) var(--sidebar-elements-ease)
+      calc(var(--sidebar-duration) - var(--crossfade)) both;
+  }
+  @keyframes project-out {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes project-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

@@ -222,16 +222,11 @@
   var slugs = Object.keys(projects);
   var pageParameters = new URLSearchParams(window.location.search);
   var requestedSlug = pageParameters.get('project');
-  var requestedView = pageParameters.get('view');
   var isMosaicShell = /(?:^|\/)mosaic-arc-erp-case-study(?:-ar)?\.html$/.test(window.location.pathname);
   var defaultSlug = isMosaicShell ? 'mosaic-erp' : slugs[0];
   var slug = projects[requestedSlug] ? requestedSlug : defaultSlug;
   var isMosaicCaseStudy = slug === 'mosaic-erp';
-  var readingView = requestedView === 'tldr' ? 'tldr' : 'details';
   var language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-  var caseStudyPaths = isMosaicCaseStudy
-    ? { en: 'mosaic-arc-erp-case-study.html', ar: 'mosaic-arc-erp-case-study-ar.html' }
-    : { en: 'hamdan-awards-case-study.html', ar: 'hamdan-awards-case-study-ar.html' };
   var project = projects[slug];
   var content = project[language];
   var copy = sharedCopy[language];
@@ -305,32 +300,19 @@
     }
   });
 
-  function buildCaseStudyPath(targetLanguage, view) {
-    var path = caseStudyPaths[targetLanguage];
-    if (view !== 'tldr') {
-      return path;
-    }
-    return path + '?view=tldr';
-  }
-
-  // Keep language controls on the current case study and reading mode.
-  document.querySelectorAll('[data-project-language]').forEach(function (languageLink) {
-    var targetLanguage = languageLink.getAttribute('data-project-language');
-    languageLink.href = buildCaseStudyPath(targetLanguage, readingView);
-  });
-
   // Footer AI links use the current project rather than the homepage prompt.
   // Gemini also receives the prompt through the clipboard because it does not
   // consistently preserve query-string prompts when opening a new chat.
   function getCaseStudySummaryPrompt() {
-    var caseStudyUrl = 'https://galalhelany.com/' + caseStudyPaths[language];
+    var caseStudyUrl = document.querySelector('link[rel="canonical"]').href;
+    var title = document.querySelector('.case-study-hero h1').textContent.trim();
 
     if (language === 'ar') {
-      return 'راجع دراسة حالة ' + content.title + ' على ' + caseStudyUrl +
+      return 'راجع دراسة حالة ' + title + ' على ' + caseStudyUrl +
         ' وقدّم ملخصًا موجزًا ودقيقًا لمسؤول توظيف أو قائد منتج. وضّح سياق المشروع وهدفه، ودور جلال حيلاني وتعاونه مع الفريق، والمشكلات الأساسية للمستخدمين والعمليات، ومنهج البحث والتصميم، وأهم قرارات تجربة المستخدم والمنتج، وكيف تعمل مكونات المنظومة معًا، ثم النتائج والأثر والدروس المستفادة. اعتمد فقط على المعلومات المعروضة في دراسة الحالة، وافصل بوضوح بين الحقائق والاستنتاجات، واحترم ملاحظة السرية، ونظّم الإجابة بعناوين قصيرة ونقاط سهلة القراءة.';
     }
 
-    return 'Review the ' + content.title + ' product-design case study at ' + caseStudyUrl +
+    return 'Review the ' + title + ' product-design case study at ' + caseStudyUrl +
       ' and provide a concise, factual summary for a recruiter or product leader. Explain the project context and objective, Galal Helany’s role and collaboration, the main user and operational problems, the research and design approach, the most important UX and product decisions, how the parts of the ecosystem work together, and the verified outcomes, impact, and key learning. Base the answer only on the case study, clearly distinguish facts from inference, respect the confidentiality note, and organize the response with short headings and scannable bullets.';
   }
 
@@ -411,53 +393,11 @@
 
   // Shared portfolio shell ---------------------------------------------------
   var body = document.body;
-  var isAtoCaseStudy = body.dataset.caseStudyProject === 'ato';
   var article = document.querySelector('.case-study-article');
-  var navigationButton = document.querySelector('[data-portfolio-menu]');
-  var navigationLinks = Array.from(document.querySelectorAll('.case-study-nav .item'));
-  var mobileToc = document.querySelector('.mp-case-toc');
-  var scrollingSection;
-  var initialSectionHash = window.location.hash;
-
-  function sectionLinkForHash(hash) {
-    return navigationLinks.find(function (link) { return link.hash === hash; });
+  var reader = window.createPortfolioReader?.(article, createDesktopCaseNavigation());
+  function reduceMotion() {
+    return body.hasAttribute('data-reading-reduced') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
-
-  function sectionForLink(link) {
-    var section = document.getElementById(link.hash.slice(1));
-    return article && article.contains(section) ? section : null;
-  }
-
-  function readingViewForLocation() {
-    var link = sectionLinkForHash(window.location.hash);
-    var sectionView = link && link.getAttribute('data-reading-nav');
-    return sectionView || (new URLSearchParams(window.location.search).get('view') === 'tldr' ? 'tldr' : 'details');
-  }
-
-  if (mobileToc && article) {
-    // Keep the compact table of contents in sync with the article navigation.
-    var chevron = mobileToc.querySelector('svg');
-    var rows = navigationLinks.flatMap(function (link) {
-      if (!sectionForLink(link)) return [];
-      var row = document.createElement('li');
-      var mode = link.getAttribute('data-reading-nav');
-      if (mode) row.setAttribute('data-mobile-reading', mode);
-      var anchor = document.createElement('a');
-      anchor.href = link.hash;
-      anchor.textContent = link.textContent;
-      if (chevron) anchor.append(chevron.cloneNode(true));
-      row.append(anchor);
-      return [row];
-    });
-    mobileToc.replaceChildren(...rows);
-  }
-  var themeControl = document.querySelector('.app-aside .option.theme');
-  var themeSlider = document.querySelector('.app-aside .option.theme .slider');
-  var readingButtons = document.querySelectorAll('button[data-reading-view]');
-  var conditionalNavigationLinks = document.querySelectorAll('[data-reading-nav]');
-  var textSizeControl = document.querySelector('.app-aside .option.text-size');
-  var textSizeSlider = textSizeControl ? textSizeControl.querySelector('.slider') : null;
-  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // The reading switch and utility row remain separate fixed-position groups.
   function keepFloatingControlsClear() {
@@ -516,21 +456,48 @@
   function setupMobileReadingBar() {
     const bar = document.querySelector('.case-study-reading-bar');
     const navigation = document.querySelector('#mobile-portfolio .mp-nav');
+    const tools = document.querySelector('.mp-tools');
+    const hero = document.querySelector('.mp-hero-inner');
     if (!bar || !navigation) return;
 
     const root = document.documentElement;
     const mobile = window.matchMedia('(max-width: 1020px)');
     const originalPosition = document.createComment('Reading bar desktop position');
-    bar.before(originalPosition);
+    document.querySelector('.app-header').after(originalPosition);
     let previousY = 0;
+    let toolsY = 0, dockAt = 0, hideAfter = 0;
 
     function measure() {
+      // Wait until the tools' in-flow space has passed behind the header.
+      if (!document.body.hasAttribute('data-reading-focus')) {
+        dockAt = hero.offsetHeight;
+        hideAfter = dockAt + tools.offsetHeight;
+        tools.toggleAttribute('data-docked',window.scrollY >= dockAt);
+        if (window.scrollY < hideAfter) tools.removeAttribute('data-tools-hidden');
+      }
       root.style.setProperty('--mp-case-nav-height', navigation.getBoundingClientRect().height + 'px');
       root.style.setProperty('--mp-case-mode-height', bar.getBoundingClientRect().height + 'px');
     }
 
-    function updateDirection() {
+    function updateDirection(event) {
       const y = Math.max(0, window.scrollY);
+      // Fixed positioning prevents keyboard focus from scrolling the
+      // original sticky slot back into view while reading a long article.
+      tools.toggleAttribute('data-docked',y >= dockAt);
+      const hidden = tools.hasAttribute('data-tools-hidden');
+      if (event.detail?.restore || y < hideAfter || (hidden && y <= toolsY - 12)) {
+        tools.removeAttribute('data-tools-hidden');
+        toolsY = y;
+      } else if (!hidden && y >= toolsY + 12) {
+        tools.setAttribute('data-tools-hidden','');
+        toolsY = y;
+      } else {
+        toolsY = hidden ? Math.max(y,toolsY) : Math.min(y,toolsY);
+      }
+      if (event.detail?.focusChange) {
+        previousY = y;
+        return;
+      }
       const delta = y - previousY;
       if (y > 8 && Math.abs(delta) < 12) return;
       bar.toggleAttribute('data-reading-bar-hidden', y > 8 && delta > 0);
@@ -540,7 +507,9 @@
     function resetDirection() {
       if (!mobile.matches) return;
       previousY = Math.max(0, window.scrollY);
-      bar.removeAttribute('data-reading-bar-hidden');
+      toolsY = previousY;
+      tools.removeAttribute('data-tools-hidden');
+      bar.toggleAttribute('data-reading-bar-hidden',previousY > 8);
     }
 
     const observer = new ResizeObserver(measure);
@@ -553,9 +522,11 @@
         measure();
         observer.observe(navigation);
         observer.observe(bar);
-        window.addEventListener('scroll', updateDirection, { passive: true });
+        observer.observe(hero);
+        observer.observe(tools);
+        article.addEventListener('reading:scroll', updateDirection);
       } else {
-        window.removeEventListener('scroll', updateDirection);
+        article.removeEventListener('reading:scroll', updateDirection);
         observer.disconnect();
         root.removeAttribute('data-mobile-reading-bar');
         root.style.removeProperty('--mp-case-nav-height');
@@ -563,6 +534,8 @@
         originalPosition.after(bar);
         bar.removeAttribute('data-mobile-reading-bar');
         bar.removeAttribute('data-reading-bar-hidden');
+        tools.removeAttribute('data-docked');
+        tools.removeAttribute('data-tools-hidden');
       }
     }
     mobile.addEventListener('change', syncViewport);
@@ -574,7 +547,7 @@
 
   function initializeMetricCounters() {
     var counterElements = Array.from(document.querySelectorAll('.case-study-metrics strong'));
-    if (!counterElements.length || prefersReducedMotion) {
+    if (!counterElements.length || reduceMotion()) {
       return;
     }
 
@@ -926,7 +899,7 @@
     if (!label || label.textContent === value) return;
     if (label.getAnimations) label.getAnimations().forEach(function (animation) { animation.cancel(); });
     label.textContent = value;
-    if (direction && !prefersReducedMotion && label.animate) {
+    if (direction && !reduceMotion() && label.animate) {
       label.animate([
         { transform: 'translateY(' + (direction * 70) + '%)', opacity: 0 },
         { transform: 'translateY(0)', opacity: 1 }
@@ -1121,6 +1094,7 @@
           syncCarousel(startIndex);
         }
         dialog.remove();
+        reader?.invalidate();
         document.documentElement.classList.remove('case-study-lightbox-open');
         body.classList.remove('case-study-lightbox-open');
         if (restoreOnClose && (window.scrollX !== originScroll[0] || window.scrollY !== originScroll[1])) {
@@ -1140,7 +1114,7 @@
           // Forward may arrive while the closing transition is still running.
           if (isGalleryHistoryEntry(historyEntry)) historyEntry.reopen();
         }
-      }, prefersReducedMotion ? 0 : 200);
+      }, reduceMotion() ? 0 : 200);
     }
 
     function getPinch() {
@@ -1439,6 +1413,7 @@
       rendered.forEach(function (slide, index) {
         var visible = index >= active && index < end;
         slide.setAttribute('aria-hidden', String(!visible));
+        slide.inert = !visible;
         slide.querySelector('[data-case-carousel-zoom]').tabIndex = visible ? 0 : -1;
       });
       if (wrapping) stage.classList.add('is-resetting');
@@ -1626,460 +1601,6 @@
 
   initializeEvidencePreviews();
 
-  // Read time uses the visible editorial copy plus a short visual scan
-  // allowance. TL;DR therefore updates the metadata without adding time to
-  // the floating mode control.
-  function calculateReadTime(view) {
-    var words = 0;
-    var wordsPerMinute = language === 'ar' ? 180 : 220;
-
-    document.querySelectorAll('[data-reading-copy]').forEach(function (element) {
-      var isSupporting = element.closest('[data-reading-mode="supporting"]');
-      var isDetailsOnly = element.closest('[data-reading-mode="details-only"]');
-      var isTldrOnly = element.closest('[data-reading-mode="tldr-only"]');
-      var isInterfaceCopy = element.closest('[data-reading-mode="chrome"]');
-      if (isInterfaceCopy ||
-          (view === 'tldr' && isSupporting) ||
-          (isMosaicCaseStudy && view === 'tldr' && isDetailsOnly) ||
-          (isMosaicCaseStudy && view === 'details' && isTldrOnly)) {
-        return;
-      }
-
-      var text = element.textContent.trim();
-      if (text) {
-        words += text.split(/\s+/).length;
-      }
-    });
-
-    var visibleVisuals = 0;
-    document.querySelectorAll('.case-study-media img, .case-study-gallery img').forEach(function (image) {
-      var isSupporting = image.closest('[data-reading-mode="supporting"]');
-      var isDetailsOnly = image.closest('[data-reading-mode="details-only"]');
-      var isTldrOnly = image.closest('[data-reading-mode="tldr-only"]');
-      if ((!isMosaicCaseStudy && (view !== 'tldr' || !isSupporting)) ||
-          (isMosaicCaseStudy && view === 'details' && !isTldrOnly) ||
-          (isMosaicCaseStudy && view === 'tldr' && !isSupporting && !isDetailsOnly)) {
-        visibleVisuals += 1;
-      }
-    });
-
-    var estimatedSeconds = (words / wordsPerMinute) * 60 + (visibleVisuals * 12);
-    return Math.max(1, Math.ceil(estimatedSeconds / 60));
-  }
-
-  function updateReadTime() {
-    var readTime = document.querySelector('[data-project-read-time]');
-    if (!readTime) {
-      return;
-    }
-
-    var minutes = calculateReadTime(readingView);
-    readTime.textContent = language === 'ar' ? '~' + minutes + ' د' : '~' + minutes + ' min';
-  }
-
-  function updateReadingLinks(view) {
-    document.querySelectorAll('[data-project-language]').forEach(function (languageLink) {
-      var targetLanguage = languageLink.getAttribute('data-project-language');
-      languageLink.href = buildCaseStudyPath(targetLanguage, view);
-    });
-  }
-
-  function commitReadingView(view, shouldUpdateUrl) {
-    readingView = view === 'tldr' ? 'tldr' : 'details';
-    body.setAttribute('data-reading-view', readingView);
-
-    readingButtons.forEach(function (button) {
-      var isActive = button.getAttribute('data-reading-view') === readingView;
-      button.classList.toggle('is-active', isActive);
-      button.setAttribute('aria-pressed', String(isActive));
-    });
-
-    conditionalNavigationLinks.forEach(function (link) {
-      var linkMode = link.getAttribute('data-reading-nav');
-      var shouldHide = linkMode !== readingView;
-      link.hidden = shouldHide;
-      link.setAttribute('aria-hidden', String(shouldHide));
-      if (shouldHide) {
-        link.setAttribute('tabindex', '-1');
-      } else {
-        link.removeAttribute('tabindex');
-      }
-    });
-
-    updateReadTime();
-    updateReadingLinks(readingView);
-    if (sidebarTracking) { sidebarTracking.refresh(); }
-    if (desktopCaseNavigation) { desktopCaseNavigation.refresh(); }
-    if (compactCaseNavigation) { compactCaseNavigation.refresh(); }
-
-    if (shouldUpdateUrl && window.history && window.history.replaceState) {
-      var updatedUrl = new URL(window.location.href);
-      if (isMosaicCaseStudy) {
-        updatedUrl.searchParams.delete('project');
-        if (readingView === 'tldr') {
-          updatedUrl.searchParams.set('view', 'tldr');
-        } else {
-          updatedUrl.searchParams.delete('view');
-        }
-      } else {
-        updatedUrl.searchParams.delete('project');
-        if (readingView === 'tldr') {
-          updatedUrl.searchParams.set('view', 'tldr');
-        } else {
-          updatedUrl.searchParams.delete('view');
-        }
-      }
-      window.history.replaceState({ readingView: readingView }, '', updatedUrl);
-    }
-  }
-
-  function setReadingView(view, options) {
-    var settings = options || {};
-    var nextView = view === 'tldr' ? 'tldr' : 'details';
-    if (nextView === readingView && body.getAttribute('data-reading-view')) {
-      return;
-    }
-
-    if (settings.animate !== false && !prefersReducedMotion && article) {
-      article.classList.add('is-reading-transitioning');
-      window.setTimeout(function () {
-        commitReadingView(nextView, settings.updateUrl !== false);
-        window.requestAnimationFrame(function () {
-          article.classList.remove('is-reading-transitioning');
-        });
-      }, 90);
-    } else {
-      commitReadingView(nextView, settings.updateUrl !== false);
-    }
-  }
-
-  function scrollToCaseStudyTop() {
-    scrollingSection = null;
-    initialSectionHash = null;
-    if (window.location.hash) {
-      var url = new URL(window.location.href);
-      url.hash = '';
-      window.history.replaceState(window.history.state, '', url);
-    }
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'auto'
-    });
-  }
-
-  readingButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      scrollToCaseStudyTop();
-      setReadingView(button.getAttribute('data-reading-view'), { updateUrl: true, animate: true });
-    });
-  });
-
-  // TL;DR ends with an explicit path back to the full narrative.
-  document.querySelectorAll('[data-reading-switch]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      scrollToCaseStudyTop();
-      setReadingView(button.getAttribute('data-reading-switch'), { updateUrl: true, animate: true });
-    });
-  });
-
-  // Five persistent text sizes reuse the theme selector's vertical slider.
-  var textSizeStorageKey = 'caseStudyTextSize';
-  var textSizeStates = ['extra-small', 'small', 'default', 'large', 'extra-large'];
-  var textSizeLabels = language === 'ar'
-    ? ['صغير جدًا', 'صغير', 'افتراضي', 'كبير', 'كبير جدًا']
-    : ['extra small', 'small', 'default', 'large', 'extra large'];
-
-  function removeTextSizeClasses() {
-    Array.from(body.classList).forEach(function (className) {
-      if (className.indexOf('text-size--') === 0) {
-        body.classList.remove(className);
-      }
-    });
-  }
-
-  function applyTextSize(value, shouldPersist) {
-    var numericValue = Number(value);
-    var safeValue = Number.isInteger(numericValue) ? Math.min(4, Math.max(0, numericValue)) : 1;
-    var size = textSizeStates[safeValue];
-    removeTextSizeClasses();
-    body.classList.add('text-size--' + String(safeValue).padStart(2, '0'));
-    body.setAttribute('data-case-text-size', size);
-    if (textSizeSlider) {
-      textSizeSlider.value = safeValue;
-      textSizeSlider.setAttribute('aria-valuetext', textSizeLabels[safeValue]);
-    }
-
-    if (shouldPersist) {
-      try {
-        window.localStorage.setItem(textSizeStorageKey, String(safeValue));
-      } catch (error) {
-        // The selector remains usable when browser storage is unavailable.
-      }
-    }
-  }
-
-  function readSavedTextSize() {
-    try {
-      var storedValue = window.localStorage.getItem(textSizeStorageKey);
-      if (storedValue === null) {
-        return 1;
-      }
-      var savedValue = Number(storedValue);
-      return Number.isInteger(savedValue) && savedValue >= 0 && savedValue <= 4 ? savedValue : 1;
-    } catch (error) {
-      return 1;
-    }
-  }
-
-  function showTextSizeOptions() {
-    body.classList.add('text-size-slider--is--visible');
-    if (textSizeControl && textSizeControl.hasAttribute('aria-expanded')) {
-      textSizeControl.setAttribute('aria-expanded', 'true');
-    }
-  }
-
-  function hideTextSizeOptions() {
-    body.classList.remove('text-size-slider--is--visible');
-    if (textSizeControl && textSizeControl.hasAttribute('aria-expanded')) {
-      textSizeControl.setAttribute('aria-expanded', 'false');
-    }
-  }
-
-  if (textSizeControl) {
-    textSizeControl.addEventListener('pointerenter', showTextSizeOptions);
-    textSizeControl.addEventListener('pointerleave', hideTextSizeOptions);
-    textSizeControl.addEventListener('focusin', showTextSizeOptions);
-    textSizeControl.addEventListener('focusout', function (event) {
-      if (!textSizeControl.contains(event.relatedTarget)) {
-        hideTextSizeOptions();
-      }
-    });
-    textSizeControl.addEventListener('click', function (event) {
-      if ((event.pointerType === 'touch' || window.matchMedia('(hover: none)').matches) && event.target !== textSizeSlider) {
-        showTextSizeOptions();
-      }
-    });
-  }
-
-  if (textSizeSlider) {
-    textSizeSlider.addEventListener('input', function () {
-      applyTextSize(this.value, true);
-    });
-  }
-
-  applyTextSize(readSavedTextSize(), false);
-  setupReadingLineHeight();
-  commitReadingView(readingViewForLocation(), true);
-
-  function setupReadingLineHeight() {
-    const key = 'caseStudyLineHeight';
-    const levels = ['1.4', '1.55', '', '1.85', '1.9'];
-    const labels = language === 'ar'
-      ? ['ضيق جدًا', 'ضيق', 'افتراضي', 'واسع', 'واسع جدًا']
-      : ['Very tight', 'Tight', 'Default', 'Loose', 'Very loose'];
-
-    function apply(value, persist) {
-      const index = Number(value ?? 2);
-      const selected = Number.isInteger(index) && index >= 0 && index < levels.length ? index : 2;
-      article.dataset.caseLineHeight = String(selected);
-      article.dataset.caseLineHeightLabel = labels[selected];
-      article.style.setProperty('--case-reading-leading', levels[selected]);
-      if (persist) {
-        try { window.localStorage.setItem(key, String(selected)); } catch { /* Storage is optional. */ }
-      }
-    }
-
-    let saved;
-    try { saved = window.localStorage.getItem(key); } catch { /* Use the default spacing. */ }
-    apply(saved, false);
-    window.addEventListener('mobile-reading-line-height', event => apply(event.detail, true));
-  }
-
-  function applyTheme(value) {
-    window.dispatchEvent(new CustomEvent('mobile-portfolio-theme', { detail: value }));
-  }
-
-  if (themeSlider) {
-    themeSlider.addEventListener('input', function () {
-      applyTheme(this.value);
-    });
-  }
-
-  function showThemeSlider() {
-    body.classList.add('theme-slider--is--visible');
-  }
-
-  function hideThemeSlider() {
-    body.classList.remove('theme-slider--is--visible');
-  }
-
-  if (themeControl) {
-    themeControl.addEventListener('pointerenter', showThemeSlider);
-    themeControl.addEventListener('pointerleave', hideThemeSlider);
-    themeControl.addEventListener('focusin', showThemeSlider);
-    themeControl.addEventListener('focusout', hideThemeSlider);
-    themeControl.addEventListener('click', function (event) {
-      if (event.pointerType === 'touch' || window.matchMedia('(hover: none)').matches) {
-        showThemeSlider();
-      }
-    });
-  }
-
-  document.addEventListener('pointerdown', function (event) {
-    if (themeControl && !themeControl.contains(event.target)) {
-      hideThemeSlider();
-    }
-    if (textSizeControl && !textSizeControl.contains(event.target)) {
-      hideTextSizeOptions();
-    }
-  });
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      hideThemeSlider();
-      hideTextSizeOptions();
-    }
-  });
-
-  var navigationCloseTimer;
-
-  function setMobileNavigation(isOpen) {
-    window.clearTimeout(navigationCloseTimer);
-    if (navigationButton) {
-      navigationButton.setAttribute('aria-expanded', String(isOpen));
-    }
-
-    if (isOpen) {
-      body.classList.add('mobile-nav--is--transitioning');
-      window.requestAnimationFrame(function () {
-        if (navigationButton.getAttribute('aria-expanded') !== 'true') { return; }
-        body.classList.add('mobile-nav--is--visible');
-        compactCaseNavigation.refresh();
-      });
-    } else {
-      body.classList.remove('mobile-nav--is--visible');
-      navigationCloseTimer = window.setTimeout(function () {
-        body.classList.remove('mobile-nav--is--transitioning');
-      }, 500);
-    }
-  }
-
-  if (navigationButton) {
-    navigationButton.addEventListener('click', function () {
-      setMobileNavigation(navigationButton.getAttribute('aria-expanded') !== 'true');
-    });
-    window.matchMedia('(max-width: 1020px)').addEventListener('change', function (event) {
-      if (!event.matches && body.classList.contains('mobile-nav--is--transitioning')) {
-        setMobileNavigation(false);
-      }
-    });
-  }
-
-  function caseStudyHeading(section) {
-    return isAtoCaseStudy ? section.querySelector('.case-study-section__heading h2') || section : section;
-  }
-
-  function atoReadingTop() {
-    var sidebar = document.querySelector('.case-study-nav');
-    if (sidebar.getClientRects().length) return sidebar.getBoundingClientRect().top;
-    var root = window.getComputedStyle(document.documentElement);
-    var heading = article.querySelector('.case-study-section__heading h2');
-    return (parseFloat(root.scrollPaddingBlockStart) || 0) +
-      (parseFloat(window.getComputedStyle(heading).scrollMarginBlockStart) || 0);
-  }
-
-  function atoDestination(target) {
-    if (target.id === 'overview') return 0;
-    var top = window.scrollY + caseStudyHeading(target).getBoundingClientRect().top - atoReadingTop();
-    return Math.max(0, Math.min(top, document.scrollingElement.scrollHeight - window.innerHeight));
-  }
-
-  var atoScrollTimer;
-
-  function finishAtoScroll() {
-    var destination = scrollingSection;
-    scrollingSection = null;
-    window.clearTimeout(atoScrollTimer);
-    if (destination && window.location.hash === destination.hash) {
-      var top = atoDestination(destination.target);
-      if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top: top, behavior: 'instant' });
-    }
-    sidebarTracking.refresh();
-  }
-
-  function scrollToAtoSection(link, target, behavior) {
-    scrollingSection = { target: target, hash: link.hash };
-    window.scrollTo({ top: atoDestination(target), behavior: behavior });
-    if (behavior === 'instant') finishAtoScroll();
-    else scheduleAtoScrollEnd();
-  }
-
-  function scheduleAtoScrollEnd() {
-    if (!scrollingSection) return;
-    window.clearTimeout(atoScrollTimer);
-    atoScrollTimer = window.setTimeout(finishAtoScroll, 160);
-  }
-
-  function visitCaseSection(link, target) {
-    initialSectionHash = null;
-    if (window.location.hash !== link.hash) {
-      window.history.pushState(window.history.state, '', link.hash);
-    }
-    sidebarTracking.activate(link);
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isAtoCaseStudy) {
-      scrollToAtoSection(link, target, reduceMotion ? 'instant' : 'smooth');
-      return;
-    }
-    scrollingSection = reduceMotion ? null : {
-      target: target,
-      hash: link.hash,
-      top: window.scrollY + target.getBoundingClientRect().top
-    };
-    target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
-  }
-
-  document.addEventListener('scrollend', function () {
-    if (isAtoCaseStudy) return;
-    var destination = scrollingSection;
-    scrollingSection = null;
-    if (!destination || window.location.hash !== destination.hash) return;
-    // Lazy media can move a distant section while the browser is scrolling.
-    var position = window.scrollY + destination.target.getBoundingClientRect().top;
-    if (Math.abs(position - destination.top) > 1) {
-      destination.target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    }
-  });
-
-  if (isAtoCaseStudy) window.addEventListener('scroll', scheduleAtoScrollEnd, { passive: true });
-
-  // Section links use the case-study content itself for quick in-page travel.
-  navigationLinks.forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      var target = sectionForLink(link);
-      if (!target) return;
-
-      event.preventDefault();
-      if (body.classList.contains('mobile-nav--is--visible')) {
-        target.tabIndex = -1;
-        target.focus({ preventScroll: true });
-      }
-      setMobileNavigation(false);
-      visitCaseSection(link, target);
-    });
-  });
-
-  // Share the responsive viewport without changing the case-study tracker or desktop sidebar.
-  function createCompactCaseNavigation() {
-    return window.createCompactNavigationViewport({
-      nav: document.querySelector('.case-study-nav'),
-      propertyPrefix: '--case-compact',
-      prefersReducedMotion: prefersReducedMotion
-    });
-  }
-
   // Desktop-only viewport for the existing list; no wheel interception or new selection state.
   function createDesktopCaseNavigation() {
     var nav = document.querySelector('.case-study-nav');
@@ -2140,12 +1661,12 @@
       // Element.scrollTo affects this viewport only, never the main article.
       viewport.scrollTo({
         top: viewport.scrollTop + offset,
-        behavior: immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        behavior: immediate || reduceMotion() ? 'auto' : 'smooth'
       });
     }
 
     function revealFocus(event) {
-      var link = event.target.closest('.item');
+      var link = event.target.closest('.item, summary, button');
       if (link) { reveal(link, true); }
     }
 
@@ -2187,189 +1708,8 @@
     return { refresh: scheduleLayout, reveal: reveal };
   }
 
-  // Select by document order at one reading line, never observer callback order.
-  // Keep the preceding destination active through unlinked editorial interludes.
-  function trackSidebarNavigation(items, options) {
-    items = items.filter(function (item) { return item.section; }).sort(function (a, b) {
-      if (a.section === b.section) { return 0; }
-      return a.section.compareDocumentPosition(b.section) & 2 ? 1 : -1;
-    });
-    var observer;
-    var frame;
-    var readingLine;
-    var pendingLink;
-    var pendingTimer;
-
-    function select(link) {
-      var changed = link && link.getAttribute('aria-current') !== 'location';
-      items.forEach(function (item) {
-        var active = item.link === link && !item.link.hidden;
-        item.link.classList.toggle('is--active', active);
-        if (active && item.link.getAttribute('aria-current') !== 'location') {
-          item.link.setAttribute('aria-current', 'location');
-        } else if (!active && item.link.hasAttribute('aria-current')) {
-          item.link.removeAttribute('aria-current');
-        }
-      });
-      if (changed && options.onActiveChange) { options.onActiveChange(link); }
-    }
-
-    function clearPending() {
-      window.clearTimeout(pendingTimer);
-      pendingLink = null;
-    }
-
-    function update() {
-      frame = null;
-      var visible = items.filter(function (item) {
-        return !item.link.hidden && !item.section.hidden && item.section.getClientRects().length;
-      });
-      if (!visible.length) { return; }
-      if (isAtoCaseStudy && scrollingSection) return;
-      var line = isAtoCaseStudy ? atoReadingTop() : readingLine;
-      var current = visible[0];
-      visible.forEach(function (item) {
-        if (caseStudyHeading(item.section).getBoundingClientRect().top <= line + 2) { current = item; }
-      });
-      if (window.scrollY > 2 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        current = visible[visible.length - 1];
-      }
-      if (!isAtoCaseStudy && pendingLink && visible.some(function (item) { return item.link === pendingLink; })) {
-        if (current.link !== pendingLink) { return; }
-      }
-      clearPending();
-      select(current.link);
-    }
-
-    function schedule() {
-      if (!frame) { frame = window.requestAnimationFrame(update); }
-    }
-
-    function rebuild() {
-      if (isAtoCaseStudy) {
-        schedule();
-        return;
-      }
-      var height = Math.max(4, window.innerHeight);
-      var clearance = 0;
-      if (options.anchorClearance && items.length) {
-        clearance = (parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop) || 0) +
-          (parseFloat(window.getComputedStyle(items[0].section).scrollMarginTop) || 0);
-      }
-      readingLine = Math.floor(Math.min(height - 2, Math.max(height * 0.3, clearance + 2)));
-      if ('IntersectionObserver' in window) {
-        if (observer) { observer.disconnect(); }
-        observer = new IntersectionObserver(schedule, {
-          rootMargin: '-' + readingLine + 'px 0px -' + (height - readingLine - 2) + 'px 0px',
-          threshold: 0
-        });
-        items.forEach(function (item) { observer.observe(item.section); });
-      }
-      schedule();
-    }
-
-    function activate(link) {
-      clearPending();
-      select(link);
-      if (isAtoCaseStudy) return;
-      pendingLink = link;
-      // Hold the clicked destination during smooth travel, including the mobile delay.
-      pendingTimer = window.setTimeout(function () { clearPending(); schedule(); }, 1500);
-    }
-
-    function cancelPending() {
-      initialSectionHash = null;
-      scrollingSection = null;
-      if (isAtoCaseStudy) schedule();
-      if (pendingLink) { clearPending(); schedule(); }
-    }
-    window.addEventListener('wheel', cancelPending, { passive: true });
-    window.addEventListener('touchstart', cancelPending, { passive: true });
-    document.addEventListener('keydown', function (event) {
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(event.key) !== -1) {
-        cancelPending();
-      }
-    });
-    window.addEventListener('resize', rebuild, { passive: true });
-    window.addEventListener('load', schedule, { once: true });
-    if (isAtoCaseStudy) {
-      window.addEventListener('scroll', schedule, { passive: true });
-      if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(article);
-    } else if ('IntersectionObserver' in window && items.length) {
-      // A short final section may never reach the reading line before page end.
-      var endObserver = new IntersectionObserver(schedule, { threshold: [0, 1] });
-      endObserver.observe(options.footer || items[items.length - 1].section);
-    } else {
-      // Only browsers without IntersectionObserver need a scroll listener.
-      window.addEventListener('scroll', schedule, { passive: true });
-    }
-    rebuild();
-    return { activate: activate, refresh: schedule };
-  }
-
   var closingSection = document.querySelector('[data-case-closing]');
   var caseStudyFooter = document.querySelector('.case-study-footer');
-  var desktopCaseNavigation = createDesktopCaseNavigation();
-  var compactCaseNavigation = createCompactCaseNavigation();
-  var sidebarTracking = trackSidebarNavigation(navigationLinks.map(function (link) {
-    return { link: link, section: sectionForLink(link) };
-  }), {
-    anchorClearance: true,
-    footer: caseStudyFooter,
-    onActiveChange: function (link) {
-      mobileToc?.querySelectorAll('a').forEach(function (item) {
-        if (item.hash === link.hash) item.setAttribute('aria-current', 'location');
-        else item.removeAttribute('aria-current');
-      });
-      desktopCaseNavigation.reveal(link, false);
-      compactCaseNavigation.reveal(link, false);
-    }
-  });
-
-  mobileToc?.addEventListener('click', function (event) {
-    var link = event.target.closest('a');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    var sidebarLink = sectionLinkForHash(link.hash);
-    var target = sidebarLink && !sidebarLink.hidden && sectionForLink(sidebarLink);
-    if (!target) return;
-    event.preventDefault();
-    link.closest('details').open = false;
-    target.tabIndex = -1;
-    target.focus({ preventScroll: true });
-    visitCaseSection(sidebarLink, target);
-  });
-
-  var sectionNavigationFrame;
-  function syncSectionFromLocation() {
-    initialSectionHash = null;
-    scrollingSection = null;
-    setReadingView(readingViewForLocation(), { updateUrl: false, animate: false });
-    window.cancelAnimationFrame(sectionNavigationFrame);
-    var hash = window.location.hash;
-    var link = sectionLinkForHash(hash);
-    var target = link && sectionForLink(link);
-    if (!target) {
-      sidebarTracking.refresh();
-      return;
-    }
-    // Let the browser restore history and the compact header set its offset first.
-    sectionNavigationFrame = window.requestAnimationFrame(function () {
-      if (window.location.hash !== hash) return;
-      sidebarTracking.activate(link);
-      if (isAtoCaseStudy) scrollToAtoSection(link, target, 'instant');
-      else target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    });
-  }
-
-  window.addEventListener('DOMContentLoaded', function () {
-    if (!sectionLinkForHash(initialSectionHash)) return;
-    // The localized fonts can change the height of content above the target.
-    function alignInitialSection() {
-      if (window.location.hash === initialSectionHash) syncSectionFromLocation();
-    }
-    if (document.fonts) document.fonts.ready.then(alignInitialSection);
-    else alignInitialSection();
-  }, { once: true });
   window.addEventListener('popstate', function (event) {
     if (isGalleryHistoryEntry(galleryHistory, event.state)) {
       galleryHistory.reopen();
@@ -2378,20 +1718,17 @@
     if (galleryHistory?.dismiss) {
       var samePage = window.location.href === galleryHistory.url;
       galleryHistory.dismiss(samePage);
-      // The URL and reading mode are unchanged. Keep the gallery's scroll position.
       if (samePage) return;
     }
-    syncSectionFromLocation();
+    reader?.restoreHistory();
   });
-  window.addEventListener('hashchange', syncSectionFromLocation);
 
   if ('IntersectionObserver' in window) {
     if (closingSection) {
       var closingObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           body.classList.toggle('case-study-closing--is-visible', entry.isIntersecting);
-          // Keep the final linked section selected through the unlinked closing.
-          sidebarTracking.refresh();
+
         });
       }, { rootMargin: '0px', threshold: 0 });
       closingObserver.observe(closingSection);
@@ -2409,25 +1746,19 @@
     }
   }
 
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 1020 && body.classList.contains('mobile-nav--is--visible')) {
-      setMobileNavigation(false);
-    }
-  }, { passive: true });
-
   // Preserve the homepage theme shortcuts: W/B toggles monochrome and S
   // travels through the spectrum one step at a time.
   document.addEventListener('keydown', function (event) {
-    if (event.target.matches('input, textarea, select')) {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || !event.target.closest('.sidebar-appearance')) {
       return;
     }
 
     var key = event.key.toLowerCase();
     if (key === 'w' || key === 'b') {
-      applyTheme(body.classList.contains('theme--00') ? 16 : 0);
+      selectPortfolioTheme(body.classList.contains('theme--00') ? 16 : 0);
     } else if (key === 's') {
-      var currentValue = themeSlider ? Number(themeSlider.value) : 16;
-      applyTheme(currentValue <= 0 ? 16 : currentValue - 1);
+      var currentValue = Number(document.documentElement.dataset.mobileTheme);
+      selectPortfolioTheme(currentValue <= 0 ? 16 : currentValue - 1);
     }
   });
 })();

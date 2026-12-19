@@ -60,9 +60,18 @@ const pause = ms => new Promise(r=>setTimeout(r,ms));
    const c=await context(false,{viewport:{width,height:1000},hasTouch:width===375,isMobile:width===375});
    const p=await c.newPage();p.on('pageerror',e=>results.errors.push(e.message));
    for(const file of files){
-     await ready(p,file);
+     const home=file.startsWith('index');
+     // The complete compact portfolio still exposes the audience and FAQ.
+     await ready(p,home && width===375 ? file+'?view=full' : file);
      for(const theme of [0,16]){
-       await p.locator('.app-aside .option.theme .slider').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},theme);
+       if(width===375){
+         await p.locator('#mp-theme').press('Enter');
+         await p.locator('#mp-theme-picker input[type=range]').press(theme ? 'End' : 'Home');
+         await p.keyboard.press('Escape');
+         await p.locator('#mp-theme-picker').waitFor({state:'hidden'});
+       }else{
+         await p.locator('.app-aside .option.theme .slider').evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},theme);
+       }
        await p.waitForTimeout(250);
        const state=await p.evaluate(()=>({lang:document.documentElement.lang,dir:getComputedStyle(document.body).direction,
          overflow:document.documentElement.scrollWidth>innerWidth+1,theme:document.body.className,
@@ -73,22 +82,29 @@ const pause = ms => new Promise(r=>setTimeout(r,ms));
        results.checks.push({file,width,theme,...state});
      }
      if(width===375){
-       await p.locator('.app-header .navigation').click();await p.waitForTimeout(550);
-       assert(await p.locator('body').evaluate(el=>el.classList.contains('mobile-nav--is--visible')));
-       const link=p.locator('.app-nav .item:not([hidden])').last();await link.focus();
-       await p.keyboard.press('Enter');await p.waitForTimeout(1000);
-       assert(!(await p.locator('body').evaluate(el=>el.classList.contains('mobile-nav--is--visible'))));
+       if(!home){
+         await p.locator('[data-reader-toc]').press('Enter');
+         assert(await p.locator('.reading-sheet[open]').isVisible());
+         await p.keyboard.press('Escape');
+         assert.equal(await p.locator('.reading-sheet[open]').count(),0);
+       }else{
+         await p.locator('[data-portfolio-menu]').click();await p.waitForTimeout(550);
+         assert(await p.locator('body').evaluate(el=>el.classList.contains('mobile-nav--is--visible')));
+         const link=p.locator('.app-nav .item:not([hidden])').last();await link.focus();
+         await p.keyboard.press('Enter');await p.waitForTimeout(1000);
+         assert(!(await p.locator('body').evaluate(el=>el.classList.contains('mobile-nav--is--visible'))));
+       }
        results.checks.push({file,width,mobileNavigation:'pass'});
      }
-     if(file.startsWith('index')){
+     if(home){
        await p.evaluate(()=>{for(let i=0;i<20;i++)(i%2?scrollToIntro:scrollToWork)();});
        const queue=await p.evaluate(()=>jQuery(document.documentElement).queue('fx').length);assert(queue<=1);
        await p.waitForTimeout(850);assert.equal(await p.evaluate(()=>jQuery(document.documentElement).queue('fx').length),0);
        const faq=p.locator('.faq__item summary').first();await faq.scrollIntoViewIfNeeded();await faq.click();await p.waitForTimeout(700);
        assert(await faq.evaluate(el=>el.parentElement.open));await faq.click();await p.waitForTimeout(700);
        assert(!(await faq.evaluate(el=>el.parentElement.open)));
-       const option=p.locator('.section.intro .option[role="button"]').nth(1);await option.focus();await p.keyboard.press('Enter');
-       assert.equal(await option.getAttribute('aria-pressed'),'true');
+       const option=p.locator('.section.intro .option').nth(1);await option.focus();await p.keyboard.press('Enter');
+       assert.equal(await option.getAttribute(width===1440?'aria-selected':'aria-pressed'),'true');
        if(width===1440){
          for(const [kind,selector,cls] of [['heading','.section.values .title :is(.principle-word, h2)','is-magnifier'],['logo','.section.background .logo','is-logo-magnifier']]){
            await p.locator(selector).first().hover(kind === 'heading' ? {position:{x:70,y:25}} : {});await p.waitForTimeout(350);

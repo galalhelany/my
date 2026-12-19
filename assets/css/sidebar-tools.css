@@ -1,0 +1,320 @@
+/* Desktop utilities share the theme input used by the compact header and reader. */
+body {
+  --sidebar-gutter: clamp(24px, 4vw - 16px, 60px);
+  --sidebar-edge: calc(var(--grid--app-margin) - 12px);
+  --sidebar-width: clamp(220px, 16.5vw, 248px);
+  --sidebar-inset: clamp(24px, 2.25vw, 32px);
+  --sidebar-inner: calc(var(--sidebar-width) - var(--sidebar-inset) - 12px);
+  --spectrum-gap: 8px;
+  /* Same paper and contrast adjustments as the Reading Settings surface. */
+  --sidebar-paper: color-mix(in srgb, var(--reader-paper, var(--color--background--100)) 97%, var(--color-text-primary));
+}
+body:is(.theme--03, .theme--04, .theme--05, .theme--06, .theme--07) {
+  --sidebar-paper: color-mix(in srgb, var(--color--background--100) 90%, var(--mono-dark-paper));
+}
+body:is(.theme--08, .theme--09, .theme--10, .theme--11, .theme--12) {
+  --sidebar-paper: color-mix(in srgb, var(--color--background--100) 90%, var(--mono-light-paper));
+}
+
+/* The first two tracks reserve the sidebar. Keep the original twelve
+   grid lines and let the remaining ten tracks share the reclaimed space. */
+.homepage-page .app-main > .section,
+.case-study-page:not([data-reading-focus]) .case-study-article {
+  --rail-track: calc((var(--sidebar-width) + var(--sidebar-gutter) -
+    var(--grid--app-margin)) / 2 - var(--grid--app-gutter));
+  grid-template-columns: repeat(2, [col-start] var(--rail-track)) repeat(10, [col-start] minmax(0, 1fr));
+}
+.case-study-page .app-header { padding-inline-start: var(--sidebar-inset); }
+.case-study-page .case-study-nav {
+  inset-inline: var(--sidebar-inset) auto;
+}
+
+.homepage-page { isolation: isolate; }
+.sidebar-surface,
+.case-study-page > aside.app-aside::before {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--sidebar-width);
+  background: var(--sidebar-paper);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* The fixed aside already participates in the reader's Focus Mode motion.
+   Anchor to its bottom edge even while that motion translates the aside. */
+.case-study-page > aside.app-aside {
+  z-index: 99;
+}
+.case-study-page > aside.app-aside::before {
+  content: "";
+  position: absolute;
+  inset-block: auto calc(-1 * var(--sidebar-edge));
+  inset-inline-start: calc(-1 * var(--sidebar-inset));
+  block-size: 100dvh;
+}
+.case-study-page .app-header {
+  background-repeat: no-repeat;
+  background-size: calc(100% - var(--sidebar-width)) 100%;
+  background-position: right top;
+}
+.case-study-page:dir(rtl) .app-header { background-position: left top; }
+.case-study-page .case-study-nav:has(.reading-list) > .content {
+  border-inline-start-color: transparent;
+}
+.case-study-page .case-study-nav:has(.reading-list)::after {
+  display: none;
+}
+.case-study-page .case-study-nav.has-overflow-below > .reading-list {
+  mask-image: linear-gradient(to top, transparent, black var(--case-nav-fade-size));
+}
+
+.case-study-page {
+  --spectrum-height: clamp(80px, 100dvh - 340px, 368px);
+}
+/* Only animate the picker reservation. Resizing the viewport stays immediate. */
+@property --case-picker-space {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.case-study-page .case-study-nav > .content {
+  max-block-size: max(0px, var(--case-nav-available-height, calc(100dvh - var(--grid--app-xheight) - 17rem)) - var(--case-picker-space, 0px));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-study-page .case-study-nav > .content {
+    transition: --case-picker-space 300ms ease 620ms;
+  }
+}
+.case-study-page.theme-slider--is--visible .case-study-nav > .content {
+  --case-picker-space: calc(var(--spectrum-height) + var(--spectrum-gap));
+  transition-delay: 0s;
+}
+/* Below this height even the meter and the minimum slider cannot share
+   the rail. Leave Back available and restore the list as the picker closes. */
+@media (height < 380px) {
+  .case-study-page.theme-slider--is--visible .case-study-nav {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .case-study-page:not(.theme-slider--is--visible) .case-study-nav {
+      transition: visibility 0s 920ms;
+    }
+  }
+}
+@media (height < 360px) {
+  #sidebar-spectrum .dots .dot:not(:nth-child(4n + 1)) { display: none; }
+}
+
+/* Align the glyphs with the text column, extending just the hit areas. */
+body:is(.homepage-page, .case-study-page) > aside.app-aside {
+  --control: clamp(24px, 2.2vw, 32px);
+  --slash: clamp(5px, 0.55vw, 8px);
+  --inset: calc(var(--control) / 2 - 10px);
+  --swatch-center: calc(10px + 2 * (var(--control) + var(--slash)));
+  inset: auto;
+  inset-inline-start: var(--sidebar-inset);
+  inset-block-end: var(--sidebar-edge);
+  inline-size: var(--sidebar-inner);
+  display: grid;
+  /* Preserve the 74px footprint and the lower row's original baseline. */
+  padding-block: 6px 4px;
+  gap: 16px;
+  color: var(--color-text-muted);
+}
+
+:where(body > aside).app-aside :is(a, button) {
+  display: grid;
+  place-items: center;
+  inline-size: var(--control);
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+:where(body > aside).app-aside :is(a, button):is(:hover, :focus-visible, [aria-current], [aria-pressed="true"]) {
+  color: var(--color-text-primary);
+}
+:where(body > aside).app-aside :is(a, button, .slider):focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+.sidebar-socials, .sidebar-settings, .sidebar-appearance {
+  display: flex;
+  align-items: center;
+}
+.sidebar-socials {
+  justify-content: space-between;
+  margin-inline: -4px;
+  max-inline-size: 172px;
+}
+.sidebar-socials a {
+  position: relative;
+  inline-size: 28px;
+}
+.sidebar-socials :is(.mp-social-icon, .lucide-mail) {
+  inline-size: 19px;
+  block-size: 19px;
+  transition: transform 220ms ease-out;
+}
+.sidebar-socials .mp-social-icon--linkedin { inline-size: 18px; block-size: 18px; }
+.sidebar-socials :is(.mp-social-icon--behance, .lucide-mail) { inline-size: 20px; block-size: 20px; }
+/* Bootstrap Icons, matching the header masks for file URLs.
+   See assets/img/social/bootstrap-icons-license.txt. */
+.mp-social-icon--github { --mp-social-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"%3E%3Cpath d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/%3E%3C/svg%3E'); }
+.mp-social-icon--x { --mp-social-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"%3E%3Cpath d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/%3E%3C/svg%3E'); }
+
+.sidebar-socials a:is(:hover, :focus-visible) :is(.mp-social-icon, .lucide-mail) { transform: translateY(-2px); }
+.sidebar-tooltip {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: calc(100% + 9px);
+  left: 50%;
+  inline-size: max-content;
+  padding: 3px 7px;
+  background: var(--color-text-primary);
+  color: var(--color--background--100);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s 180ms;
+}
+/* Let the pointer reach the controls behind a departing tooltip. */
+.sidebar-socials a:is(:hover, :focus-visible):not([data-dismissed]) .sidebar-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+/* Only show one label when tabbing past a stationary pointer. */
+.sidebar-socials:has(a:hover) a:not(:hover, :focus-visible) .sidebar-tooltip,
+.sidebar-socials:has(a:focus-visible:not([data-dismissed])) a:not(:focus-visible) .sidebar-tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.sidebar-settings {
+  min-inline-size: 0;
+  justify-content: flex-start;
+  margin-inline-start: calc(-1 * var(--inset));
+  margin-inline-end: -4px;
+}
+.sidebar-appearance { flex: none; }
+/* Let only the gap yield when the two controls fill the desktop rail. */
+.sidebar-settings::before {
+  content: "";
+  flex: 0 1 20px;
+  order: 1;
+}
+.sidebar-slash {
+  inline-size: var(--slash);
+  text-align: center;
+  font: 500 14px/1 var(--font-latin);
+  color: var(--color-text-muted);
+  opacity: 0.5;
+  user-select: none;
+}
+body > aside.app-aside .sidebar-language {
+  order: 2;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  inline-size: max-content;
+  color: var(--color-text-primary);
+  font: 500 14px/24px var(--font-latin);
+}
+.sidebar-language:lang(ar) { font: 500 16px/24px var(--font-arabic); }
+.sidebar-language:dir(rtl) svg { scale: -1 1; }
+@media (width < 1180px) {
+  .sidebar-language:lang(en) { letter-spacing: -0.02em; }
+  .sidebar-language svg { inline-size: 12px; }
+}
+.sidebar-language-label {
+  display: grid;
+  grid-auto-rows: 24px;
+  block-size: 24px;
+  overflow: visible clip;
+  font: inherit;
+}
+.sidebar-language-label span { font: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-language-label span,
+  .sidebar-language svg {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sidebar-language:is(:hover, :focus-visible) .sidebar-language-label span {
+    transform: translateY(-100%);
+  }
+  .sidebar-language:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
+}
+.sidebar-appearance button svg {
+  opacity: 0.88;
+  transform: rotate(-18deg);
+  transition: transform 240ms ease-out, opacity 220ms ease;
+}
+.sidebar-appearance button .lucide-moon { transform: rotate(14deg); }
+.sidebar-appearance button:is(:hover, :focus-visible, [aria-pressed="true"]) svg {
+  opacity: 1;
+}
+.sidebar-appearance button[aria-pressed="true"] svg { transform: rotate(0); }
+
+.sidebar-color span {
+  inline-size: 15px;
+  block-size: 15px;
+  border-radius: 50%;
+  /* The original theme 08 swatch before a custom palette is chosen. */
+  background: var(--sidebar-swatch, #e94f0e);
+  border: 1px solid currentColor;
+  transition: border-width 220ms ease, background-color 220ms ease;
+}
+.sidebar-color[aria-pressed="true"] span { border-width: 3px; }
+.sidebar-color[aria-expanded="true"] span {
+  outline: 1px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* Keep the shared slider intact so the compact header can still clone it. */
+#sidebar-spectrum {
+  position: absolute;
+  inset-block-end: calc(100% + var(--spectrum-gap));
+  inset-inline-start: calc(var(--swatch-center) - 24px);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+#sidebar-spectrum[inert] {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease 620ms, visibility 0s 920ms;
+}
+.theme-slider--is--visible #sidebar-spectrum .option.theme {
+  height: var(--spectrum-height);
+}
+.theme-slider--is--visible #sidebar-spectrum .slider-container {
+  width: var(--spectrum-height);
+}
+.theme-slider--is--visible #sidebar-spectrum .icon-container {
+  bottom: calc((var(--spectrum-height) - 48px) * var(--spectrum-position));
+}
+#sidebar-spectrum .slider:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body > aside.app-aside * { transition: none !important; }
+  .sidebar-tooltip { transform: translate(-50%, 0); }
+  .sidebar-socials a:is(:hover, :focus-visible) :is(.mp-social-icon, .lucide-mail),
+  .sidebar-appearance button svg { transform: none; }
+}

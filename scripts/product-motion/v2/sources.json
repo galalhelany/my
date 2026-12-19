@@ -1,0 +1,34 @@
+{
+  "website": {
+    "file": "website.svg",
+    "sha256": "d53e12131fb829f3895d0e76183dcb020ea54a91783bbc35eee3e0df90cf751b"
+  },
+  "selector": {
+    "file": "منصة التقديم-1.svg",
+    "sha256": "f724fccbab0b001c9d4ecc3bc68691431ea9d4b99693a15161103aad51061361"
+  },
+  "evidence": {
+    "file": "منصة التقديم-13.svg",
+    "sha256": "b804d9f606b2adbab56cf81ef0bef526178626608637d05b78e68eba60346fe8"
+  },
+  "receipt": {
+    "file": "منصة التقديم-15.svg",
+    "sha256": "5ceae90315afb164be22d052ed4afd77030ce984a72a92ff03f5667d06b2a3f4"
+  },
+  "committee": {
+    "file": "إدارة اللجان الثنائية-6.svg",
+    "sha256": "552fe50431f72d55518d616777d8d3c581824eb33015d7ca67f0f520b3d36fb4"
+  },
+  "scores": {
+    "file": "إدارة اللجان الثنائية-10.svg",
+    "sha256": "cf3ec041c948bf48265242a8d1a015a554069e2828a0ade028fd5b290926c308"
+  },
+  "admin": {
+    "file": "admin.svg",
+    "sha256": "00b08395d52de394c2123d3d049ab365316a5c573fba2d53998ffeae6ea8e1dd"
+  },
+  "action": {
+    "file": "admin-1.svg",
+    "sha256": "0c85a53aa36fbfd987fa519891c0c5b3eeeb0589714bb465455cedeeb247c13d"
+  }
+}

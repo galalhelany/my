@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1512 967.05" fill="none"><defs><radialGradient id="paint1_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1017.12 565.861) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint2_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1017.12 565.861) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint3_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(955.875 366.242) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint4_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(955.875 366.242) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint5_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(880.566 433.414) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint6_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(880.566 433.414) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint7_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1179.5 486.519) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint8_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1179.5 486.519) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint9_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1070.45 401.877) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<radialGradient id="paint10_radial_9789_14254" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1070.45 401.877) rotate(90) scale(5)">
+<stop offset="0.55" stop-color="#ECC45C" stop-opacity="0" />
+<stop offset="1" stop-color="#ECC45C" />
+</radialGradient>
+<image href="resources.webp" id="atoTexture" width="1536" height="7622" /></defs><rect width="1512" height="968" fill="white" /><g data-part="hero"><svg x="0" y="84" width="1512" height="880" overflow="hidden" preserveAspectRatio="none" viewBox="2 1788 1300 757"><use href="#atoTexture" /></svg></g><g data-part="menu"><rect y="84" width="1512" height="884" fill="white" /><g data-part="top"><svg x="0" y="84" width="1512" height="168" overflow="hidden" preserveAspectRatio="none" viewBox="2 5984 1512 168"><use href="#atoTexture" /></svg></g><g data-part="bottom"><svg x="0" y="768" width="1512" height="200" overflow="hidden" preserveAspectRatio="none" viewBox="2 6495 1134 150"><use href="#atoTexture" /></svg></g><g data-part="divider"><svg x="815" y="252" width="29" height="516" overflow="hidden" preserveAspectRatio="none" viewBox="1411 2 29 516"><use href="#atoTexture" /></svg></g><g data-part="category0"><svg x="844" y="252" width="668" height="116" overflow="hidden" preserveAspectRatio="none" viewBox="821 6649 668 116"><use href="#atoTexture" /></svg></g><g data-part="preview0"><svg x="0" y="252" width="815" height="118" overflow="hidden" preserveAspectRatio="none" viewBox="2 6649 815 118"><use href="#atoTexture" /></svg></g><g data-part="category1"><svg x="844" y="368" width="668" height="104" overflow="hidden" preserveAspectRatio="none" viewBox="2 7117 668 104"><use href="#atoTexture" /></svg></g><g data-part="preview1"><svg x="0" y="370" width="815" height="100" overflow="hidden" preserveAspectRatio="none" viewBox="674 7117 815 100"><use href="#atoTexture" /></svg></g><g data-part="category2"><svg x="844" y="472" width="668" height="108" overflow="hidden" preserveAspectRatio="none" viewBox="674 7003 668 108"><use href="#atoTexture" /></svg></g><g data-part="preview2"><svg x="0" y="470" width="815" height="100" overflow="hidden" preserveAspectRatio="none" viewBox="2 7225 815 100"><use href="#atoTexture" /></svg></g><g data-part="category3"><svg x="844" y="580" width="668" height="110" overflow="hidden" preserveAspectRatio="none" viewBox="2 7003 668 110"><use href="#atoTexture" /></svg></g><g data-part="preview3"><svg x="0" y="570" width="815" height="100" overflow="hidden" preserveAspectRatio="none" viewBox="2 7329 815 100"><use href="#atoTexture" /></svg></g><g data-part="category4"><svg x="844" y="690" width="668" height="78" overflow="hidden" preserveAspectRatio="none" viewBox="821 7225 668 78"><use href="#atoTexture" /></svg></g><g data-part="preview4"><svg x="0" y="670" width="815" height="98" overflow="hidden" preserveAspectRatio="none" viewBox="2 7433 815 98"><use href="#atoTexture" /></svg></g><g data-part="rule"><path d="M1311.46 549.723L1453 549.723" stroke-width="2" stroke-linecap="round" stroke="#1F6432" />
+</g></g><g data-part="catalog"><rect y="84" width="1512" height="884" fill="white" /><g data-part="heading"><svg x="0" y="84" width="1512" height="165" overflow="hidden" preserveAspectRatio="none" viewBox="2 6326 1512 165"><use href="#atoTexture" /></svg></g><g data-part="report0"><svg x="1090" y="250" width="324" height="408" overflow="hidden" preserveAspectRatio="none" viewBox="704 4244 324 408"><use href="#atoTexture" /></svg></g><g data-part="report1"><svg x="760" y="250" width="324" height="408" overflow="hidden" preserveAspectRatio="none" viewBox="338 5155 272 343"><use href="#atoTexture" /></svg></g><g data-part="report2"><svg x="430" y="250" width="324" height="408" overflow="hidden" preserveAspectRatio="none" viewBox="614 5155 272 343"><use href="#atoTexture" /></svg></g><g data-part="report3"><svg x="100" y="250" width="324" height="408" overflow="hidden" preserveAspectRatio="none" viewBox="890 5155 272 343"><use href="#atoTexture" /></svg></g><g data-part="more"><svg x="80" y="670" width="1356" height="282" overflow="hidden" preserveAspectRatio="none" viewBox="2 6156 800 166"><use href="#atoTexture" /></svg></g><g data-part="rail"><svg x="1502" y="249" width="10" height="703" overflow="hidden" preserveAspectRatio="none" viewBox="1397 2 10 703"><use href="#atoTexture" /></svg></g></g><g data-part="reader"><g data-part="headline"><svg x="0" y="84" width="1512" height="682" overflow="hidden" preserveAspectRatio="none" viewBox="2 2549 1331 600"><use href="#atoTexture" /></svg></g><g data-part="paper"><svg x="0" y="766" width="1512" height="990" overflow="hidden" preserveAspectRatio="none" viewBox="2 2 1391 911"><use href="#atoTexture" /></svg></g></g><g data-part="feed"><g data-part="index"><rect width="1512" height="7344" fill="white" /><g data-part="trainingTitle"><svg x="60" y="2540" width="1390" height="235" overflow="hidden" preserveAspectRatio="none" viewBox="2 5780 1182 200"><use href="#atoTexture" /></svg></g><g data-part="course0"><svg x="1101" y="2781" width="332" height="395" overflow="hidden" preserveAspectRatio="none" viewBox="1032 4244 332 395"><use href="#atoTexture" /></svg></g><g data-part="course1"><svg x="761" y="2781" width="332" height="395" overflow="hidden" preserveAspectRatio="none" viewBox="850 4713 332 395"><use href="#atoTexture" /></svg></g><g data-part="course2"><svg x="421" y="2781" width="332" height="395" overflow="hidden" preserveAspectRatio="none" viewBox="1186 4713 332 395"><use href="#atoTexture" /></svg></g><g data-part="course3"><svg x="81" y="2781" width="332" height="395" overflow="hidden" preserveAspectRatio="none" viewBox="2 5155 332 395"><use href="#atoTexture" /></svg></g><g data-part="carousel"><svg x="64" y="3220" width="1406" height="730" overflow="hidden" preserveAspectRatio="none" viewBox="2 4713 844 438"><use href="#atoTexture" /></svg></g><g data-part="newsTitle"><svg x="536" y="3970" width="441" height="140" overflow="hidden" preserveAspectRatio="none" viewBox="806 6156 441 140"><use href="#atoTexture" /></svg></g><g data-part="lead"><svg x="140" y="4110" width="614" height="645" overflow="hidden" preserveAspectRatio="none" viewBox="551 3153 546 574"><use href="#atoTexture" /></svg></g><g data-part="stories"><svg x="754" y="4110" width="606" height="645" overflow="hidden" preserveAspectRatio="none" viewBox="2 3153 545 580"><use href="#atoTexture" /></svg></g><g data-part="newsLink"><svg x="610" y="4760" width="295" height="100" overflow="hidden" preserveAspectRatio="none" viewBox="1124 5554 295 100"><use href="#atoTexture" /></svg></g><g data-part="awardsTitle"><svg x="122" y="4910" width="1270" height="252" overflow="hidden" preserveAspectRatio="none" viewBox="2 5554 1118 222"><use href="#atoTexture" /></svg></g><g data-part="award0"><svg x="974" y="5162" width="399" height="535" overflow="hidden" preserveAspectRatio="none" viewBox="1101 3153 347 465"><use href="#atoTexture" /></svg></g><g data-part="award1"><svg x="557" y="5162" width="399" height="535" overflow="hidden" preserveAspectRatio="none" viewBox="2 4244 347 465"><use href="#atoTexture" /></svg></g><g data-part="award2"><svg x="140" y="5162" width="399" height="535" overflow="hidden" preserveAspectRatio="none" viewBox="353 4244 347 465"><use href="#atoTexture" /></svg></g><g data-part="awardsLink"><svg x="630" y="5710" width="250" height="110" overflow="hidden" preserveAspectRatio="none" viewBox="1166 5155 250 110"><use href="#atoTexture" /></svg></g></g><g data-part="sticky"><svg x="0" y="85" width="1512" height="112" overflow="hidden" preserveAspectRatio="none" viewBox="2 6771 1512 112"><use href="#atoTexture" /></svg></g></g><g data-part="directory"><rect width="1512" height="1700" fill="white" /><g data-part="map"><svg x="0" y="84" width="1512" height="867" overflow="hidden" preserveAspectRatio="none" viewBox="2 917 1512 867"><use href="#atoTexture" /></svg></g><g data-part="marker0" data-center="1017.12 565.861"><circle cx="1017.12" cy="565.861" r="6" fill="#ECC45C" />
+<circle cx="1017.12" cy="565.861" r="5" fill="url(#paint1_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="1017.12" cy="565.861" r="3" fill="#ECC45C" fill-opacity="0.22" />
+<circle cx="1017.12" cy="565.861" r="5" fill="url(#paint2_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="1017.12" cy="565.861" r="3" fill="#ECC45C" fill-opacity="0.22" />
+</g><g data-part="marker1" data-center="955.875 366.242"><circle cx="955.875" cy="366.242" r="6" fill="#ECC45C" />
+<circle cx="955.875" cy="366.242" r="5" fill="url(#paint3_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="955.875" cy="366.242" r="3" fill="#ECC45C" fill-opacity="0.22" />
+<circle cx="955.875" cy="366.242" r="5" fill="url(#paint4_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="955.875" cy="366.242" r="3" fill="#ECC45C" fill-opacity="0.22" />
+</g><g data-part="marker2" data-center="880.566 433.414"><circle cx="880.566" cy="433.414" r="6" fill="#ECC45C" />
+<circle cx="880.566" cy="433.414" r="5" fill="url(#paint5_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="880.566" cy="433.414" r="3" fill="#ECC45C" fill-opacity="0.22" />
+<circle cx="880.566" cy="433.414" r="5" fill="url(#paint6_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="880.566" cy="433.414" r="3" fill="#ECC45C" fill-opacity="0.22" />
+</g><g data-part="marker3" data-center="1179.5 486.519"><circle cx="1179.5" cy="486.519" r="6" fill="#ECC45C" />
+<circle cx="1179.5" cy="486.519" r="5" fill="url(#paint7_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="1179.5" cy="486.519" r="3" fill="#ECC45C" fill-opacity="0.22" />
+<circle cx="1179.5" cy="486.519" r="5" fill="url(#paint8_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="1179.5" cy="486.519" r="3" fill="#ECC45C" fill-opacity="0.22" />
+</g><g data-part="marker4" data-center="1070.45 401.877"><circle cx="1070.45" cy="401.877" r="6" fill="#ECC45C" />
+<circle cx="1070.45" cy="401.877" r="5" fill="url(#paint9_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="1070.45" cy="401.877" r="3" fill="#ECC45C" fill-opacity="0.22" />
+<circle cx="1070.45" cy="401.877" r="5" fill="url(#paint10_radial_9789_14254)" fill-opacity="0.24" />
+<circle cx="1070.45" cy="401.877" r="3" fill="#ECC45C" fill-opacity="0.22" />
+</g><g data-part="places"><svg x="32" y="953" width="1448" height="547" overflow="hidden" preserveAspectRatio="none" viewBox="2 3737 1332 503"><use href="#atoTexture" /></svg></g></g><g data-part="membersHeader"><svg x="0" y="85" width="1512" height="112" overflow="hidden" preserveAspectRatio="none" viewBox="2 6887 1512 112"><use href="#atoTexture" /></svg></g><g data-part="chrome"><svg x="0" y="0" width="1512" height="85" overflow="hidden" preserveAspectRatio="none" viewBox="2 7535 1512 85"><use href="#atoTexture" /></svg></g></svg>
