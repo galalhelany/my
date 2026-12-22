@@ -356,7 +356,8 @@
     if (projectLabel.textContent !== text) projectLabel.textContent = text;
     projectArtwork.style.setProperty('--project-cursor-x', x + 'px');
     projectArtwork.style.setProperty('--project-cursor-y', y + 'px');
-    var brandedLive = live && (projects?.contains(card) || zone.matches('.project-card__media-link'));
+    var brandedLive = live && (projects?.contains(card) || zone.matches('.project-card__media-link') ||
+      (desktopProjectLayout.matches && card.dataset.productId === 'masaa'));
     projectArtwork.classList.toggle('project-card__cursor--branded', brandedLive);
     card.classList.toggle('is-project-cursor-live', live);
     card.classList.add('is-project-cursor-visible');

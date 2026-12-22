@@ -100,9 +100,22 @@ const pause = ms => new Promise(r=>setTimeout(r,ms));
        await p.evaluate(()=>{for(let i=0;i<20;i++)(i%2?scrollToIntro:scrollToWork)();});
        const queue=await p.evaluate(()=>jQuery(document.documentElement).queue('fx').length);assert(queue<=1);
        await p.waitForTimeout(850);assert.equal(await p.evaluate(()=>jQuery(document.documentElement).queue('fx').length),0);
-       const faq=p.locator('.faq__item summary').first();await faq.scrollIntoViewIfNeeded();await faq.click();await p.waitForTimeout(700);
-       assert(await faq.evaluate(el=>el.parentElement.open));await faq.click();await p.waitForTimeout(700);
-       assert(!(await faq.evaluate(el=>el.parentElement.open)));
+       if(width===1440){
+         assert.equal(await p.locator('#before-we-work-together .faq__answer:visible').count(),8);
+         assert.equal(await p.locator('#before-we-work-together summary').count(),0);
+         const toggles=p.locator('#experience .experience-toggle');
+         assert.equal(await toggles.count(),9);
+         assert.equal(await toggles.first().getAttribute('aria-expanded'),'true');
+         await toggles.nth(1).press('Space');
+         assert.equal(await toggles.nth(1).getAttribute('aria-expanded'),'true');
+         assert.equal(await toggles.first().getAttribute('aria-expanded'),'true');
+         await toggles.nth(1).press('Enter');
+         assert.equal(await toggles.nth(1).getAttribute('aria-expanded'),'false');
+       }else{
+         const faq=p.locator('.faq__item summary').first();await faq.scrollIntoViewIfNeeded();await faq.click();await p.waitForTimeout(700);
+         assert(await faq.evaluate(el=>el.parentElement.open));await faq.click();await p.waitForTimeout(700);
+         assert(!(await faq.evaluate(el=>el.parentElement.open)));
+       }
        const option=p.locator('.section.intro .option').nth(1);await option.focus();await p.keyboard.press('Enter');
        assert.equal(await option.getAttribute(width===1440?'aria-selected':'aria-pressed'),'true');
        if(width===1440){

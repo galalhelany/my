@@ -685,6 +685,118 @@ var mobileNavCloseTimer;
 }());
 
 
+// The compact portfolio moves the shared sections (including their headings)
+// into its own shell. Enhance the original nodes only while desktop is active.
+function setupDesktopEditorialSections(finishFaqMotion) {
+  var desktop = window.matchMedia('(width > 1020px)');
+  var experience = document.getElementById('experience');
+  var faq = document.getElementById('before-we-work-together');
+  if (!experience || !faq) return;
+
+  var entries = Array.from(experience.querySelectorAll('.item'), function(item, index) {
+    var time = item.querySelector('.time');
+    return {
+      item: item,
+      children: Array.from(item.childNodes),
+      time: time,
+      originalTime: time.textContent,
+      expanded: index === 0,
+      panelId: 'experience-detail-' + (index + 1)
+    };
+  });
+  var questions = Array.from(faq.querySelectorAll('details.faq__item'), function(item) {
+    var summary = item.querySelector('summary');
+    return {
+      item: item,
+      children: Array.from(item.childNodes),
+      summary: summary,
+      summaryChildren: Array.from(summary.childNodes)
+    };
+  });
+
+  function mountExperience(entry) {
+    var item = entry.item;
+    var logo = item.querySelector('.logo');
+    var company = item.querySelector('.company');
+    var role = item.querySelector('.role');
+    var metadata = item.querySelector('.metadata');
+    var description = item.querySelector('.description');
+    var dates = entry.originalTime.trim().split(' · ');
+    var row = document.createElement('div');
+    var date = document.createElement('bdi');
+    var toggle = document.createElement('button');
+    var panel = document.createElement('div');
+    var body = document.createElement('div');
+
+    row.className = 'experience-row';
+    row.setAttribute('data-cursor', 'interactive');
+    date.className = 'experience-date';
+    date.dir = 'ltr';
+    date.textContent = dates[0];
+    entry.time.textContent = dates.slice(1).join(' · ');
+
+    toggle.className = 'experience-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', company.textContent.trim());
+    toggle.setAttribute('aria-controls', entry.panelId);
+    panel.className = 'experience-panel';
+    panel.id = entry.panelId;
+    body.className = 'experience-panel-body';
+
+    function syncExpanded() {
+      toggle.setAttribute('aria-expanded', String(entry.expanded));
+      panel.inert = !entry.expanded;
+      item.classList.toggle('is-experience-expanded', entry.expanded);
+    }
+
+    row.addEventListener('click', function() {
+      entry.expanded = !entry.expanded;
+      syncExpanded();
+    });
+    row.append(logo, company, role, date, toggle);
+    body.append(metadata, description);
+    panel.append(body);
+    item.replaceChildren(row, panel);
+    syncExpanded();
+  }
+
+  function mountQuestion(entry) {
+    var item = entry.item;
+    finishFaqMotion.get(item)?.();
+    var article = document.createElement('article');
+    article.className = 'faq__item faq__item--editorial';
+    article.append(entry.summary.querySelector('h3'), item.querySelector('.faq__answer'));
+    item.replaceWith(article);
+    entry.article = article;
+  }
+
+  function syncLayout() {
+    if (desktop.matches) {
+      if (!experience.hasAttribute('data-desktop-experience')) {
+        experience.setAttribute('data-desktop-experience', '');
+        entries.forEach(mountExperience);
+        questions.forEach(mountQuestion);
+      }
+    } else if (experience.hasAttribute('data-desktop-experience')) {
+      entries.forEach(function(entry) {
+        entry.item.replaceChildren(...entry.children);
+        entry.time.textContent = entry.originalTime;
+        entry.item.classList.remove('is-experience-expanded');
+      });
+      questions.forEach(function(entry) {
+        entry.summary.replaceChildren(...entry.summaryChildren);
+        entry.item.replaceChildren(...entry.children);
+        entry.article.replaceWith(entry.item);
+        entry.article = null;
+      });
+      experience.removeAttribute('data-desktop-experience');
+    }
+  }
+
+  desktop.addEventListener('change', syncLayout);
+  syncLayout();
+}
+
 $(document).ready(function() {
   // console.log('ready!');
 
@@ -700,17 +812,24 @@ $(document).ready(function() {
 
   // Keep the native details semantics while allowing the FAQ answers to finish
   // their closing motion before the browser removes them from the layout.
+  var finishFaqMotion = new Map();
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('.faq__item').forEach(function(item) {
       var summary = item.querySelector('summary');
       var answer = item.querySelector('.faq__answer');
       var isAnimating = false;
+      var answerFrame = null;
+      var transitionHandler = null;
 
       if (!summary || !answer) {
         return;
       }
 
       function clearAnswerStyles() {
+        if (answerFrame !== null) window.cancelAnimationFrame(answerFrame);
+        answerFrame = null;
+        if (transitionHandler) answer.removeEventListener('transitionend', transitionHandler);
+        transitionHandler = null;
         answer.style.removeProperty('max-height');
         answer.style.removeProperty('opacity');
         answer.style.removeProperty('transform');
@@ -719,16 +838,15 @@ $(document).ready(function() {
       }
 
       function finishOnHeightTransition(callback) {
-        function handleTransitionEnd(event) {
+        transitionHandler = function(event) {
           if (event.target !== answer || event.propertyName !== 'max-height') {
             return;
           }
 
-          answer.removeEventListener('transitionend', handleTransitionEnd);
           callback();
-        }
+        };
 
-        answer.addEventListener('transitionend', handleTransitionEnd);
+        answer.addEventListener('transitionend', transitionHandler);
       }
 
       function openAnswer() {
@@ -739,8 +857,9 @@ $(document).ready(function() {
         answer.style.opacity = '0';
         answer.style.transform = 'translate3d(0, -8px, 0)';
 
-        window.requestAnimationFrame(function() {
-          window.requestAnimationFrame(function() {
+        answerFrame = window.requestAnimationFrame(function() {
+          answerFrame = window.requestAnimationFrame(function() {
+            answerFrame = null;
             answer.style.maxHeight = answer.scrollHeight + 'px';
             answer.style.opacity = '1';
             answer.style.transform = 'translate3d(0, 0, 0)';
@@ -758,7 +877,8 @@ $(document).ready(function() {
         answer.style.transform = 'translate3d(0, 0, 0)';
         answer.getBoundingClientRect();
 
-        window.requestAnimationFrame(function() {
+        answerFrame = window.requestAnimationFrame(function() {
+          answerFrame = null;
           answer.style.maxHeight = '0px';
           answer.style.opacity = '0';
           answer.style.transform = 'translate3d(0, -8px, 0)';
@@ -782,8 +902,14 @@ $(document).ready(function() {
           openAnswer();
         }
       });
+      finishFaqMotion.set(item, function() {
+        if (!isAnimating) return;
+        if (item.classList.contains('is-closing')) item.open = false;
+        clearAnswerStyles();
+      });
     });
   }
+  setupDesktopEditorialSections(finishFaqMotion);
 
   // Duplicate each client-logo group once so the CSS translation loops without
   // a visible jump. The clone is hidden from assistive technology.
